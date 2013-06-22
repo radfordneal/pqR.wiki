@@ -1,8 +1,8 @@
 This wiki will contain information about pqR that may change rapidly, such as on what systems pqR is known to build correctly or incorrectly, and which packages have known problems with pqR.
 
-See the [main pqR page](radfordneal.github.io/pqR) for general information, including the compressed tar file to download to install pqR.  See <http://github.com/radfordneal/pqR/issues> for current bug reports and status.
+See <http://radfordneal.github.io/pqR> for general information, including the compressed tar file you can download to install pqR.  See <http://github.com/radfordneal/pqR/issues> for current bug reports and status.
 
-## Systems where pqR has been tested and works.#
+### Systems where pqR has been tested and works.#
 
 Ubuntu 12.04 Linux, Intel processors, gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
 > Tested and found to work (passes check-all) with and without helper threads,
@@ -26,14 +26,14 @@ Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (Raspberry Pi B)
 > probably simply due to different floating-point hardware.  The numerical 
 > differences stop check-all from finishing, however.
 
-## Systems where pqR has been tested and doesn't work.#
+### Systems where pqR has been tested and doesn't work.#
 
 Ubuntu Linux 2.6.15 (from circa 2006), gcc 4.0.3, gfortran 4.0.3, no openMP.
 > Fails to build, due to lack of omp.h, even when not used [this issue](issues/3).
 > Tweaking the location of the include of omp.h in helpers.c fixes the problem
 > (passes check-all), so the next version of pqR should work on this system.
 
-## Packages with known problems.#
+### Packages with known problems.#
 
 Rcpp and RcppArmadillo 
 > The latest versions will not install because they depend on R-2.15.1 or later.
