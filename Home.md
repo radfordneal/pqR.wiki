@@ -1,29 +1,46 @@
 This wiki will contain information about pqR that may change rapidly, such as on what systems pqR is known to build correctly or incorrectly, and which packages have known problems with pqR.
 
-See the [main pqR page](radfordneal.github.io/pqR) for general information, including the compressed tar file to download to install pqR.  See <github.com/radfordneal/pqR/issues> for current bug reports and status.
+See the [main pqR page](radfordneal.github.io/pqR) for general information, including the compressed tar file to download to install pqR.  See <http://github.com/radfordneal/pqR/issues> for current bug reports and status.
 
-## Systems where pqR has been tested.#
+## Systems where pqR has been tested and works.#
 
 Ubuntu 12.04 Linux, Intel processors, gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
-> Tested and found to work with and without helper threads,
-> in 64-bit mode, and 32-bit mode on a 64-bit system.
+> Tested and found to work (passes check-all) with and without helper threads,
+> in 64-bit mode, and in 32-bit mode on a 64-bit system.
 
 Ubuntu 13.04 Linux, Intel processor, gcc 4.7.3, gfortran 4.7.3, openMP 3.1.
-> Tested and found to work with and without helper threads,
+> Tested and found to work (passes check-all) with and without helper threads,
 > on a 32-bit system.
 
-Solaris 10, ultraSPARC III processors, gcc 3.4.6, gfortran 3.4.3.
-> Tested and found to work without helper threads (no openMP support),
+Solaris 10, ultraSPARC III processors, gcc 3.4.6, gfortran 3.4.3, no openMP.
+> Tested and found to work (passes check-all) without helper threads,
 > in 32-bit mode.
 
 Solaris 10, ultraSPARC III processors, cc, f95, openMP 3.1.
-> Tested and found to work with and without helper threads, 
+> Tested and found to work (passes check-all) with and without helper threads, 
 > in 32-bit mode.
+
+Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (Raspberry Pi B)
+> Tested and found to mostly work (passes check) without helper threads
+> (single core system).  There is some variation in numerical results, 
+> probably simply due to different floating-point hardware.  The numerical 
+> differences stop check-all from finishing, however.
+
+## Systems where pqR has been tested and doesn't work.#
+
+Ubuntu Linux 2.6.15 (from circa 2006), gcc 4.0.3, gfortran 4.0.3, no openMP.
+> Fails to build, due to lack of omp.h, even when not used [this issue](github.com/radfordneal/issues).
+> Tweaking the location of the include of omp.h in helpers.c fixes the problem
+> (passes check-all), so the next version of pqR should work on this system.
 
 ## Packages with known problems.#
 
+Rcpp and RcppArmadillo 
+> The latest versions will not install because they depend on R-2.15.1 or later.
+> Rcpp 0.9.10 and RcppArmadillo 0.3.2.0 install without error.
+
 data.table (both latest version, 1.8.8, and an earlier version, 1.7.10)
-> Installs and does it's examples OK, but fails one of its tests, in a
+> Installs and does its examples OK, but fails one of its tests, in a
 > way that indicates some substantial corruption of objects.  This package
 > makes extensive use of C code that manipulates details of the internal 
 > structures of objects.  The problem could be a bug in pqR, a bug in 
