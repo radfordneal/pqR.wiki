@@ -29,7 +29,7 @@ Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (Raspberry Pi B)
 ## Systems where pqR has been tested and doesn't work.#
 
 Ubuntu Linux 2.6.15 (from circa 2006), gcc 4.0.3, gfortran 4.0.3, no openMP.
-> Fails to build, due to lack of omp.h, even when not used [this issue](github.com/radfordneal/issues).
+> Fails to build, due to lack of omp.h, even when not used [this issue](issues/3).
 > Tweaking the location of the include of omp.h in helpers.c fixes the problem
 > (passes check-all), so the next version of pqR should work on this system.
 
