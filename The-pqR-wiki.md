@@ -2,7 +2,7 @@ This wiki will contain information about pqR that may change rapidly, such as on
 
 See the [main pqR page](radfordneal.github.io/pqR) for general information, including the compressed tar file to download to install pqR.  See <github.com/radfordneal/pqR/issues> for current bug reports and status.
 
-# Systems where pqR has been tested.#
+## Systems where pqR has been tested.#
 
 Ubuntu 12.04 Linux, Intel processors, gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
 > Tested and found to work with and without helper threads,
@@ -20,7 +20,7 @@ Solaris 10, ultraSPARC III processors, cc, f95, openMP 3.1.
 > Tested and found to work with and without helper threads, 
 > in 32-bit mode.
 
-# Packages with known problems.#
+## Packages with known problems.#
 
 data.table (both latest version, 1.8.8, and an earlier version, 1.7.10)
 > Installs and does it's examples OK, but fails one of its tests, in a
