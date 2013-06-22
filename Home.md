@@ -2,27 +2,40 @@ This wiki will contain information about pqR that may change rapidly, such as on
 
 See <http://radfordneal.github.io/pqR> for general information, including the compressed tar file you can download to install pqR.  See <http://github.com/radfordneal/pqR/issues> for current bug reports and status.
 
-### Systems where pqR has been tested and works.#
+### Systems where pqR has been tested and works (with options used).#
 
 Ubuntu 12.04 Linux, Intel X5680 processor (6 cores), gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
 > Tested and found to work (passes check-all) with and without helper threads,
 > in 64-bit mode, and in 32-bit mode on a 64-bit system.
 
+> Configured with: CFLAGS='-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK'
+
 Ubuntu 13.04 Linux, Intel E31225 processor (4 cores), gcc 4.7.3, gfortran 4.7.3, openMP 3.1.
 > Tested and found to work (passes check-all) with and without helper threads,
 > on a 32-bit system.
+
+> Configured with: CFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK'
 
 Red Hat Linux, 2 Intel X5680 processors (6 cores each), gcc 4.4.7, gfortran 4.4.7, openMP 3.0.
 > Tested and found to work (passes check-all) with and without helper threads,
 > in 64-bit mode.
 
+> Configured with: CFLAGS='-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK'
+
 Solaris 10, 8 ultraSPARC III processors, gcc 3.4.6, gfortran 3.4.3, no openMP.
 > Tested and found to work (passes check-all) without helper threads,
-> in 32-bit mode.
+> in 32-bit mode.  The "digest" package doesn't work without the ENDIAN defs
+> below.
+
+> Configured with: CFLAGS='-g -O2 -DLITTLE_ENDIAN=1234 -DBIG_ENDIAN=4321 -DBYTE_ORDER=BIG_ENDIAN'
 
 Solaris 10, 8 ultraSPARC III processors, cc, f95, openMP 3.1.
 > Tested and found to work (passes check-all) with and without helper threads, 
-> in 32-bit mode.
+> in 32-bit mode.  The "digest" package doesn't work without the ENDIAN defs
+> below.
+
+> Configured with: CFLAGS='-g -O -DASSUME_ATOMIC_READ_CHAR -DLITTLE_ENDIAN=1234 -DBIG_ENDIAN=4321 -DBYTE_ORDER=BIG_ENDIAN'
+
 
 Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (The Raspberry Pi model B)
 > Tested and found to mostly work (passes check) without helper threads
