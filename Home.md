@@ -4,11 +4,11 @@ See <http://radfordneal.github.io/pqR> for general information, including the co
 
 ### Systems where pqR has been tested and works.#
 
-Ubuntu 12.04 Linux, Intel processors, gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
+Ubuntu 12.04 Linux, Intel X5680 processor (6 cores), gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
 > Tested and found to work (passes check-all) with and without helper threads,
 > in 64-bit mode, and in 32-bit mode on a 64-bit system.
 
-Ubuntu 13.04 Linux, Intel processor, gcc 4.7.3, gfortran 4.7.3, openMP 3.1.
+Ubuntu 13.04 Linux, Intel E31225 processor (4 cores), gcc 4.7.3, gfortran 4.7.3, openMP 3.1.
 > Tested and found to work (passes check-all) with and without helper threads,
 > on a 32-bit system.
 
@@ -20,7 +20,7 @@ Solaris 10, ultraSPARC III processors, cc, f95, openMP 3.1.
 > Tested and found to work (passes check-all) with and without helper threads, 
 > in 32-bit mode.
 
-Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (Raspberry Pi B)
+Rasbian Linux, ARM v6 processor (1 core), gcc 4.6.3, gfortran 4.6.3.  (The Raspberry Pi model B)
 > Tested and found to mostly work (passes check) without helper threads
 > (single core system).  There is some variation in numerical results, 
 > probably simply due to different floating-point hardware.  The numerical 
@@ -28,7 +28,7 @@ Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (Raspberry Pi B)
 
 ### Systems where pqR has been tested and doesn't work.#
 
-Ubuntu Linux 2.6.15 (from circa 2006), gcc 4.0.3, gfortran 4.0.3, no openMP.
+Ubuntu Linux 2.6.15, Intel Pentium 4 processor (1 core), gcc 4.0.3, gfortran 4.0.3, no openMP.
 > Fails to build, due to lack of omp.h, even when not used [this issue](issues/3).
 > Tweaking the location of the include of omp.h in helpers.c fixes the problem
 > (passes check-all), so the next version of pqR should work on this system.
