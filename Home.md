@@ -12,6 +12,10 @@ Ubuntu 13.04 Linux, Intel E31225 processor (4 cores), gcc 4.7.3, gfortran 4.7.3,
 > Tested and found to work (passes check-all) with and without helper threads,
 > on a 32-bit system.
 
+Red Hat Linux, 2 Intel X5680 processors (6 cores each), gcc 4.4.7, gfortran 4.4.7, openMP 3.0.
+> Tested and found to work (passes check-all) with and without helper threads,
+> in 64-bit mode.
+
 Solaris 10, 8 ultraSPARC III processors, gcc 3.4.6, gfortran 3.4.3, no openMP.
 > Tested and found to work (passes check-all) without helper threads,
 > in 32-bit mode.
