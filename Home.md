@@ -34,7 +34,8 @@ Solaris 10, 8 ultraSPARC III processors, cc, f95, openMP 3.1.
 > in 32-bit mode.  The "digest" package doesn't work without the ENDIAN defs
 > below.
 
-> Configured with: CFLAGS='-g -O -DASSUME_ATOMIC_READ_CHAR -DLITTLE_ENDIAN=1234 -DBIG_ENDIAN=4321 -DBYTE_ORDER=BIG_ENDIAN'
+> Configured with: CFLAGS='-g -O -DASSUME_ATOMIC_READ_CHAR -DLITTLE_ENDIAN=1234 -DBIG_ENDIAN=4321  
+> -DBYTE_ORDER=BIG_ENDIAN'
 
 
 Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (The Raspberry Pi model B)
