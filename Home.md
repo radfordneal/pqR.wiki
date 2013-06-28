@@ -2,6 +2,8 @@ This wiki will contain information about pqR that may change rapidly, such as on
 
 See <http://radfordneal.github.io/pqR> for general information, including the compressed tar file you can download to install pqR.  See <http://github.com/radfordneal/pqR/issues> for bug reports and their current status.
 
+The latest release is now pqR-2013-06-28.
+
 ### Systems where pqR has been tested and works (with options used).#
 
 Ubuntu 12.04 Linux, Intel X5680 processor (6 cores), gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
@@ -37,23 +39,21 @@ Solaris 10, 8 ultraSPARC III processors, cc, f95, openMP 3.1.
 > Configured with: CFLAGS='-g -O -DASSUME_ATOMIC_READ_CHAR -DLITTLE_ENDIAN=1234 -DBIG_ENDIAN=4321  
 > -DBYTE_ORDER=BIG_ENDIAN'
 
+Ubuntu Linux 2.6.15, Intel Pentium 4 processor, gcc 4.0.3, gfortran 4.0.3, no openMP.
+> Tested and found to work (passes check-all) without helper threads (single-core 
+> system).
+
+> Configured with: CFLAGS='-g -O2 -DENABLE_ISNAN_TRICK'
+
+### Systems where pqR has been tested and sort of works.#
 
 Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (The Raspberry Pi model B)
 > Tested and found to mostly work (passes check) without helper threads
-> (single core system).  There is some variation in numerical results, 
-> probably simply due to different floating-point hardware.  The numerical 
-> differences stop check-all from finishing, however.
+> (single core system).  There is some variation in numerical results, however,
+> which may not be just from a different floating-point unit, since the variations don't
+> seem to be entirely deterministic.
 
 > Configured with: CFLAGS="-g -O2"
-
-### Systems where pqR has been tested and doesn't work.#
-
-Ubuntu Linux 2.6.15, Intel Pentium 4 processor, gcc 4.0.3, gfortran 4.0.3, no openMP.
-> Fails to build, due to lack of omp.h, even when not used ([this issue](issues/3)).
-> Tweaking the location of the include of omp.h in helpers.c fixes the problem
-> (passes check-all), so the next version of pqR should work on this system.
-
-> Configured with: CFLAGS='-g -O2 -DENABLE_ISNAN_TRICK'
 
 ### Packages with known problems.#
 
