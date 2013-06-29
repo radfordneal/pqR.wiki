@@ -39,6 +39,11 @@ Solaris 10, 8 ultraSPARC III processors, cc, f95, openMP 3.1.
 > Configured with: CFLAGS='-g -O -DASSUME_ATOMIC_READ_CHAR -DLITTLE_ENDIAN=1234 -DBIG_ENDIAN=4321  
 > -DBYTE_ORDER=BIG_ENDIAN'
 
+Ubuntu 12.04 Linux, Intel Core Solo processor (in an old Mac Mini), gcc 4.6.3, gfortran 4.6.3.
+> Tested and found to work (passes check-all) without helper threads (single-core system),
+
+> Configured with default options, except for R_PAPERSIZE and --disable-helper-threads.
+
 Ubuntu Linux 2.6.15, Intel Pentium 4 processor, gcc 4.0.3, gfortran 4.0.3, no openMP.
 > Tested and found to work (passes check-all) without helper threads (single-core 
 > system).
