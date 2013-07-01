@@ -53,12 +53,14 @@ Ubuntu Linux 2.6.15, Intel Pentium 4 processor, gcc 4.0.3, gfortran 4.0.3, no op
 ### Systems where pqR has been tested and sort of works.#
 
 Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (The Raspberry Pi model B)
-> Tested and found to mostly work (passes check) without helper threads
-> (single core system).  There is some variation in numerical results, however,
-> which may not be just from a different floating-point unit, since the variations don't
-> seem to be entirely deterministic.
+> Tested and found to mostly work (single core system).  However, some numerical results
+> are wrong, sometimes non-deterministically (eg, sometimes with fft).
 
 > Configured with: CFLAGS="-g -O2"
+
+> Configuring with -O1 improves the results, but there are still some differences found
+> with check-all.  The gcc documentation mentions a bug corrected in gcc 4.7.2 that may
+> explain some or all of this.
 
 ### Packages with known problems.#
 
