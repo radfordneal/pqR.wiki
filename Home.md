@@ -33,8 +33,9 @@ Solaris 10, 8 ultraSPARC III processors, gcc 3.4.6, gfortran 3.4.3, no openMP.
 
 Solaris 10, 8 ultraSPARC III processors, cc, f95, openMP 3.1.
 > Tested and found to work (passes check-all) with and without helper threads, 
-> in 32-bit mode.  The "digest" package doesn't work without the ENDIAN defs
-> below.
+> in 32-bit mode.  However, the helper threads constantly consume processor time
+> (spin waiting?), which doesn't seem correctable by setting OpenMP options.  The 
+> "digest" package doesn't work without the ENDIAN defs below.
 
 > Configured with: CFLAGS='-g -O -DASSUME_ATOMIC_READ_CHAR -DLITTLE_ENDIAN=1234 -DBIG_ENDIAN=4321  
 > -DBYTE_ORDER=BIG_ENDIAN'
