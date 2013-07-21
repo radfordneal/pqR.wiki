@@ -65,6 +65,13 @@ Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (The Raspberry Pi m
 
 ### Packages with known problems.#
 
+msm
+> This package installs OK but fails when checked. Version 1.2 of msm leads to a segmentation
+> fault.  Version 1.1.1 leads to numerical results that differ from what is expected.  This
+> package has parts written in C, so it's possible that the problem is an out-of-bounds store
+> to memory (which happens to not hit anything crucial in R-2.15.0).  Or it could be some bug
+> introduced in pqR.
+
 Rcpp and RcppArmadillo 
 > The latest versions will not install because they depend on R-2.15.1 or later.
 > Rcpp 0.9.10 and RcppArmadillo 0.3.2.0 install without error.
