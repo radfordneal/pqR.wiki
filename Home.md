@@ -78,7 +78,7 @@ data.table (both latest version, 1.8.8, and an earlier version, 1.7.10)
 > of some non-API property of R-2.15.0 that is different in pqR.
 
 coin (version 1.0-22)
-> Installs OK, but fails the regtest_2sample test. Also produces some difference
+> Installs OK, but fails the regtest_2sample test. Also produces some differences
 > compared to the saved output in the package.  Many of these differences are also
 > produced when this package is run in R-2.15.0, but the tests don't fail.  Further
 > investigation is required to see what might be going on.
