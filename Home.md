@@ -65,13 +65,6 @@ Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (The Raspberry Pi m
 
 ### Packages with known problems.#
 
-msm
-> This package installs OK but fails when checked. Version 1.2 of msm leads to a segmentation
-> fault.  Version 1.1.1 leads to numerical results that differ from what is expected.  This
-> package has parts written in C, so it's possible that the problem is a bug in msm leading to 
-> an out-of-bounds store to memory.  The bad behaviour is the same in R-2.15.0, when it's compiled 
-> in the same way as pqR, so it seems that this isn't a problem introduced in pqR.
-
 Rcpp and RcppArmadillo 
 > The latest versions will not install because they depend on R-2.15.1 or later.
 > Rcpp 0.9.10 and RcppArmadillo 0.3.2.0 install without error.
@@ -83,3 +76,16 @@ data.table (both latest version, 1.8.8, and an earlier version, 1.7.10)
 > structures of objects.  The problem could be a bug in pqR, a bug in 
 > data.table that manages to be innocuous in R-2.15.0, or a use by data.table
 > of some non-API property of R-2.15.0 that is different in pqR.
+
+coin (version 1.0-22)
+> Installs OK, but fails the regtest_2sample test. Also produces some difference
+> compared to the saved output in the package.  Many of these differences are also
+> produced when this package is run in R-2.15.0, but the tests don't fail.  Further
+> investigation is required to see what might be going on.
+
+msm
+> This package installs OK but fails when checked. Version 1.2 of msm leads to a segmentation
+> fault.  Version 1.1.1 leads to numerical results that differ from what is expected.  This
+> package has parts written in C, so it's possible that the problem is a bug in msm leading to 
+> an out-of-bounds store to memory.  The bad behaviour is the same in R-2.15.0, when it's compiled 
+> in the same way as pqR, so it seems that this isn't a problem introduced in pqR.
