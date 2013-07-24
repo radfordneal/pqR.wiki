@@ -2,7 +2,7 @@ This wiki will contain information about pqR that may change rapidly, such as on
 
 See <http://radfordneal.github.io/pqR> for general information, including the compressed tar file you can download to install pqR.  See <http://github.com/radfordneal/pqR/issues> for bug reports and their current status.
 
-The latest release is now pqR-2013-06-28.
+The latest release is now pqR-2013-07-22.
 
 ### Systems where pqR has been tested and works (with options used).#
 
