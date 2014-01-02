@@ -2,7 +2,7 @@ This wiki will contain information about pqR that may change rapidly, such as on
 
 See <http://radfordneal.github.io/pqR> for general information, including the compressed tar file you can download to install pqR.  See <http://github.com/radfordneal/pqR/issues> for bug reports and their current status.
 
-The latest release is now pqR-2013-07-22.
+The latest release is now pqR-2013-12-29.  However, except as noted, the reports below are for the previous version of 2013-07-22.  There will gradually be updates for the new version. 
 
 ### Systems where pqR has been tested and works (with options used).#
 
@@ -77,13 +77,16 @@ data.table (both latest version, 1.8.8, and an earlier version, 1.7.10)
 > data.table that manages to be innocuous in R-2.15.0, or a use by data.table
 > of some non-API property of R-2.15.0 that is different in pqR.
 
-coin (version 1.0-22)
+coin (version 1.0-22) - NOW FIXED in pqR-2013-12-29.
 > Installs OK, but fails the regtest_2sample test. Also produces some differences
 > compared to the saved output in the package.  Many of these differences are also
 > produced when this package is run in R-2.15.0, but the tests don't fail.  Further
 > investigation is required to see what might be going on.
 
 msm
+> I'VE BEEN UNABLE TO REPRODUCE THIS RECENTLY.  Perhaps it was due to a buggy version of some package 
+> it uses, which has now been fixed.  Past report below...
+>
 > This package installs OK but fails when checked. Version 1.2 of msm leads to a segmentation
 > fault.  Version 1.1.1 leads to numerical results that differ from what is expected.  This
 > package has parts written in C, so it's possible that the problem is a bug in msm leading to 
