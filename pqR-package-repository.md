@@ -1,3 +1,5 @@
+Below are the packages available from the pqR repository at ftp://price.utstat.utoronto.ca
+
     abc_1.5                     ggmap_2.1                        PottsUtils_0.2-2
     abcdeFBA_0.2                GGMselect_0.1-2                  powell_1.0-0
     abd_0.2-2                   ggplot2_0.9.1                    powerGWASinteraction_1.0.0
