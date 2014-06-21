@@ -18,7 +18,7 @@ Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and shou
 
 Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
-> Tested and found to work (passes check-all) with helper threads, and without byte compiling of base and recommended packages.
+> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0 helper threads and with 3 helper threads.)
 
 > Configuration options:
 
@@ -27,7 +27,7 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
-> Tested and found to work (passes check-all) with deferred evaluation disabled (hence no helper threads, and no task merging), and with byte compiling of base and recommended packages.
+> Works (passes "make check-all") with deferred evaluation disabled (hence no helper threads and no task merging) and with byte compiling of base and recommended packages.
 
 > Configuration options:
 
@@ -36,7 +36,7 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
-> Tested and found to work (passes check-all) as a shared library (as needed for RStudio), with helper threads, and without byte compiling of base and recommended packages.
+> Works as a shared library (as needed for RStudio), with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 0 helper threads and with 3 helper threads.)
 
 > Configuration options:
 
@@ -60,7 +60,7 @@ Tests on Macs are for pqR installed from source and run in a terminal window.  T
 
 Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/. Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads.
 
-> Compiling with Apple LLVM version 5.1, tested and found to work (passes check-all) with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
+> Compiling with Apple LLVM version 5.1, works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
 
 > Configuration options:
 
@@ -69,7 +69,7 @@ Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 For
     FFLAGS="-O2 -m64 -mtune=native" \
     FCFLAGS="-O2 -m64 -mtune=native"
 
-> Compiling with gcc 4.7.3 (supports OpenMP 3.1), tested and found to work (passes check-all) with helper threads and without byte compiling of base and recommended packages.
+> Compiling with gcc 4.7.3 (supports OpenMP 3.1), works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread.)
 
 > Configuration options:
 
