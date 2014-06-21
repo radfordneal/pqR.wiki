@@ -4,7 +4,7 @@ These reports are categorized below by operating system and processor type - Lin
 
 ### Linux / Intel
 
-Ubuntu 12.04.4 LTS, Intel X5680 processor (64-bit, 6 cores), gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
+Ubuntu 12.04.4, Intel X5680 processor (64-bit, 6 cores), gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
 > Tested and found to work (passes check-all) with helper threads, and without byte compiling of base and recommended packages.
 
 Configuration options:
