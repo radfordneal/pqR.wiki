@@ -12,7 +12,11 @@ More reports will be coming soon!
 
 ### Linux / Intel
 
-Ubuntu 12.04.4, Intel X5680 processor (64-bit, 6 cores, 3.33GHz), gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
+Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
+
+Ubuntu 12.04.4, Intel X5680 processor (3.33GHz, 64-bit, 6 cores), 4 GBytes.
+
+Compiled with gcc 4.6.3 and gfortran 4.6.3, supports openMP 3.0.
 
 > Tested and found to work (passes check-all) with helper threads, and without byte compiling of base and recommended packages.
 
@@ -44,9 +48,30 @@ Ubuntu 12.04.4, Intel X5680 processor (64-bit, 6 cores, 3.33GHz), gcc 4.6.3, gfo
 
 ### Linux / Raspberry Pi
 
+Note: on the Rasberry Pi's ARM processor, the -DENABLE_ISNAN_TRICK option should work, but may not improve performance.
+
 ### Mac OS X / Intel
 
+Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
+
+Tests on Macs are for pqR installed from source and run in a terminal window.  The Mac GUI has been reported to work if helper threads are disabled, but will require modifications to work with helper threads.
+
+OS X 10.9.3 (Mavericks), Mac Pro 3,1 (early 2008), Two Intel E5462 processors (2.8GHz, 64-bit, 4 cores, 8 cores total), 32 GBytes.
+
+Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/. Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads.
+
+> Compiling with Apple LLVM version 5.1, tested and found to work (passes check-all) with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
+
+> Configuration options:
+
+   --disable-helper-threads \
+   CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+   FFLAGS="-O2 -m64 -mtune=native" \
+   FCFLAGS="-O2 -m64 -mtune=native"
+
 ### Solaris / SPARC
+
+Note: on SPARC processors, the -DENABLE_ISNAN_TRICK option does not work.
 
 ### Windows / Intel
 
