@@ -16,7 +16,7 @@ Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and shou
 
 **Ubuntu 12.04.4, Intel X5680 processor (3.33GHz, 64-bit, 6 cores), 4 GBytes.**
 
-Compiled with gcc 4.6.3 and gfortran 4.6.3, supports openMP 3.0.
+Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
 > Tested and found to work (passes check-all) with helper threads, and without byte compiling of base and recommended packages.
 
@@ -68,6 +68,18 @@ Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 For
     CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
     FFLAGS="-O2 -m64 -mtune=native" \
     FCFLAGS="-O2 -m64 -mtune=native"
+
+> Compiling with gcc 4.7.3 (supports OpenMP 3.1), tested and found to work (passes check-all) with helper threads and without byte compiling of base and recommended packages.
+
+> Configuration options:
+
+    --disable-byte-compiled-packages \
+    CC="gcc-mp-4.7" \
+    CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    FFLAGS="-O2 -m64 -mtune=native" \
+    FCFLAGS="-O2 -m64 -mtune=native" \
+    LDFLAGS="-L/opt/local/lib" \
+    R_XTRA_LIBS="/opt/local/lib/gcc47/gcc/x86_64-apple-darwin13/4.7.3/libgcc.a"
 
 ### Solaris / SPARC
 
