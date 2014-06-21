@@ -8,7 +8,7 @@ These packages pass all checks (including running vignettes) on an Ubuntu 12.04 
 
 This collection was created starting with the complete set of CRAN packages as of 2012-06-25.  Packages were then eliminated if they were not suitable for Linux, or if their licence was unacceptable, or if they failed their checks with R-2.15.0 as well as with pqR (though sometimes a more recent version of the package that works was found), or if they required installation of Linux software not readily available with apt-get.  Also, some packages were added, or upgraded to more recent versions, in order to produce a collection of packages that all pass their checks if the entire set of packages is first installed from this repository.  Finally, a few packages from bioconductor.org were added.
 
-The list of packages in this repository is [here](good-packages).  To use the repository when installing packages, simply include the argument repos="ftp://price.utstat.utoronto.ca" in the call of install.packages.  For example:
+The list of packages in this repository is [[here|pqR-package-repository-contents]].  To use the repository when installing packages, simply include the argument repos="ftp://price.utstat.utoronto.ca" in the call of install.packages.  For example:
 
     install.packages ("ggplot2", repos="ftp://price.utstat.utoronto.ca")
 
