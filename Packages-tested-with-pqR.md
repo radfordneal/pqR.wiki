@@ -1,6 +1,6 @@
 This page reports on R packages that do and do not work with pqR.
 
-# A repository of packages that work with pqR
+## A repository of packages that work with pqR
 
 A collection of 3438 packages that are known to work with pqR-2014-06-19 is available from the ftp://price.utstat.utoronto.ca repository.  The 29 base and recommended packages distributed with pqR are also known to work.
 
@@ -12,15 +12,15 @@ The list of packages in this repository is [here](good-packages).  To use the re
 
     `install.packages ("ggplot2", repos="ftp://price.utstat.utoronto.ca")`
 
-# Packages that do not work with pqR
+## Packages that do not work with pqR
 
 At present (2014-06-20) no packages are known to fail with pqR-2014-06-19 because of bugs in pqR, or incompatibilties of pqR with R-2.15.0 (except for `ltm`, which is incompatible with pqR because pqR has been changed to be compatible with later R Core releases).  Of course, a number of packages state that they depend on a version of R later than 2.15.0, and these have not been tested with pqR (though some might work, if their declared dependence is actually unnecessary).
 
 Below, are some commonly-used packages that do not work with pqR.  Of course, packages that depend on these packages will also not work with pqR.
 
-`data.table`
+`data.table` - current version 1.9.2 and earlier versions.
 
-> This package 
+> Version 1.8.10 and earlier versions of this package contained code that modified an object without first checking that it was unshared (ie, had NAMED of 0).  This happened to work in R-2.15.0, but not in pqR, and probably not in R-3.1.0.  Version 1.9.2 has eliminated some such modifications, but apparently not all, since it also doesn't pass its tests with pqR-2014-06-19.
 
 `ltm` - current version 1.0.0 and earlier versions.
 
