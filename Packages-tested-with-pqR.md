@@ -14,9 +14,11 @@ The list of packages in this repository is [here](good-packages).  To use the re
 
 ### Packages that do not work with pqR
 
-At present (2014-06-20) no packages are known to fail with pqR-2014-06-19 because of bugs in pqR, or incompatibilties of pqR with R-2.15.0 (except for ltm, which is incompatible with pqR because pqR has been changed to be compatible with later R Core releases).  Of course, a number of packages state that they depend on a version of R later than 2.15.0 (on which pqR is based), and these have not been tested with pqR (though some might work, if their declared dependence is actually unnecessary).
+At present (2014-06-20) there are no packages that are known to fail with pqR-2014-06-19 because of bugs in pqR, or incompatibilties of pqR with R-2.15.0.  An exception is ltm, which is incompatible with pqR because pqR has been changed to be compatible with later R Core releases.  Also, a few packages do dubious things that don't work in pqR, but that happen to work in R-2.15.0, though it is clear that such things are not intended to work even in R-2.15.0.
 
-Below, are some commonly-used packages that do not work with pqR.  Of course, packages that depend on these packages will also not work with pqR.
+Of course, a number of packages state that they depend on a version of R later than 2.15.0, on which pqR is based, and these have not been tested with pqR (though some might work, if their declared dependence is actually unnecessary).
+
+Below, are some packages that do not work with pqR.  Of course, packages that depend on these packages will also not work with pqR.
 
 data.table - current version 1.9.2 and earlier versions.
 
