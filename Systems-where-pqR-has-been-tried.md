@@ -1,6 +1,12 @@
-This page will contain reports on which systems pqR has been tested on, including configuration options used, and whether all checks from "make check-all" were passed.  Note that many combinations of configuration options are possible, not all of which have been tested on every system, but any that are known not to work are noted.
+This page will contain reports on which systems pqR has been tested on, including configuration options used, and whether all checks from "make check-all" were passed.
+
+Failures of checks due to Latex or related software not being installed are ignored. (But pqR does pass these checks on systems with the appropriate software.)
+
+Note that many combinations of configuration options are possible, not all of which have been tested on every system, but any that are known not to work are noted.
 
 These reports are categorized below by operating system and processor type - Linux / Intel, Linux / Rasberry Pi, Mac OS / Intel, Solaris / SPARC, Windows / Intel.
+
+The reports below are for pqR-2014-06-19.
 
 More reports will be coming soon!
 
