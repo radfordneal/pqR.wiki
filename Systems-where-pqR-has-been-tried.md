@@ -64,10 +64,10 @@ Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 For
 
 > Configuration options:
 
-   --disable-helper-threads \
-   CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
-   FFLAGS="-O2 -m64 -mtune=native" \
-   FCFLAGS="-O2 -m64 -mtune=native"
+    --disable-helper-threads \
+    CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    FFLAGS="-O2 -m64 -mtune=native" \
+    FCFLAGS="-O2 -m64 -mtune=native"
 
 ### Solaris / SPARC
 
