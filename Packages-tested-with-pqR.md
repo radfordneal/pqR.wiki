@@ -1,1 +1,28 @@
-This page will soon contain reports of which packages have been tested with pqR, and whether they passed their checks.
+This page reports on R packages that do and do not work with pqR.
+
+# A repository of packages that work with pqR
+
+A collection of 3438 packages that are known to work with pqR-2014-06-19 is available from the ftp://price.utstat.utoronto.ca repository.  The 29 base and recommended packages distributed with pqR are also known to work.
+
+These packages pass all checks (including running vignettes) on an Ubuntu 12.04 system with a 64-bit Intel processor, except that BiocGenerics can't complete some checks that need other packages from bioconductor.org that are not in this repository.  Also, some packages fail unless run in a UTF-8 or Latin-1 locale (not C/POSIX), some packages require software that is not installed by default with Ubuntu 12.04, and some packages may fail if an external URL cannot be found (all were found in a recent run, but one seems to have already disappeared).
+
+The collection was created starting with the complete set of CRAN packages as of 2012-06-25.  Packages were then eliminated if they were not suitable for Linux, or if their licence was unacceptable, or if they failed their checks with R-2.15.0 as well as with pqR (though sometimes a more recent version of the package that works was found), or if they required installation of software packages not readily available with "apt-get".  Also, some packages were added, or upgraded to more recent versions, in order to produce a collection of packages that all pass their checks if the entire set of packages is first installed from this repository.  Finally, a few packages from bioconductor.org were added.
+
+The list of packages in this repository is [here](good-packages).  To use the repository when installing packages, simply include the argument `repos="ftp://price.utstat.utoronto.ca"` in the call of `install.packages`.  For example:
+
+    `install.packages ("ggplot2", repos="ftp://price.utstat.utoronto.ca")`
+
+# Packages that do not work with pqR
+
+At present (2014-06-20) no packages are known to fail with pqR-2014-06-19 because of bugs in pqR, or incompatibilties of pqR with R-2.15.0 (except for `ltm`, which is incompatible with pqR because pqR has been changed to be compatible with later R Core releases).  Of course, a number of packages state that they depend on a version of R later than 2.15.0, and these have not been tested with pqR (though some might work, if their declared dependence is actually unnecessary).
+
+Below, are some commonly-used packages that do not work with pqR.  Of course, packages that depend on these packages will also not work with pqR.
+
+`data.table`
+
+> This package 
+
+`ltm` - current version 1.0.0 and earlier versions.
+
+> This package contains the code `diag(rep("-", x$nitems))`, which is intended to create a matrix of strings, and does in R-2.15.0, but which creates a numeric matrix with NA on the diagonal in R-3.1.0, and now also in pqR-2014-06-19.
+
