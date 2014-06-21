@@ -6,13 +6,13 @@ More reports will be coming soon!
 
 ### Linux / Intel
 
-Ubuntu 12.04.4, Intel X5680 processor (64-bit, 6 cores), gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
+Ubuntu 12.04.4, Intel X5680 processor (64-bit, 6 cores, 3.33GHz), gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
+
 > Tested and found to work (passes check-all) with helper threads, and without byte compiling of base and recommended packages.
 
 > Configuration options:
 
     --disable-byte-compiled-packages \
-    R_PAPERSIZE=letter \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
@@ -22,7 +22,6 @@ Ubuntu 12.04.4, Intel X5680 processor (64-bit, 6 cores), gcc 4.6.3, gfortran 4.6
 > Configuration options:
 
     --disable-deferred-evaluation \
-    R_PAPERSIZE=letter \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
@@ -33,7 +32,6 @@ Ubuntu 12.04.4, Intel X5680 processor (64-bit, 6 cores), gcc 4.6.3, gfortran 4.6
 
     --disable-byte-compiled-packages \
     --enable-R-shlib \
-    R_PAPERSIZE=letter \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
