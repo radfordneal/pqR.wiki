@@ -5,7 +5,8 @@ These reports are categorized below by operating system and processor type - Lin
 ### Linux / Intel
 
 Ubuntu 12.04.4 LTS, Intel X5680 processor (64-bit, 6 cores), gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
-> Tested and found to work (passes check-all) with helper threads, and without byte compiling of base and recommended packages.  
+> Tested and found to work (passes check-all) with helper threads, and without byte compiling of base and recommended packages.
+
 Configuration options:
 
     --disable-byte-compiled-packages \
@@ -14,7 +15,8 @@ Configuration options:
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
-> Tested and found to work (passes check-all) with deferred evaluation disabled (hence no helper threads, and no task merging), and with byte compiling of base and recommended packages.  
+> Tested and found to work (passes check-all) with deferred evaluation disabled (hence no helper threads, and no task merging), and with byte compiling of base and recommended packages.
+
 Configuration options:
 
     --disable-deferred-evaluation \
@@ -23,7 +25,8 @@ Configuration options:
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
-> Tested and found to work (passes check-all) as a shared library (as needed for RStudio), with helper threads, and without byte compiling of base and recommended packages.  
+> Tested and found to work (passes check-all) as a shared library (as needed for RStudio), with helper threads, and without byte compiling of base and recommended packages.
+
 Configuration options:
 
     --disable-byte-compiled-packages \
