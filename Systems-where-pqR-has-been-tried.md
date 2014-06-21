@@ -2,6 +2,8 @@ This page will contain reports on which systems pqR has been tested on, includin
 
 These reports are categorized below by operating system and processor type - Linux / Intel, Linux / Rasberry Pi, Mac OS / Intel, Solaris / SPARC, Windows / Intel.
 
+More reports will be coming soon!
+
 ### Linux / Intel
 
 Ubuntu 12.04.4, Intel X5680 processor (64-bit, 6 cores), gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
