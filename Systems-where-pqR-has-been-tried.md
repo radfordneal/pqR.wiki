@@ -1,8 +1,34 @@
-This page will contain reports on which systems pqR has been tested on, including configuration options used, and whether all checks were passed.
+This page will contain reports on which systems pqR has been tested on, including configuration options used, and whether all checks were passed.  Note that many combinations of configuration options are possible, not all of which have been tested on every system, but any that are known not to work are noted.
 
 These reports are categorized below by operating system and processor type - Linux / Intel, Linux / Rasberry Pi, Mac OS / Intel, Solaris / SPARC, Windows / Intel.
 
 ### Linux / Intel
+
+Ubuntu 12.04.4 LTS, Intel X5680 processor (64-bit, 6 cores), gcc 4.6.3, gfortran 4.6.3, openMP 3.0.
+> Tested and found to work (passes check-all) with helper threads, and without byte compiling of base and recommended packages.  
+Configuration options:
+    --disable-byte-compiled-packages \
+    R_PAPERSIZE=letter \
+    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    FFLAGS="-g -O2 -march=native -mtune=native" \
+    FCFLAGS="-g -O2 -march=native -mtune=native"
+
+> Tested and found to work (passes check-all) with deferred evaluation disabled (hence no helper threads, and no task merging), and with byte compiling of base and recommended packages.  
+Configuration options:
+    --disable-deferred-evaluation \
+    R_PAPERSIZE=letter \
+    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    FFLAGS="-g -O2 -march=native -mtune=native" \
+    FCFLAGS="-g -O2 -march=native -mtune=native"
+
+> Tested and found to work (passes check-all) as a shared library (as needed for RStudio), with helper threads, and without byte compiling of base and recommended packages.  
+Configuration options:
+    --disable-byte-compiled-packages \
+    --enable-R-shlib \
+    R_PAPERSIZE=letter \
+    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    FFLAGS="-g -O2 -march=native -mtune=native" \
+    FCFLAGS="-g -O2 -march=native -mtune=native"
 
 ### Linux / Raspberry Pi
 
