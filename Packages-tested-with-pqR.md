@@ -10,7 +10,7 @@ This collection was created starting with the complete set of CRAN packages as o
 
 The list of packages in this repository is [here](good-packages).  To use the repository when installing packages, simply include the argument repos="ftp://price.utstat.utoronto.ca" in the call of install.packages.  For example:
 
-    `install.packages ("ggplot2", repos="ftp://price.utstat.utoronto.ca")`
+    install.packages ("ggplot2", repos="ftp://price.utstat.utoronto.ca")
 
 ### Packages that do not work with pqR
 
