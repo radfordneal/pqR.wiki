@@ -56,7 +56,7 @@ Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and shou
 
 Tests on Macs are for pqR installed from source and run in a terminal window.  The Mac GUI has been reported to work if helper threads are disabled, but will require modifications to work with helper threads.
 
-OS X 10.9.3 (Mavericks), Mac Pro 3,1 (early 2008), Two Intel E5462 processors (2.8GHz, 64-bit, 4 cores, 8 cores total), 32 GBytes.
+**OS X 10.9.3 (Mavericks), Mac Pro 3,1 (early 2008), Two Intel E5462 processors (2.8GHz, 64-bit, 4 cores, 8 cores total), 32 GBytes.**
 
 Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/. Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads.
 
