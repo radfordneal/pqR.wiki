@@ -1,6 +1,12 @@
-This wiki will contain information about pqR that may change rapidly, such as on what systems pqR is known to build correctly or incorrectly, and which packages have known problems with pqR.
+This wiki contains information about pqR that may change rapidly. See <http://pqR-project.org> for general information, including the compressed tar file you can download to install pqR.  See <http://github.com/radfordneal/pqR/issues> for bug reports and their current status.
 
-See <http://pqR-project.org> for general information, including the compressed tar file you can download to install pqR.  See <http://github.com/radfordneal/pqR/issues> for bug reports and their current status.
+  * [Packages that do or do not work with pqR](Packages-tested-with-pqR).
+
+    Includes information on a repository of packages known to work with pqR.
+
+  * Systems on which pqR does or does not work.
+
+    Includes configuration options required for various systems.
 
 The latest release is now pqR-2014-06-19.  However, except as noted, the reports below are for the previous version of 2013-07-22.  There will be updates for the new version soon.
 
@@ -62,33 +68,3 @@ Rasbian Linux, ARM v6 processor, gcc 4.6.3, gfortran 4.6.3.  (The Raspberry Pi m
 > Configuring with -O1 improves the results, but there are still some differences found
 > with "make check-all".  The gcc documentation mentions a bug corrected in gcc 4.7.2 that may
 > explain some or all of this. 
-
-### Packages with known problems.#
-
-Rcpp and RcppArmadillo 
-> The latest versions will not install because they depend on R-2.15.1 or later.
-> Rcpp 0.9.10 and RcppArmadillo 0.3.2.0 install without error.
-
-data.table (both latest version, 1.8.8, and an earlier version, 1.7.10)
-> Installs and does its examples OK, but fails one of its tests, in a
-> way that indicates some substantial corruption of objects.  This package
-> makes extensive use of C code that manipulates details of the internal 
-> structures of objects.  The problem could be a bug in pqR, a bug in 
-> data.table that manages to be innocuous in R-2.15.0, or a use by data.table
-> of some non-API property of R-2.15.0 that is different in pqR.
-
-coin (version 1.0-22) - NOW FIXED in pqR-2013-12-29.
-> Installs OK, but fails the regtest_2sample test. Also produces some differences
-> compared to the saved output in the package.  Many of these differences are also
-> produced when this package is run in R-2.15.0, but the tests don't fail.  Further
-> investigation is required to see what might be going on.
-
-msm
-> I'VE BEEN UNABLE TO REPRODUCE THIS RECENTLY.  Perhaps it was due to a buggy version of some package 
-> it uses, which has now been fixed.  Past report below...
->
-> This package installs OK but fails when checked. Version 1.2 of msm leads to a segmentation
-> fault.  Version 1.1.1 leads to numerical results that differ from what is expected.  This
-> package has parts written in C, so it's possible that the problem is a bug in msm leading to 
-> an out-of-bounds store to memory.  The bad behaviour is the same in R-2.15.0, when it's compiled 
-> in the same way as pqR, so it seems that this isn't a problem introduced in pqR.
