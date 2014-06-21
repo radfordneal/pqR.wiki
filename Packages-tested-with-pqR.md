@@ -22,7 +22,7 @@ Below, are some packages that do not work with pqR.  Of course, packages that de
 
 data.table - current version 1.9.2 and earlier versions.
 
-> Version 1.8.10 and earlier versions of this package contained code that modified an object without first checking that it was unshared (ie, had NAMED of 0).  This happened to work in R-2.15.0, but not in pqR, and probably not in R-3.1.0.  Version 1.9.2 has eliminated some such modifications, but apparently not all, since it also doesn't pass its tests with pqR-2014-06-19.
+> Version 1.8.10 and earlier versions of this package contained code that modified an object without first checking that it was unshared (ie, had NAMED of 0).  This happened to work in R-2.15.0, but not in pqR, and probably not in R-3.1.0.  Version 1.9.2 has eliminated some such object modifications, but apparently not all, since it also doesn't pass its tests with pqR-2014-06-19.
 
 ltm - current version 1.0.0 and earlier versions.
 
