@@ -14,7 +14,7 @@ More reports will be coming soon!
 
 Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
 
-Ubuntu 12.04.4, Intel X5680 processor (3.33GHz, 64-bit, 6 cores), 4 GBytes.
+**Ubuntu 12.04.4, Intel X5680 processor (3.33GHz, 64-bit, 6 cores), 4 GBytes.**
 
 Compiled with gcc 4.6.3 and gfortran 4.6.3, supports openMP 3.0.
 
