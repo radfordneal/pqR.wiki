@@ -8,8 +8,6 @@ These reports are categorized below by operating system and processor type - Lin
 
 The reports below are for pqR-2014-06-19.
 
-More reports will be coming soon!
-
 ### Linux / Intel
 
 Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
