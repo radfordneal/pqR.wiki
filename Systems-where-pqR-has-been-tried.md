@@ -61,7 +61,7 @@ Compiled with gcc 4.4.7 (supports OpenMP 3.0) and gfortran 4.4.7.
 
 Note: on the Rasberry Pi's ARM processor, the -DENABLE_ISNAN_TRICK option should work, but may not improve performance.
 
-**Rasbian Linux, Raspberry Pi Model B with ARMv6-compatible processor (700MHz, 32-bit, single core), 512MBytes.**
+**Rasbian Linux, Raspberry Pi Model B with ARMv6-compatible processor (700MHz, 32-bit, single core), 512 MBytes RAM.**
 
 Two compiler sets were tried - gcc 4.6.3 + gfortran 4.6.3 and gcc 4.7.2 + gfortran 4.7.2.
 
