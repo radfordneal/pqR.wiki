@@ -112,7 +112,7 @@ For all configurations, tests from "make check-all" all passed, except for a str
     FFLAGS='-g -O2' \
     FCFLAGS='-g -O2'
 
-> Compiling with cc, works with helper threads and without byte compiling of base and recommended packages. The -DASSUME_ATOMIC_READ_CHAR option is used to speed up operations with helper threads (the OpenMP implementation seems to unnecessarily perform a lock operation for atomic access to a byte). Tested by running "make check-all" with 0 helper threads and with 3 helper threads.  Note that although it works with helper threads, the threads run continually even when they have nothing to do, a problem which I have so far not been able to solve by fiddling with the OpenMP options.
+> Compiling with cc, works with helper threads and without byte compiling of base and recommended packages. The -DASSUME_ATOMIC_READ_CHAR option is used to speed up operations with helper threads (the OpenMP implementation seems to unnecessarily perform a lock operation for atomic access to a byte). Tested by running "make check-all" with 0 helper threads and with 3 helper threads.  Note that although it works with helper threads, the threads run continually even when they have nothing to do, a problem which I have so far not been able to solve by fiddling with the Solaris OpenMP options.
 
 > Configuration options:
 
