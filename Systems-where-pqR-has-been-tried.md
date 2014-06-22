@@ -69,7 +69,7 @@ Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 For
     FFLAGS="-O2 -m64 -mtune=native" \
     FCFLAGS="-O2 -m64 -mtune=native"
 
-> Compiling with gcc 4.7.3 (supports OpenMP 3.1), works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread.)
+> Compiling with gcc 4.7.3 (supports OpenMP 3.1), works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread and with 5 helper threads.)
 
 > Configuration options:
 
