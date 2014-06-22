@@ -2,7 +2,7 @@ This page will contain reports on which systems pqR has been tested on, includin
 
 Failures of checks due to Latex or related software not being installed are ignored. (But pqR does pass these checks on systems with the appropriate software.)
 
-Note that many combinations of configuration options are possible, not all of which have been tested on every system, but any that are known not to work are noted.
+See the pqR [installation instructions](http://pqR-project.org/INSTALL.txt) and pqR's [R-admin manual](http://pqR-project.org/R-admin.html) for information on configuration of pqR. Note that many combinations of configuration options are possible, not all of which have been tested on every system, but any that are known not to work are noted.
 
 These reports are categorized below by operating system and processor type - Linux / Intel, Linux / Rasberry Pi, Mac OS / Intel, Solaris / SPARC, Windows / Intel.
 
