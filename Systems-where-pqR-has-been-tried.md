@@ -14,7 +14,7 @@ More reports will be coming soon!
 
 Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
 
-**Ubuntu 12.04.4, Intel X5680 processor (3.33GHz, 64-bit, 6 cores), 4 GBytes.**
+**Ubuntu 12.04.4, Dell system with Intel X5680 processor (3.33GHz, 64-bit, 6 cores), 4 GBytes RAM.**
 
 Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
@@ -56,7 +56,7 @@ Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and shou
 
 Tests on Macs are for pqR installed from source and run in a terminal window.  The Mac GUI has been reported to work if helper threads are disabled, but will require modifications to work with helper threads.
 
-**OS X 10.9.3 (Mavericks), Mac Pro 3,1 (early 2008), Two Intel E5462 processors (2.8GHz, 64-bit, 4 cores, 8 cores total), 32 GBytes.**
+**OS X 10.9.3 (Mavericks), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8GHz, 64-bit, 4 cores each, 8 cores total), 32 GBytes RAM.**
 
 Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/. Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads.
 
@@ -84,6 +84,41 @@ Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 For
 ### Solaris / SPARC
 
 Note: on SPARC processors, the -DENABLE_ISNAN_TRICK option does not work.
+
+**SunOS 5.10, Sun Fire V880 with 8 UltraSPARC-III+ processors (1.2 GHz, 1 core each, 8 cores total), 24 GBytes RAM.**
+
+Two C compilers were tried - gcc 3.4.3, which does not allow for helper threads (lack of OpenMP support), and the Solaris C compiler (cc), version 5.12, which does allow for helper threads (using OpenMP 3.1). All configurations used the Solaris f95 Fortran compiler, version 8.6.
+
+For all configurations, tests from "make check-all" all passed, except for a strange syntax error after all tests completed for the "parallel" package. This strange error also occurs with R-2.15.0, so it isn't related to changes for pqR.
+
+> Compiling with gcc 3.4.3, works without helper threads and without byte compiling of base and recommended packages. 
+
+> Configuration options:
+
+    --disable-helper-threads \
+    --disable-byte-compiled-packages \
+    CC=gcc \
+    CFLAGS='-g -O2' \
+    FFLAGS='-g -O2' \
+    FCFLAGS='-g -O2'
+
+> Compiling with gcc 3.4.3, works without helper threads and with byte compiling of base and recommended packages. 
+
+> Configuration options:
+
+    --disable-helper-threads \
+    CC=gcc \
+    CFLAGS='-g -O2' \
+    FFLAGS='-g -O2' \
+    FCFLAGS='-g -O2'
+
+> Compiling with cc, works with helper threads and without byte compiling of base and recommended packages. The -DASSUME_ATOMIC_READ_CHAR option is used to speed up operations with helper threads (the OpenMP implementation seems to unnecessarily perform a lock operation for atomic access to a byte).
+
+> Configuration options:
+
+    --disable-byte-compiled-packages \
+    CC=cc \
+    CFLAGS='-g -O3 -DASSUME_ATOMIC_READ_CHAR'
 
 ### Windows / Intel
 
