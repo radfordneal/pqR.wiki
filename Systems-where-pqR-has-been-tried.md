@@ -102,7 +102,7 @@ Note: on SPARC processors, the -DENABLE_ISNAN_TRICK option does not work.
 
 Two C compilers were tried - gcc 3.4.3, which does not allow for helper threads (lack of OpenMP support), and the Solaris C compiler (cc), version 5.12, which does allow for helper threads (using OpenMP 3.1). All configurations used the Solaris f95 Fortran compiler, version 8.6.
 
-For all configurations, tests from "make check-all" all passed, except for a strange syntax error after all tests complete for the "parallel" package. This strange error also occurs with R-2.15.0, so it isn't related to changes for pqR.
+For all configurations, tests from "make check-all" all passed, except for a strange syntax error after one test completes for the "parallel" package. This strange error also occurs with R-2.15.0, so it isn't related to changes for pqR.
 
 > Compiling with gcc 3.4.3, works without helper threads and without byte compiling of base and recommended packages. 
 
