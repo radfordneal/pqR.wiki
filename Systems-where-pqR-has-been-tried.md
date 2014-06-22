@@ -63,6 +63,46 @@ Compiled with gcc 4.4.7 (supports OpenMP 3.0) and gfortran 4.4.7.
 
 Note: on the Rasberry Pi's ARM processor, the -DENABLE_ISNAN_TRICK option should work, but may not improve performance.
 
+**Rasbian Linux, Raspberry Pi Model B with ARMv6-compatible processor (700MHz, 32-bit, single core), 512MBytes.**
+
+Two compiler sets were tried - gcc 4.6.3 + gfortran 4.6.3 and gcc 4.7.2 + gfortran 4.7.2.
+
+Additional software was installed in addition to what comes with the Rasbian release, by running "apt-get install" for gfortran, libreadline-dev, xorg-dev, gcc-4.7, and gfortran-4.7 (the last two are  needed only if version 4.7.2 of the compilers is to be used).
+
+Helper threads were disabled, since this system has only a single core, so no benefit would be expected.
+
+With all configurations, there are errors (non-fatal, in the pqR version of the test scripts) when "xz" compression is attempted, due to lack of memory (error code 5).  These tests succeed if the size of the system swap file is increased from 100 to 300 MBytes by editing /etc/dphys-swap (and then rebooting).
+
+> Compiling with gcc 4.6.3 and gfortran 4.6.3, works (passes "make check-all", apart from possible failure of "xz" compression) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
+
+> Configuration options:
+
+    --disable-helper-threads \
+    --disable-byte-compiled-packages \
+    CFLAGS="-g -O" \
+    FFLAGS="-g -O" \
+    FCFLAGS="-g -O"
+
+> Compiling with gcc 4.7.2 and gfortran 4.7.2, works (passes "make check-all", apart from possible failure of "xz" compression) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
+
+> Configuration options:
+
+    --disable-helper-threads \
+    --disable-byte-compiled-packages \
+    CC="gcc-4.7" \
+    CFLAGS="-g -O" \
+    F77="gfortran-4.7" \
+    FFLAGS="-g -O" \
+    FC="gfortran-4.7" \
+    FCFLAGS="-g -O"
+
+For both version 4.6.3 and version 4.7.2 of the compilers, compiling with "-O2" mostly works, but produces some numerical differences in examples from the "stats" package.  The differences can be seen in this example (slightly modified from the test script):
+
+    d <- density(faithful$eruptions, bw = "sj")
+    fe <- sort(faithful$eruptions)
+    dw <- density(unique(fe), weights = table(fe)/length(fe), bw = d$bw)
+    summary(dw$y)
+
 ### Mac OS X / Intel
 
 Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
