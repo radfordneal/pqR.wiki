@@ -44,7 +44,7 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
-**Red Hat Enterprise Linux Server 6.5, Dell system with two Intel X5680 processors (3.33 GHz, 64-bit, 6 cores each, 12 cores total), 46 GBytes RAM.**
+**Red Hat Enterprise Linux Server 6.5, Dell PowerEdge R710 system with two Intel X5680 processors (3.33 GHz, 64-bit, 6 cores each, 12 cores total), 48 GBytes RAM.**
 
 Compiled with gcc 4.4.7 (supports OpenMP 3.0) and gfortran 4.4.7.
 
