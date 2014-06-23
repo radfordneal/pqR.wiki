@@ -186,13 +186,13 @@ With both compilers, builds pass "make check-all" except for one error in reg-te
 
 > Configuration options:
 
-  --disable-byte-compiled-packages \
-  CC="gcc-mp-4.7" \
-  CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
-  FFLAGS="-O2 -m64 -mtune=native" \
-  FCFLAGS="-O2 -m64 -mtune=native" \
-  LDFLAGS="-L/opt/local/lib" \
-  R_XTRA_LIBS="/opt/local/lib/gcc47/gcc/x86_64-apple-darwin10/4.7.3/libgcc.a"
+    --disable-byte-compiled-packages \
+    CC="gcc-mp-4.7" \
+    CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    FFLAGS="-O2 -m64 -mtune=native" \
+    FCFLAGS="-O2 -m64 -mtune=native" \
+    LDFLAGS="-L/opt/local/lib" \
+    R_XTRA_LIBS="/opt/local/lib/gcc47/gcc/x86_64-apple-darwin10/4.7.3/libgcc.a"
 
 
 ### Solaris / SPARC
