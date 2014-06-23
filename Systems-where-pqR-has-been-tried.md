@@ -57,7 +57,7 @@ Compiled with gcc 4.4.7 (supports OpenMP 3.0) and gfortran 4.4.7.
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
-**Ubuntu 12.04.4, Dell system with Pentium 4 processor (3.06 GHz, 32-bit, single core), 2 GBytes RAM.**
+**Ubuntu 12.04.4, Dell Precision 350 system with Pentium 4 processor (3.06 GHz, 32-bit, single core), 2 GBytes RAM.**
 
 Compiled with gcc 4.6.3 and gfortran 4.6.3.
 
