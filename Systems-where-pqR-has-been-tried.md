@@ -12,7 +12,7 @@ The reports below are for pqR-2014-06-19.
 
 Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
 
-**Ubuntu 12.04.4, Dell system with Intel X5680 processor (3.33 GHz, 64-bit, 6 cores), 4 GBytes RAM.**
+**Ubuntu 12.04.4, Dell Precision T7500 system with Intel X5680 processor (3.33 GHz, 64-bit, 6 cores), 4 GBytes RAM.**
 
 Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
