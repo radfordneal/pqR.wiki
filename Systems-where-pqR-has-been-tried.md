@@ -4,7 +4,7 @@ Failures of checks due to Latex or related software not being installed are igno
 
 See the pqR [installation instructions](http://pqR-project.org/INSTALL.txt) and pqR's [R-admin manual](http://pqR-project.org/R-admin.html) for information on configuration of pqR. Note that many combinations of configuration options are possible, not all of which have been tested on every system, but any that are known not to work are noted.
 
-These reports are categorized below by operating system and processor type - Linux / Intel, Linux / Rasberry Pi, Mac OS / Intel, Solaris / SPARC, Windows / Intel.
+These reports are categorized below by operating system and processor type - Linux / Intel, Linux / Rasberry Pi, Mac OS X / Intel, Solaris / SPARC, Microsoft Windows / Intel.
 
 The reports below are for pqR-2014-06-19.
 
@@ -164,6 +164,37 @@ Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 For
     LDFLAGS="-L/opt/local/lib" \
     R_XTRA_LIBS="/opt/local/lib/gcc47/gcc/x86_64-apple-darwin13/4.7.3/libgcc.a"
 
+
+**OS X 10.6.8 (Snow Leopard), MacBookAir 3,1 (late 2010) with Intel Core 2 Duo processor (1.4 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
+
+Apple's Xcode 3.2.6 and X11 were used. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/. Two C compilers were tried - the gcc 4.2.1 compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads.
+
+With both compilers, builds pass "make check-all" except for one error in reg-tests-1b, in which the following expression fails to produce an error (instead returning a match of length zero):
+
+    regexpr("a{2-}", "")
+
+> Compiling with gcc 4.2.1, works (passes "make check-all" except as noted above) with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
+
+> Configuration options:
+
+    --disable-helper-threads \
+    CFLAGS="-g -O2 -m64 -mtune=native -DENABLE_ISNAN_TRICK" \
+    FFLAGS="-O2 -m64 -mtune=native" \
+    FCFLAGS="-O2 -m64 -mtune=native"
+
+> Compiling with gcc 4.7.3, works (passes "make check-all" except as noted above) with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 0 helper threads and with 1 helper thread.)
+
+> Configuration options:
+
+  --disable-byte-compiled-packages \
+  CC="gcc-mp-4.7" \
+  CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+  FFLAGS="-O2 -m64 -mtune=native" \
+  FCFLAGS="-O2 -m64 -mtune=native" \
+  LDFLAGS="-L/opt/local/lib" \
+  R_XTRA_LIBS="/opt/local/lib/gcc47/gcc/x86_64-apple-darwin10/4.7.3/libgcc.a"
+
+
 ### Solaris / SPARC
 
 Note: on SPARC processors, the -DENABLE_ISNAN_TRICK option does not work.
@@ -203,6 +234,6 @@ For all configurations, tests from "make check-all" all passed, except for a str
     CC=cc \
     CFLAGS='-g -O3 -DASSUME_ATOMIC_READ_CHAR'
 
-### Windows / Intel
+### Microsoft Windows / Intel
 
 People have reported success at building pqR for Microsoft Windows systems, but there could still be problems with some configurations.  Detailed reports are not yet included here.
