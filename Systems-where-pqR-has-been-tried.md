@@ -12,7 +12,7 @@ The reports below are for pqR-2014-06-19.
 
 Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
 
-**Ubuntu 12.04.4, Dell system with Intel X5680 processor (3.33GHz, 64-bit, 6 cores), 4 GBytes RAM.**
+**Ubuntu 12.04.4, Dell system with Intel X5680 processor (3.33 GHz, 64-bit, 6 cores), 4 GBytes RAM.**
 
 Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
@@ -57,11 +57,43 @@ Compiled with gcc 4.4.7 (supports OpenMP 3.0) and gfortran 4.4.7.
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
+**Ubuntu 12.04.4, Dell system with Pentium 4 processor (3.06 GHz, 32-bit, single core), 2 GBytes RAM.**
+
+Compiled with gcc 4.6.3 and gfortran 4.6.3.
+
+Helper threads were disabled, since this system has only a single core, so no benefit would be expected.
+
+> Works with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance.  (Note that using SSE2 instructions is the default for 64-bit processors, since all 64-bit processors have them.)
+
+> Configuration options:
+
+    --disable-helper-threads \
+    --disable-byte-compiled-packages \
+    CFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK' \
+    FFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
+    FCFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse'
+
+**Ubuntu 12.04.4, Dell Optiplex GX200 system with Pentium III processor (1 GHz, 32-bit, single core), 1 GByte RAM.**
+
+Compiled with gcc 4.6.3 and gfortran 4.6.3.
+
+Helper threads were disabled, since this system has only a single core, so no benefit would be expected.
+
+> Works with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  Since this processor does not support the SSE2 instructions, so the 387 FPU is used for floating point operations.
+
+> Configuration options:
+
+    --disable-helper-threads \
+    --disable-byte-compiled-packages \
+    CFLAGS='-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK' \
+    FFLAGS='-g -O2 -march=native -mtune=native' \
+    FCFLAGS='-g -O2 -march=native -mtune=native'
+
 ### Linux / Raspberry Pi
 
 Note: on the Rasberry Pi's ARM processor, the -DENABLE_ISNAN_TRICK option should work, but may not improve performance.
 
-**Rasbian Linux, Raspberry Pi Model B with ARMv6-compatible processor (700MHz, 32-bit, single core), 512 MBytes RAM.**
+**Rasbian Linux, Raspberry Pi Model B with ARMv6-compatible processor (700 MHz, 32-bit, single core), 512 MBytes RAM.**
 
 Two compiler sets were tried - gcc 4.6.3 + gfortran 4.6.3 and gcc 4.7.2 + gfortran 4.7.2.
 
@@ -107,7 +139,7 @@ Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and shou
 
 Tests on Macs are for pqR installed from source and run in a terminal window.  The Mac GUI has been reported to work if helper threads are disabled, but will require modifications to work with helper threads.
 
-**OS X 10.9.3 (Mavericks), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8GHz, 64-bit, 4 cores each, 8 cores total), 32 GBytes RAM.**
+**OS X 10.9.3 (Mavericks), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 32 GBytes RAM.**
 
 Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/. Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads.
 
