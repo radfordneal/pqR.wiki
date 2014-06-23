@@ -182,7 +182,7 @@ With both compilers, builds pass "make check-all" except for one error in reg-te
     FFLAGS="-O2 -m64 -mtune=native" \
     FCFLAGS="-O2 -m64 -mtune=native"
 
-> Compiling with gcc 4.7.3, works (passes "make check-all" except as noted above) with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 0 helper threads and with 1 helper thread.)
+> Compiling with gcc 4.7.3 (supports OpenMP 3.1), works (passes "make check-all" except as noted above) with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 0 helper threads and with 1 helper thread.)
 
 > Configuration options:
 
