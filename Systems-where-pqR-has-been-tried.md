@@ -4,6 +4,8 @@ Failures of checks due to Latex or related software not being installed are igno
 
 See the pqR [installation instructions](http://pqR-project.org/INSTALL.txt) and pqR's [R-admin manual](http://pqR-project.org/R-admin.html) for information on configuration of pqR. Note that many combinations of configuration options are possible, not all of which have been tested on every system, but any that are known not to work are noted.
 
+Tests with "make check-all" can be run with helper threads (if enabled) by setting the R_HELPERS environment variable to the number of threads to use.
+
 These reports are categorized below by operating system and processor type - Linux / Intel, Linux / Rasberry Pi, Mac OS X / Intel, Solaris / SPARC, Microsoft Windows / Intel.
 
 The reports below are for pqR-2014-06-19.
