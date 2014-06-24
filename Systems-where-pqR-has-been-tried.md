@@ -79,7 +79,7 @@ Helper threads were disabled, since this system has only a single core, so no be
 
 Compiled with gcc 4.6.3 and gfortran 4.6.3.
 
-> Works with helper threads and without byte compiling of base and recommended packages. Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance. 
+> Works with helper threads and without byte compiling of base and recommended packages. Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance. (Tested by running "make check-all" with 1 helper thread.)
 
 > Configuration options:
 
