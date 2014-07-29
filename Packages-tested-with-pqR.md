@@ -2,7 +2,7 @@ This page reports on R packages that do and do not work with pqR.
 
 ### A repository of packages that work with pqR
 
-A collection of 3438 packages that are known to work with pqR-2014-06-19 is available from the ftp://price.utstat.utoronto.ca repository.  The 29 base and recommended packages distributed with pqR are also known to work.
+A collection of 3438 packages that are known to work with pqR-2014-06-19 (at least on a Linux system) is available from the ftp://price.utstat.utoronto.ca repository.  The 29 base and recommended packages distributed with pqR are also known to work.
 
 These packages pass all checks (including running vignettes) on an Ubuntu 12.04 system with a 64-bit Intel processor, except that BiocGenerics can't complete some checks that need other packages from bioconductor.org that are not in this repository.  Also, some packages fail unless run in a UTF-8 or Latin-1 locale (not C/POSIX), some packages require software that is not installed by default with Ubuntu 12.04, and some packages may fail if an external URL cannot be found (all were found in a recent run, but one seems to have already disappeared).
 
@@ -18,7 +18,7 @@ At present (2014-06-20) there are no packages that are known to fail with pqR-20
 
 Of course, a number of packages state that they depend on a version of R later than 2.15.0, on which pqR is based. These have not been tested with pqR (though some might work, if their declared dependence is actually unnecessary).
 
-Below, are some packages that do not work with pqR.  Of course, packages that depend on these packages will also not work with pqR.
+Below, are some packages that do not work with pqR, or have problems on some platforms.  Of course, packages that depend on these packages will also not work with pqR.
 
 data.table - current version 1.9.2 and earlier versions.
 
@@ -27,3 +27,7 @@ data.table - current version 1.9.2 and earlier versions.
 ltm - current version 1.0.0 and earlier versions.
 
 > This package contains the code `diag(rep("-", x$nitems))`, which is intended to create a matrix of strings, and does in R-2.15.0, but which creates a numeric matrix with NA on the diagonal in R-3.1.0, and now also in pqR-2014-06-19.
+
+Rcpp - version 0.9.10.
+
+> This package works on Linux, but fails to install on a Mac, for reasons that are currently being investigated.
