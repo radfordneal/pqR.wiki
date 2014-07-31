@@ -6,6 +6,8 @@ See the pqR [installation instructions](http://pqR-project.org/INSTALL.txt) and 
 
 Tests with "make check-all" can be run with helper threads (if they are enabled) by setting the R_HELPERS environment variable to the number of threads to use.
 
+Note that pqR is not compatible with packages installed with other versions of R (unless perhaps they have only R code, and code called with .C or .Fortran, not with .Call or .External).  Packages used should be re-installed from source for pqR.  It may be best (at least initially) to run pqR from its build directory (just run <build-dir>/bin/R), with packages installed within that build directory, in order to avoid conflicts with previous installations.
+
 These reports are categorized below by operating system and processor type - Linux / Intel, Linux / Rasberry Pi, Mac OS X / Intel, Solaris / SPARC, Microsoft Windows / Intel.
 
 The reports below are for pqR-2014-06-19.
@@ -164,16 +166,19 @@ Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 For
 
     --disable-helper-threads \
     CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS="-g -O2 -m64 -march=native -mtune=native" \
     FFLAGS="-O2 -m64 -mtune=native" \
     FCFLAGS="-O2 -m64 -mtune=native"
 
 > Compiling with gcc 4.7.3 (supports OpenMP 3.1), works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread and with 5 helper threads.)
 
-> Configuration options:
+> Configuration options (now revised to support packages using C++):
 
     --disable-byte-compiled-packages \
     CC="gcc-mp-4.7" \
+    CXX="g++-mp-4.7 -L/opt/local/lib" \
     CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS="-g -O2 -m64 -march=native -mtune=native -I/opt/local/include/gcc47/c++" \
     FFLAGS="-O2 -m64 -mtune=native" \
     FCFLAGS="-O2 -m64 -mtune=native" \
     LDFLAGS="-L/opt/local/lib" \
@@ -194,16 +199,19 @@ With both compilers, builds pass "make check-all" except for one error in reg-te
 
     --disable-helper-threads \
     CFLAGS="-g -O2 -m64 -mtune=native -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS="-g -O2 -m64 -mtune=native" \
     FFLAGS="-O2 -m64 -mtune=native" \
     FCFLAGS="-O2 -m64 -mtune=native"
 
 > Compiling with gcc 4.7.3 (supports OpenMP 3.1), works (passes "make check-all" except as noted above) with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 0 helper threads and with 1 helper thread.)
 
-> Configuration options:
+> Configuration options (now revised to support packages using C++):
 
     --disable-byte-compiled-packages \
     CC="gcc-mp-4.7" \
+    CXX="g++-mp-4.7 -L/opt/local/lib" \
     CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS="-g -O2 -m64 -march=native -mtune=native -I/opt/local/include/gcc47/c++" \
     FFLAGS="-O2 -m64 -mtune=native" \
     FCFLAGS="-O2 -m64 -mtune=native" \
     LDFLAGS="-L/opt/local/lib" \
