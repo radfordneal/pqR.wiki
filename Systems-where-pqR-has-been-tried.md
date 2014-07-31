@@ -6,7 +6,7 @@ See the pqR [installation instructions](http://pqR-project.org/INSTALL.txt) and 
 
 Tests with "make check-all" can be run with helper threads (if they are enabled) by setting the R_HELPERS environment variable to the number of threads to use.
 
-Note that pqR is not compatible with packages installed with other versions of R (unless perhaps they have only R code, and code called with .C or .Fortran, not with .Call or .External).  Packages used should be re-installed from source for pqR.  It may be best (at least initially) to run pqR from its build directory (just run <build-dir>/bin/R), with packages installed within that build directory, in order to avoid conflicts with previous installations.
+Note that pqR is not compatible with packages installed with other versions of R (unless perhaps they have only R code, and code called with .C or .Fortran, not with .Call or .External).  Packages used should be re-installed from source for pqR.  It may be best (at least initially) to run pqR from its build directory (just run \<build-dir\>/bin/R), with packages installed within that build directory, in order to avoid conflicts with previous installations.
 
 These reports are categorized below by operating system and processor type - Linux / Intel, Linux / Rasberry Pi, Mac OS X / Intel, Solaris / SPARC, Microsoft Windows / Intel.
 
