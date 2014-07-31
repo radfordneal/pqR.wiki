@@ -30,5 +30,4 @@ ltm - current version 1.0.0 and earlier versions.
 
 Rcpp - version 0.9.10.
 
-> This package works on Linux, but fails to install on a Mac when using gcc 4.7.3, though it installs OK using the Xcode C compiler (at least with OS X 10.6.8 and Xcode 3.2.6).  This problem is being investigated now.
-
+> This package works on Linux with gcc 4.6.3, with the Xcode 3.2.6 C compiler (gcc 4.1.1) on Mac OS X 10.6.8, and with gcc 4.7.3 (from macports.org) on Mac OS X 10.6.8 and OS X 10.9.4.  However, it does not work with the Xcode 5.1.1 C compiler on Mac OS X 10.9.4, apparently because Rcpp 0.9.10 contains C++ code that is not strictly legal, and is not accepted by that compiler.  This seems to have been fixed in a later version of Rcpp.
