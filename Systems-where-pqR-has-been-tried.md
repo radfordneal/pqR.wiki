@@ -12,9 +12,9 @@ These reports are categorized below by operating system and processor type - Lin
 
 The reports below are for pqR-2014-06-19.
 
-### Linux / Intel
+### Linux / Intel (or AMD)
 
-Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
+Note: on Intel (or AMD) processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
 
 **Ubuntu 12.04.4, Dell Precision T7500 system with Intel X5680 processor (3.33 GHz, 64-bit, 6 cores), 4 GBytes RAM.**
 
@@ -44,6 +44,19 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
     --disable-byte-compiled-packages \
     --enable-R-shlib \
+    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    FFLAGS="-g -O2 -march=native -mtune=native" \
+    FCFLAGS="-g -O2 -march=native -mtune=native"
+
+**Ubuntu 14.04.1, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
+
+Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
+
+> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread.)
+
+> Configuration options:
+
+    --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
