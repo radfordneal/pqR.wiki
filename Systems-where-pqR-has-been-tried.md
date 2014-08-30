@@ -52,7 +52,7 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
 Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
 
-> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread.)
+> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread.) However, plotting (X11) doesn't work.
 
 > Configuration options:
 
