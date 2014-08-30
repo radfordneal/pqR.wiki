@@ -52,14 +52,17 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
 Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
 
-> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread.) However, plotting (X11) doesn't work.
+> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread.)
 
 > Configuration options:
 
     --disable-byte-compiled-packages \
+    --with-cairo=no \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
+
+If the --with-cairo=no option isn't included, interactive plotting doesn't work.
 
 **Red Hat Enterprise Linux Server 6.5, Dell PowerEdge R710 system with two Intel X5680 processors (3.33 GHz, 64-bit, 6 cores each, 12 cores total), 48 GBytes RAM.**
 
