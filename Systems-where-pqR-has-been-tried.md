@@ -12,7 +12,7 @@ Note that pqR is not compatible with packages installed with other versions of R
 
 These reports are categorized below by operating system and processor type - Linux / Intel, Linux / Rasberry Pi, Mac OS X / Intel, Solaris / SPARC, Microsoft Windows / Intel.
 
-The reports below are for pqR-2014-06-19.
+The version of pqR used is noted for each report.  The reports are updated to refer to the current stable release as soon as possible, but some reports for previous releases may remain if they cannot be updated.
 
 ### Linux / Intel (or AMD)
 
@@ -24,7 +24,7 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
 > Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0 helper threads and with 3 helper threads.)
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
@@ -33,7 +33,7 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
 > Works (passes "make check-all") with deferred evaluation disabled (hence no helper threads and no task merging) and with byte compiling of base and recommended packages.
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-deferred-evaluation \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
@@ -42,7 +42,7 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
 > Works as a shared library (as needed for RStudio), with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 0 helper threads and with 3 helper threads.)
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-byte-compiled-packages \
     --enable-R-shlib \
@@ -58,7 +58,7 @@ If the --with-cairo=no option isn't included in the configurations below, plotti
 
 > Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread.)
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-byte-compiled-packages \
     --with-cairo=no \
@@ -68,7 +68,7 @@ If the --with-cairo=no option isn't included in the configurations below, plotti
 
 > Works as a shared library (as needed for RStudio), with helper threads and witht byte compiling of base and recommended packages. (Tested by running "make check-all" with 1 helper thread.)
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --enable-R-shlib \
     --with-cairo=no \
@@ -82,7 +82,7 @@ Compiled with gcc 4.4.7 (supports OpenMP 3.0) and gfortran 4.4.7.
 
 > Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 9 helper threads.)
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
@@ -97,7 +97,7 @@ Helper threads were disabled, since this system has only a single core, so no be
 
 > Works with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance.  (Note that using SSE2 instructions is the default for 64-bit processors, since all 64-bit processors have them.)
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
@@ -111,7 +111,7 @@ Compiled with gcc 4.6.3 and gfortran 4.6.3.
 
 > Works with helper threads and without byte compiling of base and recommended packages. Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance. (Tested by running "make check-all" with 1 helper thread.)
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK" \
@@ -126,7 +126,7 @@ Helper threads were disabled, since this system has only a single core, so no be
 
 > Works with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  This processor does not support the SSE2 instructions, so the 387 FPU is used for floating point operations.
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
@@ -150,7 +150,7 @@ With all configurations, there are errors (non-fatal, in the pqR version of the 
 
 > Compiling with gcc 4.6.3 and gfortran 4.6.3, works (passes "make check-all", apart from possible failure of "xz" compression) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
@@ -160,7 +160,7 @@ With all configurations, there are errors (non-fatal, in the pqR version of the 
 
 > Compiling with gcc 4.7.2 and gfortran 4.7.2, works (passes "make check-all", apart from possible failure of "xz" compression) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
@@ -171,7 +171,7 @@ With all configurations, there are errors (non-fatal, in the pqR version of the 
     FC="gfortran-4.7" \
     FCFLAGS="-g -O"
 
-For both version 4.6.3 and version 4.7.2 of the compilers, compiling with "-O2" mostly works, but produces some numerical differences in examples from the "stats" package.  The differences can be seen in this example (slightly modified from the test script):
+For both version 4.6.3 and version 4.7.2 of the compilers, compiling with "-O2" mostly works, but produces some numerical differences in examples from the "stats" package [pqR-2014-06-19].  The differences can be seen in this example (slightly modified from the test script):
 
     d <- density(faithful$eruptions, bw = "sj")
     fe <- sort(faithful$eruptions)
@@ -190,7 +190,7 @@ Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 For
 
 > Compiling with Apple LLVM version 5.1, works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-helper-threads \
     CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
@@ -200,7 +200,7 @@ Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 For
 
 > Compiling with gcc 4.7.3 (supports OpenMP 3.1), works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread and with 5 helper threads.)
 
-> Configuration options (now revised to support packages using C++):
+> Configuration options (now revised to support packages using C++) [pqR-2014-06-19]:
 
     --disable-byte-compiled-packages \
     CC="gcc-mp-4.7" \
@@ -217,13 +217,13 @@ Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 For
 
 Apple's Xcode 3.2.6 and X11 were used. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/. Two C compilers were tried - the gcc 4.2.1 compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads.
 
-With both compilers, builds pass "make check-all" except for one error in reg-tests-1b, in which the following expression fails to produce an error (instead returning a match of length zero):
+With both compilers, builds pass "make check-all" except for one error in reg-tests-1b, in which the following expression fails to produce an error (instead returning a match of length zero) [pqR-2014-06-19]:
 
     regexpr("a{2-}", "")
 
 > Compiling with gcc 4.2.1, works (passes "make check-all" except as noted above) with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-helper-threads \
     CFLAGS="-g -O2 -m64 -mtune=native -DENABLE_ISNAN_TRICK" \
@@ -233,7 +233,7 @@ With both compilers, builds pass "make check-all" except for one error in reg-te
 
 > Compiling with gcc 4.7.3 (supports OpenMP 3.1), works (passes "make check-all" except as noted above) with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 0 helper threads and with 1 helper thread.)
 
-> Configuration options (now revised to support packages using C++):
+> Configuration options (now revised to support packages using C++) [pqR-2014-06-19]:
 
     --disable-byte-compiled-packages \
     CC="gcc-mp-4.7" \
@@ -258,7 +258,7 @@ For all configurations, tests from "make check-all" all passed, except for a str
 
 > Compiling with gcc 3.4.3, works without helper threads and without byte compiling of base and recommended packages. 
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
@@ -269,7 +269,7 @@ For all configurations, tests from "make check-all" all passed, except for a str
 
 > Compiling with gcc 3.4.3, works without helper threads and with byte compiling of base and recommended packages. 
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-helper-threads \
     CC=gcc \
@@ -279,7 +279,7 @@ For all configurations, tests from "make check-all" all passed, except for a str
 
 > Compiling with cc, works with helper threads and without byte compiling of base and recommended packages. The -DASSUME_ATOMIC_READ_CHAR option is used to speed up operations with helper threads (the OpenMP implementation seems to unnecessarily perform a lock operation for atomic access to a byte). Tested by running "make check-all" with 0 helper threads and with 3 helper threads.  Note that although it works with helper threads, the threads run continually even when they have nothing to do, a problem which I have so far not been able to solve by fiddling with the Solaris OpenMP options.
 
-> Configuration options:
+> Configuration options [pqR-2014-06-19]:
 
     --disable-byte-compiled-packages \
     CC=cc \
@@ -287,4 +287,4 @@ For all configurations, tests from "make check-all" all passed, except for a str
 
 ### Microsoft Windows / Intel
 
-People have reported success at building pqR for Microsoft Windows systems, but there could still be problems with some configurations.  Detailed reports are not yet included here.
+People have reported success at building pqR for Microsoft Windows systems, but there could still be problems with some configurations [pqR-2014-06-19].  Detailed reports are not yet included here.
