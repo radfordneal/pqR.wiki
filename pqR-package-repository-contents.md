@@ -1,4 +1,6 @@
-Below are the packages available from the pqR repository at ftp://price.utstat.utoronto.ca
+By using ftp://price.utstat.utoronto.ca as your repository for install.packages, you will get packages tested as working (on Linux) with the current stable version of pqR.  Using ftp://price.utstat.utoronto.ca/YYYY-MM-DD will get you packages tested as working with version pqR-YYYY-MM-DD.
+
+Below are the packages currently available from ftp://price.utstat.utoronto.ca, for pqR-2014-06-19:
 
     abc_1.5                     ggmap_2.1                        PottsUtils_0.2-2
     abcdeFBA_0.2                GGMselect_0.1-2                  powell_1.0-0
