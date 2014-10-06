@@ -18,6 +18,19 @@ The version of pqR used is noted for each report.  The reports are updated to re
 
 Note: on Intel (or AMD) processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
 
+**Ubuntu 12.04.5, Dell Precision T7500 system with Intel X5680 processor (3.33 GHz, 64-bit, 6 cores), 24 GBytes RAM.**
+
+Compiled with gcc 4.6.4 (supports OpenMP 3.0) and gfortran 4.6.4.
+
+> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0 helper threads and with 3 helper threads.)
+
+> Configuration options [pqR-2014-09-30]:
+
+    --disable-byte-compiled-packages \
+    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    FFLAGS="-g -O2 -march=native -mtune=native" \
+    FCFLAGS="-g -O2 -march=native -mtune=native"
+
 **Ubuntu 12.04.4, Dell Precision T7500 system with Intel X5680 processor (3.33 GHz, 64-bit, 6 cores), 4 GBytes RAM.**
 
 Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
