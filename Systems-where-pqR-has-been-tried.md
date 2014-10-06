@@ -1,6 +1,6 @@
 This page contains reports on which systems pqR has been tested on, including configuration options used, and whether all checks from "make check-all" were passed.  
 
-All the configurations here use the BLAS and LAPACK routines supplied with pqR. See [here](Using-external-BLAS-or-LAPACK-routines-with-pqR) for information on configurations using external BLAS or LAPACK libraries.
+All the configurations below use the BLAS and LAPACK routines supplied with pqR. See [here](Using-external-BLAS-or-LAPACK-routines-with-pqR) for information on configurations using external BLAS or LAPACK libraries.
 
 Failures of checks due to Latex or related software not being installed are ignored. (But pqR does pass these checks on systems with the appropriate software.)
 
