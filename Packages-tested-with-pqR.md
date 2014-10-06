@@ -26,7 +26,7 @@ data.table - current version 1.9.2 and earlier versions.
 
 ltm - current version 1.0.0 and earlier versions.
 
-> This package contains the code `diag(rep("-", x$nitems))`, which is intended to create a matrix of strings, and does in R-2.15.0, but which creates a numeric matrix with NA on the diagonal in R-3.1.0, and now also in pqR-2014-06-19.
+> This package contains the code `diag(rep("-", x$nitems))`, which is intended to create a matrix of strings, and does in R-2.15.0, but which creates a numeric matrix with NA on the diagonal in R-3.1.0, and now also in pqR, as of pqR-2014-06-19.
 
 Rcpp - version 0.9.10.
 
