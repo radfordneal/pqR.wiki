@@ -1,4 +1,4 @@
-By using ftp://price.utstat.utoronto.ca as your repository for install.packages, you will get packages tested as working (on Linux) with the current stable version of pqR.  Adding /YYYY-MM-DD to the URL will get you packages tested as working with version pqR-YYYY-MM-DD.
+By using ftp://price.utstat.utoronto.ca as your repository for install.packages, you will get packages tested as working (on Linux) with the current stable version of pqR.  Adding /YYYY-MM-DD to the URL will get you packages tested as working with version pqR-YYYY-MM-DD (2014-06-19 and 2014-09-30 are presently available).
 
 Below are the 3415 packages available for the current stable version, pqR-2014-09-30:
 
