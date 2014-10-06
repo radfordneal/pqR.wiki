@@ -12,7 +12,7 @@ Note that pqR is not compatible with packages installed with other versions of R
 
 These reports are categorized below by operating system and processor type - Linux / Intel, Linux / Rasberry Pi, Mac OS X / Intel, Solaris / SPARC, Microsoft Windows / Intel.
 
-The version of pqR used is noted for each report.  The reports are updated to refer to the current stable release as soon as possible, but some reports for previous releases may remain if they cannot be updated.
+The version of pqR used is noted for each report.  The reports are updated to refer to the current stable release as soon as possible, but some reports for previous releases may remain if they cannot be updated. **Reports for the new version of 2014-09-30 will appear soon.**
 
 ### Linux / Intel (or AMD)
 
