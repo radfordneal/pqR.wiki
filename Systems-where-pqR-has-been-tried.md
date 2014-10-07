@@ -163,7 +163,7 @@ With all configurations, there are errors (non-fatal, in the pqR version of the 
 
 > Compiling with gcc 4.6.3 and gfortran 4.6.3, works (passes "make check-all", apart from possible failure of "xz" compression) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
 
-> Configuration options [pqR-2014-06-19]:
+> Configuration options [pqR-2014-09-30]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
@@ -173,7 +173,7 @@ With all configurations, there are errors (non-fatal, in the pqR version of the 
 
 > Compiling with gcc 4.7.2 and gfortran 4.7.2, works (passes "make check-all", apart from possible failure of "xz" compression) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
 
-> Configuration options [pqR-2014-06-19]:
+> Configuration options [pqR-2014-09-30]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
@@ -184,7 +184,7 @@ With all configurations, there are errors (non-fatal, in the pqR version of the 
     FC="gfortran-4.7" \
     FCFLAGS="-g -O"
 
-For both version 4.6.3 and version 4.7.2 of the compilers, compiling with "-O2" mostly works, but produces some numerical differences in examples from the "stats" package [pqR-2014-06-19].  The differences can be seen in this example (slightly modified from the test script):
+For both version 4.6.3 and version 4.7.2 of the compilers, compiling with "-O2" mostly works, but produces some numerical differences in examples from the "stats" package [tests done with pqR-2014-06-19].  The differences can be seen in this example (slightly modified from the test script):
 
     d <- density(faithful$eruptions, bw = "sj")
     fe <- sort(faithful$eruptions)
