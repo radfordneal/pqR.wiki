@@ -118,13 +118,13 @@ Helper threads were disabled, since this system has only a single core, so no be
     FFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
     FCFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse'
 
-**Ubuntu 12.04.4, Dell Precision 530 system with two Xeon processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 2 GBytes RAM.**
+**Ubuntu 12.04.5, Dell Precision 530 system with two Xeon processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 2 GBytes RAM.**
 
 Compiled with gcc 4.6.3 and gfortran 4.6.3.
 
 > Works with helper threads and without byte compiling of base and recommended packages. Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance. (Tested by running "make check-all" with 1 helper thread.)
 
-> Configuration options [pqR-2014-06-19]:
+> Configuration options [pqR-2014-09-30]:
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK" \
