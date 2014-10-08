@@ -195,7 +195,9 @@ For both version 4.6.3 and version 4.7.2 of the compilers, compiling with "-O2" 
 
 Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
 
-Tests on Macs are for pqR installed from source and run in a terminal window.  The Mac GUI has been reported to work if helper threads are disabled, but will require modifications to work with helper threads.
+Tests on Macs are for pqR installed from source and run in a terminal window.  The Mac GUI has been reported to work if helper threads are disabled, but will require modifications to work with helper threads.  [RStudio](http://rstudio.com) works, but note that if you haven't installed pqR as your current version of R, you must start RStudio from a terminal window, with a command of the form
+
+     RSTUDIO_WHICH_R=path-to-pqR-build-directory/bin/R open /Applications/RStudio.app
 
 **OS X 10.9.5 (Mavericks), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 32 GBytes RAM.**
 
