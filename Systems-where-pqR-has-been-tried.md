@@ -199,11 +199,13 @@ Tests on Macs are for pqR installed from source and run in a terminal window.  T
 
      RSTUDIO_WHICH_R=path-to-pqR-build-directory/bin/R open /Applications/RStudio.app
 
+The Apple C compiler (at least version 6.0) produces a large number of warnings of "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that inappropriate use of some macros on the left side of an assignment statement will produce an error.
+
 **OS X 10.9.5 (Mavericks), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 32 GBytes RAM.**
 
 Apple's Xcode 6.0.1 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)). 
 
-> Compiling with Apple LLVM version 6.0 (clang-600.0.51, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages. Note that the compiler produces a large number of warnings of "expression result unused", stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that inappropriate use of some macros on the left side of an assignment statement will produce an error.
+> Compiling with Apple LLVM version 6.0 (clang-600.0.51, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages. 
 
 > Configuration options [pqR-2014-09-30]:
 
