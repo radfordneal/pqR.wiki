@@ -78,10 +78,9 @@ Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
 
 > Works as a shared library (as needed for RStudio), with helper threads and with byte compiling of base and recommended packages. (Tested by running "make check-all" with 1 helper thread.)
 
-> Configuration options [pqR-2014-06-19]:
+> Configuration options [pqR-2014-09-30]:
 
     --enable-R-shlib \
-    --with-cairo=no \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
