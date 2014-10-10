@@ -215,7 +215,7 @@ Tests on Macs are for pqR installed from source and run in a terminal window.  T
 
      RSTUDIO_WHICH_R=path-to-pqR-build-directory/bin/R open /Applications/RStudio.app
 
-The Apple C compiler (at least version 6.0) produces a large number of warnings of "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that inappropriate use of some macros on the left side of an assignment statement will produce an error.
+A recent version of the Apple C compiler (version 6.0) produces a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error.
 
 **OS X 10.9.5 (Mavericks), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 32 GBytes RAM.**
 
@@ -292,6 +292,30 @@ With both compilers, builds pass "make check-all" except for one error in reg-te
     LDFLAGS="-L/opt/local/lib" \
     R_XTRA_LIBS="/opt/local/lib/gcc47/gcc/x86_64-apple-darwin10/4.7.3/libgcc.a"
 
+**OS X 10.6.8 (Snow Leopard), Mac mini 1,1 (early 2006) with Intel Core Solo processor (1.5 GHz, 32-bit, 1 core), 2 GBytes RAM.**
+
+Apple's Xcode 3.2.6 and XQuartz 2.3.6 were used (the old X11 that comes with Snow Leopard also works). The gcc 4.2.1 compiler supplied with Xcode was used, along with the gfortran-4.2.1 Fortran compiler from http://r.research.att.com/tools (also available [here](http://pqR-project.org/gfortran-42-5664.pkg)).
+
+> Works (passes "make check-all") with helper threads disabled (but task merging enabled), with SSE2 instructions used for floating point operations, and with byte compiling of base and recommended packages.
+
+> Configuration options [pqR-2014-09-30]:
+
+    --disable-helper-threads \
+    CFLAGS="-g -O2 -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS="-g -O2 -mtune=native -mfpmath=sse" \
+    FFLAGS="-g -O2 -mtune=native -mfpmath=sse" \
+    FCFLAGS="-g -O2 -mtune=native -mfpmath=sse"
+
+> Works (passes "make check-all") with helper threads disabled (but task merging enabled), with SSE2 instructions used for floating point operations, and without byte compiling of base and recommended packages.
+
+> Configuration options [pqR-2014-09-30]:
+
+    --disable-byte-compiled-packages \
+    --disable-helper-threads \
+    CFLAGS="-g -O2 -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS="-g -O2 -mtune=native -mfpmath=sse" \
+    FFLAGS="-g -O2 -mtune=native -mfpmath=sse" \
+    FCFLAGS="-g -O2 -mtune=native -mfpmath=sse"
 
 ### Solaris / SPARC
 
