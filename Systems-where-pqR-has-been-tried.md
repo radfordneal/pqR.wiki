@@ -153,9 +153,9 @@ Compiled with gcc 4.6.3 and gfortran 4.6.3.
 
 Helper threads were disabled, since this system has only a single core, so no benefit would be expected.
 
-> Works with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  This processor does not support the SSE2 instructions, so the 387 FPU is used for floating point operations.
+> Works (passes "make check-all") with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  This processor does not support the SSE2 instructions, so the 387 FPU is used for floating point operations.
 
-> Configuration options [pqR-2014-06-19]:
+> Configuration options [pqR-2014-09-30]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
