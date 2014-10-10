@@ -67,19 +67,16 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
 Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
 
-If the --with-cairo=no option isn't included in the configurations below, plotting in an interactive session doesn't work.
-
 > Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread.)
 
-> Configuration options [pqR-2014-06-19]:
+> Configuration options [pqR-2014-09-30]:
 
     --disable-byte-compiled-packages \
-    --with-cairo=no \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
-> Works as a shared library (as needed for RStudio), with helper threads and witht byte compiling of base and recommended packages. (Tested by running "make check-all" with 1 helper thread.)
+> Works as a shared library (as needed for RStudio), with helper threads and with byte compiling of base and recommended packages. (Tested by running "make check-all" with 1 helper thread.)
 
 > Configuration options [pqR-2014-06-19]:
 
