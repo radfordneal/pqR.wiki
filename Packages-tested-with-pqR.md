@@ -2,7 +2,7 @@ This page reports on R packages that do and do not work with pqR, and describes 
 
 ### A repository of packages that work with pqR
 
-A collection of packages that are known to work (at least on a Linux system) with the current stable release of pqR is available from the ftp://price.utstat.utoronto.ca repository.  The base and recommended packages distributed with pqR are also known to work (they are not included in the repository).  Repositories for specific versions of pqR (currently pqR-2014-06-19 and pqR-2014-09-30) can be obtained by appending the release date, as /YYYY-MM-DD, to the URL.
+A collection of packages that are known to work (at least on a Linux system) with the current stable release of pqR is available from the ftp://price.utstat.utoronto.ca repository.  The base and recommended packages distributed with pqR are also known to work (they are not included in the repository).  Repositories for specific versions of pqR (currently pqR-2014-06-19, pqR-2014-09-30, pqR-2014-10-23) can be obtained by appending the release date, as /YYYY-MM-DD, to the URL.
 
 These packages pass all checks (including running vignettes) on an Ubuntu 12.04 system with a 64-bit Intel processor, except that a small number of packages can't complete some checks because they need other packages that are not in this repository.  Also, some packages fail unless run in a UTF-8 or Latin-1 locale (not C/POSIX), some packages require software that is not installed by default with Ubuntu 12.04, and some packages may fail if an external URL cannot be found.
 
