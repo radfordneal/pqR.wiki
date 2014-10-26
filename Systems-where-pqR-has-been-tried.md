@@ -28,6 +28,7 @@ Compiled with gcc 4.6.4 (supports OpenMP 3.0) and gfortran 4.6.4.
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native" \
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
@@ -89,12 +90,23 @@ Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
 
 Compiled with gcc 4.4.7 (supports OpenMP 3.0) and gfortran 4.4.7.
 
-> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 9 helper threads.)
+> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0 helper threads and with 3 helper threads.)
 
-> Configuration options [pqR-2014-06-19]:
+> Configuration options [pqR-2014-10-23]:
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS='-g -O2 -march=native -mtune=native' \
+    FFLAGS="-g -O2 -march=native -mtune=native" \
+    FCFLAGS="-g -O2 -march=native -mtune=native"
+
+> Works without helper threads and with byte compiling of base and recommended packages.  (Tested by running "make check-all".)
+
+> Configuration options [pqR-2014-10-23]:
+
+    --disable-helper-threads \
+    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS='-g -O2 -march=native -mtune=native' \
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
