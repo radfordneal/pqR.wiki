@@ -22,9 +22,9 @@ Note: on Intel (or AMD) processors, the -DENABLE_ISNAN_TRICK option should work,
 
 Compiled with gcc 4.6.4 (supports OpenMP 3.0) and gfortran 4.6.4.
 
-> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0 helper threads and with 5 helper threads.)
+> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0, 1, and 4 helper threads.)
 
-> Configuration options [pqR-2014-10-23]:
+> Configuration options [pqR-2014-11-16]:
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
