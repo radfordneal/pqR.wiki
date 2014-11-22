@@ -18,6 +18,28 @@ The version of pqR used is noted for each report.  The reports are updated to re
 
 Note: on Intel (or AMD) processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
 
+**Ubuntu 12.04.5, four AMD Opteron 6348 processors (12 cores, 48 cores total), 64 GBytes RAM.
+
+Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.  
+
+> Works when compiled in the source directory with default values for all configurations options, hence with helper threads and byte compiling of base and recommended packages enabled.  (Tested by running "make check-all" with 0 helper threads and with 2 helper threads.)
+
+> Configuration options [pqR-2014-11-16]:
+
+    -- none --
+
+Letting all the configuration options default is not recommended for this system, since somewhat better performance can be obtained by configuring as below.  Also, compiling in the source directory is not recommended, but was tested above.  (All other reports in this page used a separate build directory.)
+
+The configuration below is better, and works when tested with "make check-all" when using 0 helper threads and when using 14 helper threads (the maximum that is sensible since, unless MAX_TASKS is changed in src/extra/helpers/helpers-app.h, pqR allows only 15 outstanding tasks).
+
+> Configuration options [pqR-2014-11-16]:
+
+    --disable-byte-compiled-packages \
+    CFLAGS='-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK' \
+    CXXFLAGS='-g -O2 -march=native -mtune=native' \
+    FFLAGS='-g -O3 -march=native -mtune=native' \
+    FCFLAGS='-g -O3 -march=native -mtune=native'
+
 **Ubuntu 12.04.5, Dell Precision T7500 system with Intel X5680 processor (3.33 GHz, 64-bit, 6 cores), 24 GBytes RAM.**
 
 Compiled with gcc 4.6.4 (supports OpenMP 3.0) and gfortran 4.6.4.
