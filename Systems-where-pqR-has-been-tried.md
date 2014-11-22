@@ -18,7 +18,7 @@ The version of pqR used is noted for each report.  The reports are updated to re
 
 Note: on Intel (or AMD) processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
 
-** Ubuntu 12.04.5, system with four AMD Opteron 6348 processors (64-bit, 12 cores each, 48 cores total), 64 GBytes RAM.
+**Ubuntu 12.04.5, system with four AMD Opteron 6348 processors (64-bit, 12 cores each, 48 cores total), 64 GBytes RAM.**
 
 Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.  
 
