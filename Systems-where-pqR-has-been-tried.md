@@ -28,8 +28,7 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
     -- none --
 
-Letting all the configuration options default is not recommended for this system, since somewhat better performance can be obtained by configuring as below.  Also, compiling in the source directory is not recommended, but was tested above.  (All other reports in this page used a separate build directory.)
-The configuration below is better.
+Compiling in the source directory is not recommended, but was tested above.  (All other reports in this page used a separate build directory.) Letting all the configuration options default is also not recommended for this system, since somewhat better performance can be obtained by configuring as below.  
 
 > Works with helper threads enabled and no byte compiling of packages, with -O3 for Fortran compilations.  (Tested with "make check-all" when using 0 helper threads and when using 14 helper threads, which is the maximum that is sensible since pqR allows only 15 outstanding tasks, unless MAX_TASKS is changed in src/extra/helpers/helpers-app.h).
 
