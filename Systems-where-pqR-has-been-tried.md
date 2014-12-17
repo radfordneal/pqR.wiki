@@ -96,6 +96,7 @@ Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native" \
     FFLAGS="-g -O3 -march=native -mtune=native" \
     FCFLAGS="-g -O3 -march=native -mtune=native"
 
@@ -106,10 +107,11 @@ Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
     --disable-byte-compiled-packages \
     --enable-R-shlib \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
-    FFLAGS="-g -O2 -march=native -mtune=native" \
-    FCFLAGS="-g -O2 -march=native -mtune=native"
+    CXXFLAGS="-g -O2 -march=native -mtune=native" \
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
 
-This build was confirmed as working with RStudio 0.98.1091 (though not all RStudio facilities were tested).  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the "R" program pqR when running rstudio, and the environment variable R_HELPERS may be set to the number of helper threads to use.
+This build was confirmed as working with RStudio 0.98.1091 (though not all RStudio facilities were tested).  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running rstudio. The environment variable R_HELPERS may be set to the number of helper threads to use.
 
 **Red Hat Enterprise Linux Server 6.5, Dell PowerEdge R710 system with two Intel X5680 processors (3.33 GHz, 64-bit, 6 cores each, 12 cores total), 48 GBytes RAM.**
 
