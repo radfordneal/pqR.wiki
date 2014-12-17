@@ -90,23 +90,26 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
 
 Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
 
-> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread.)
+> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0 helper threads and 1 helper thread.)
 
-> Configuration options [pqR-2014-09-30]:
+> Configuration options [pqR-2014-11-16]:
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
-    FFLAGS="-g -O2 -march=native -mtune=native" \
-    FCFLAGS="-g -O2 -march=native -mtune=native"
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
 
-> Works as a shared library (as needed for RStudio), with helper threads and with byte compiling of base and recommended packages. (Tested by running "make check-all" with 1 helper thread.)
+> Works as a shared library (as needed for RStudio), with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 1 helper thread.)
 
-> Configuration options [pqR-2014-09-30]:
+> Configuration options [pqR-2014-11-16]:
 
+    --disable-byte-compiled-packages \
     --enable-R-shlib \
     CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
+
+This build was confirmed as working with RStudio 0.98.1091 (though not all RStudio facilities were tested).  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the "R" program pqR when running rstudio, and the environment variable R_HELPERS may be set to the number of helper threads to use.
 
 **Red Hat Enterprise Linux Server 6.5, Dell PowerEdge R710 system with two Intel X5680 processors (3.33 GHz, 64-bit, 6 cores each, 12 cores total), 48 GBytes RAM.**
 
