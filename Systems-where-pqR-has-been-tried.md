@@ -251,9 +251,24 @@ Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and shou
 
 Tests on Macs are for pqR installed from source and run in a terminal window.  The Mac GUI has been reported to work if helper threads are disabled, but will require modifications to work with helper threads.  [RStudio](http://rstudio.com) works, but note that if you haven't installed pqR as your current version of R, you must start RStudio from a terminal window, with a command of the form
 
-     RSTUDIO_WHICH_R=path-to-pqR-build-directory/bin/R open /Applications/RStudio.app
+     RSTUDIO_WHICH_R=path-to-pqR-build-directory/bin/R /Applications/RStudio.app/Contents/MacOS/RStudio
 
-A recent version of the Apple C compiler (version 6.0) produces a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error.
+A recent version of the Apple C compiler (version 6.0) produces a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error. These and other spurious warnings can be suppressed with suitable compiler options (see below).
+
+**OS X 10.10.1 (Yosemite), Mac mini 3,1 (early 2009) with Intel Core 2 Duo processor (2.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
+
+Apple's Xcode 6.1 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)). 
+
+> Compiling with Apple LLVM version 6.0 (clang-600.0.54, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages. Note that this C compiler does not support OpenMP, so helper threads cannot be enabled when using it.
+
+> Configuration options [pqR-2014-11-16]:
+
+    --disable-helper-threads \
+    CFLAGS="-g -O3 -march=native -mtune=native -Wno-unused-value -Wno-logical-op-parentheses -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS="-g -O3 -march=native -mtune=native" \
+    OBJCFLAGS="-g -O3 -march=native -mtune=native" \
+    FFLAGS="-O3 -m64 -mtune=native" \
+    FCFLAGS="-O3 -m64 -mtune=native"
 
 **OS X 10.9.5 (Mavericks), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 32 GBytes RAM.**
 
