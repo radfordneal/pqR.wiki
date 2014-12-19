@@ -334,26 +334,16 @@ With both compilers, builds pass "make check-all" except for one error in reg-te
 
 Apple's Xcode 3.2.6 and XQuartz 2.3.6 were used (the old X11 that comes with Snow Leopard also works). The gcc 4.2.1 compiler supplied with Xcode was used, along with the gfortran-4.2.1 Fortran compiler from http://r.research.att.com/tools (also available [here](http://pqR-project.org/gfortran-42-5664.pkg)).
 
-> Works (passes "make check-all") with helper threads disabled (but task merging enabled), with SSE2 instructions used for floating point operations, and with byte compiling of base and recommended packages.
-
-> Configuration options [pqR-2014-09-30]:
-
-    --disable-helper-threads \
-    CFLAGS="-g -O2 -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK" \
-    CXXFLAGS="-g -O2 -mtune=native -mfpmath=sse" \
-    FFLAGS="-g -O2 -mtune=native -mfpmath=sse" \
-    FCFLAGS="-g -O2 -mtune=native -mfpmath=sse"
-
 > Works (passes "make check-all") with helper threads disabled (but task merging enabled), with SSE2 instructions used for floating point operations, and without byte compiling of base and recommended packages.
 
-> Configuration options [pqR-2014-09-30]:
+> Configuration options [pqR-2014-11-16]:
 
     --disable-byte-compiled-packages \
     --disable-helper-threads \
     CFLAGS="-g -O2 -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK" \
     CXXFLAGS="-g -O2 -mtune=native -mfpmath=sse" \
-    FFLAGS="-g -O2 -mtune=native -mfpmath=sse" \
-    FCFLAGS="-g -O2 -mtune=native -mfpmath=sse"
+    FFLAGS="-g -O3 -mtune=native -mfpmath=sse" \
+    FCFLAGS="-g -O3 -mtune=native -mfpmath=sse"
 
 ### Solaris / SPARC
 
