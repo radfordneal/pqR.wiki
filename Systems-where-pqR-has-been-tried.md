@@ -223,7 +223,7 @@ Additional software was installed in addition to what comes with the Rasbian rel
 
 Helper threads were disabled, since this system has only a single core, so no benefit would be expected.
 
-With all configurations, there are errors (non-fatal, in the pqR version of the test scripts) when "xz" compression is attempted, due to lack of memory (error code 5).  These tests succeed if the size of the system swap file is increased from 100 to 300 MBytes by editing /etc/dphys-swap (and then rebooting).
+With all configurations, there are errors (non-fatal, in the pqR version of the test scripts) when "xz" compression is attempted, due to lack of memory (error code 5).  These tests succeed if the size of the system swap file is increased from 100 to 300 MBytes by editing /etc/dphys-swapfile (and then rebooting).
 
 > Compiling with gcc 4.6.3 and gfortran 4.6.3, works (passes "make check-all", apart from possible failure of "xz" compression) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
 
