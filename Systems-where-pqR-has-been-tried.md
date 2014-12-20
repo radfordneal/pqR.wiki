@@ -14,7 +14,7 @@ These reports are categorized below by operating system and processor type:
 
 * [[Linux / Intel (or AMD)|systems where pqr has been tried#linux--intel-or-amd]]
 
-* [[Linux / Raspberry Pi|systems where pqr has been tried#linux--rasberry-pi]]
+* [[Linux / Raspberry Pi|systems where pqr has been tried#linux--raspberry-pi]]
 
 * [[Mac OS X / Intel|systems where pqr has been tried#mac-os-x--intel]]
 
