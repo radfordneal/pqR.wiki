@@ -147,21 +147,32 @@ Compiled with gcc 4.4.7 (supports OpenMP 3.0) and gfortran 4.4.7.
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
-**Ubuntu 12.04.4, Dell Precision 350 system with Pentium 4 processor (3.06 GHz, 32-bit, single core), 2 GBytes RAM.**
+**Ubuntu 12.04.5, Dell Precision 350 system with Pentium 4 processor (3.06 GHz, 32-bit, single core), 2 GBytes RAM.**
 
 Compiled with gcc 4.6.3 and gfortran 4.6.3.
 
-Helper threads were disabled, since this system has only a single core, so no benefit would be expected.
+Helper threads were disabled, since this system has only a single core, so no benefit would be expected. Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance.  (Note that using SSE2 instructions is the default for 64-bit processors, since all 64-bit processors have them.)
 
-> Works with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance.  (Note that using SSE2 instructions is the default for 64-bit processors, since all 64-bit processors have them.)
+> Works with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  
 
-> Configuration options [pqR-2014-06-19]:
+> Configuration options [pqR-2014-11-16]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
     CFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK' \
-    FFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
-    FCFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse'
+    CXXFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
+    FFLAGS='-g -O3 -march=native -mtune=native -mfpmath=sse' \
+    FCFLAGS='-g -O3 -march=native -mtune=native -mfpmath=sse'
+
+> Works with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
+
+> Configuration options [pqR-2014-11-16]:
+
+    --disable-helper-threads \
+    CFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK' \
+    CXXFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
+    FFLAGS='-g -O3 -march=native -mtune=native -mfpmath=sse' \
+    FCFLAGS='-g -O3 -march=native -mtune=native -mfpmath=sse'
 
 **Ubuntu 12.04.5, Dell Precision 530 system with two Xeon processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 2 GBytes RAM.**
 
