@@ -10,7 +10,7 @@ Tests with "make check-all" can be run with helper threads (if they are enabled)
 
 Note that pqR is not compatible with packages installed with other versions of R (unless perhaps they have only R code, and code called with .C or .Fortran, not with .Call or .External).  Packages used should be re-installed from source for pqR.  It may be best (at least initially) to run pqR from its build directory (just run \<build-dir\>/bin/R), with packages installed within that build directory, in order to avoid conflicts with previous installations.
 
-These reports are categorized below by operating system and processor type - [[Linux / Intel (or AMD)|systems where pqr has been tried#linux--intel-or-amd]], [[Linux / Rasberry Pi|systems where pqr has been tried|linux--rasberry-pi]], Mac OS X / Intel, Solaris / SPARC, [[Microsoft Windows / Intel|systems where pqr has been tried#microsoft-windows--intel]].
+These reports are categorized below by operating system and processor type - [[Linux / Intel (or AMD)|systems where pqr has been tried#linux--intel-or-amd]], [[Linux / Rasberry Pi|systems where pqr has been tried#linux--rasberry-pi]], [[Mac OS X / Intel|systems where pqr has been tried#mac-os-x--intel]], [[Solaris / SPARC|systems where pqr has been tried#solaris--sparc]], [[Microsoft Windows / Intel|systems where pqr has been tried#microsoft-windows--intel]].
 
 The version of pqR used is noted for each report.  The reports are updated to refer to the current stable release as soon as possible, but some reports for previous releases may remain if they cannot be updated. 
 
