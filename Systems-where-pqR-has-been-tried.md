@@ -64,38 +64,6 @@ Compiled with gcc 4.6.4 (supports OpenMP 3.0) and gfortran 4.6.4.
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
 
-**Ubuntu 12.04.4, Dell Precision T7500 system with Intel X5680 processor (3.33 GHz, 64-bit, 6 cores), 4 GBytes RAM.**
-
-Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.
-
-> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0 helper threads and with 3 helper threads.)
-
-> Configuration options [pqR-2014-06-19]:
-
-    --disable-byte-compiled-packages \
-    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
-    FFLAGS="-g -O2 -march=native -mtune=native" \
-    FCFLAGS="-g -O2 -march=native -mtune=native"
-
-> Works (passes "make check-all") with deferred evaluation disabled (hence no helper threads and no task merging) and with byte compiling of base and recommended packages.
-
-> Configuration options [pqR-2014-06-19]:
-
-    --disable-deferred-evaluation \
-    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
-    FFLAGS="-g -O2 -march=native -mtune=native" \
-    FCFLAGS="-g -O2 -march=native -mtune=native"
-
-> Works as a shared library (as needed for RStudio), with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 0 helper threads and with 3 helper threads.)
-
-> Configuration options [pqR-2014-06-19]:
-
-    --disable-byte-compiled-packages \
-    --enable-R-shlib \
-    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
-    FFLAGS="-g -O2 -march=native -mtune=native" \
-    FCFLAGS="-g -O2 -march=native -mtune=native"
-
 **Ubuntu 14.04.1, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
 Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
