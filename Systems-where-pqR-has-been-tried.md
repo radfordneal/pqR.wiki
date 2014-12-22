@@ -228,7 +228,7 @@ Note: on the Rasberry Pi's ARM processor, the -DENABLE_ISNAN_TRICK option should
 
 **Rasbian Linux, Raspberry Pi Model B with ARMv6-compatible processor (700 MHz, 32-bit, single core), 512 MBytes RAM.**
 
-Two compiler sets were tried: version 4.6.3 of gcc, g++, and gfortran, and version 4.8.2 of gcc, g++, and gfortran. (Earlier versions of pqR were found to work with version 4.7.2 of these compilers, but they were not tried with the latest pqR release.)
+Two compiler sets were tried: version 4.6.3 of gcc, g++, and gfortran, and version 4.8.2 of gcc, g++, and gfortran. (Earlier versions of pqR were found to work with version 4.7.2 of these compilers, but that version was not tried with the latest pqR release.)
 
 Additional software was installed in addition to what comes with the Rasbian release, by running "apt-get install" for gfortran, libreadline-dev, xorg-dev, gcc-4.8, g++-4.8, and gfortran-4.8 (the last three are needed only if version 4.8.2 of the compilers is to be used).
 
