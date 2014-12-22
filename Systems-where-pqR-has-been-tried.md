@@ -228,43 +228,54 @@ Note: on the Rasberry Pi's ARM processor, the -DENABLE_ISNAN_TRICK option should
 
 **Rasbian Linux, Raspberry Pi Model B with ARMv6-compatible processor (700 MHz, 32-bit, single core), 512 MBytes RAM.**
 
-Two compiler sets were tried - gcc 4.6.3 + gfortran 4.6.3 and gcc 4.7.2 + gfortran 4.7.2.
+Two compiler sets were tried: version 4.6.3 of gcc, g++, and gfortran, and version 4.8.2 of gcc, g++, and gfortran. (Earlier versions of pqR were found to work with version 4.7.2 of these compilers, but they were not tried with the latest pqR release.)
 
-Additional software was installed in addition to what comes with the Rasbian release, by running "apt-get install" for gfortran, libreadline-dev, xorg-dev, gcc-4.7, and gfortran-4.7 (the last two are  needed only if version 4.7.2 of the compilers is to be used).
+Additional software was installed in addition to what comes with the Rasbian release, by running "apt-get install" for gfortran, libreadline-dev, xorg-dev, gcc-4.8, g++-4.8, and gfortran-4.8 (the last three are needed only if version 4.8.2 of the compilers is to be used).
 
 Helper threads were disabled, since this system has only a single core, so no benefit would be expected.
 
-With all configurations, there are errors (non-fatal, in the pqR version of the test scripts) when "xz" compression is attempted, due to lack of memory (error code 5).  These tests succeed if the size of the system swap file is increased from 100 to 300 MBytes by editing /etc/dphys-swapfile (and then rebooting).
+There are errors (non-fatal, in the pqR version of the test scripts) when "xz" compression is attempted, due to lack of memory (error code 5).  These tests succeed if the size of the system swap file is increased from 100 to 300 MBytes by editing /etc/dphys-swapfile (and then rebooting).
 
 > Compiling with gcc 4.6.3 and gfortran 4.6.3, works (passes "make check-all", apart from possible failure of "xz" compression) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
 
+> Configuration options [pqR-2014-11-16]:
+
+    --disable-helper-threads \
+    --disable-byte-compiled-packages \
+    CFLAGS="-g -O2" \
+    CXXFLAGS="-g -O2" \
+    FFLAGS="-g -O2" \
+    FCFLAGS="-g -O2"
+
+> Compiling with gcc 4.8.2 and gfortran 4.8.2, works (passes "make check-all") and without byte compiling of base and recommended packages.
+
 > Configuration options [pqR-2014-09-30]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
-    CFLAGS="-g -O" \
-    FFLAGS="-g -O" \
-    FCFLAGS="-g -O"
+    CC="gcc-4.8" CFLAGS="-g -O2" \
+    CXX="g++-4.8" CXXFLAGS="-g -O2" \
+    F77="gfortran-4.8" FFLAGS="-g -O2" \
+    FC="gfortran-4.8" FCFLAGS="-g -O2"
 
-> Compiling with gcc 4.7.2 and gfortran 4.7.2, works (passes "make check-all", apart from possible failure of "xz" compression) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
+> Compiling with gcc 4.8.2 and gfortran 4.8.2, works (passes "make check-all") and with byte compiling of base and recommended packages.
 
 > Configuration options [pqR-2014-09-30]:
 
     --disable-helper-threads \
-    --disable-byte-compiled-packages \
-    CC="gcc-4.7" \
-    CFLAGS="-g -O" \
-    F77="gfortran-4.7" \
-    FFLAGS="-g -O" \
-    FC="gfortran-4.7" \
-    FCFLAGS="-g -O"
+    CC="gcc-4.8" CFLAGS="-g -O2" \
+    CXX="g++-4.8" CXXFLAGS="-g -O2" \
+    F77="gfortran-4.8" FFLAGS="-g -O2" \
+    FC="gfortran-4.8" FCFLAGS="-g -O2"
 
-For both version 4.6.3 and version 4.7.2 of the compilers, compiling with "-O2" mostly works, but produces some numerical differences in examples from the "stats" package [tests done with pqR-2014-06-19].  The differences can be seen in this example (slightly modified from the test script):
+On tests done with an earlier version of pqR (pqR-2014-06-19), both version 4.6.3 and version 4.7.2 of the compilers produced some numerical differences in examples from the "stats" package when -O2 was used (but not when -O was used). The difference could be seen in this code (slightly modified from the test):
 
     d <- density(faithful$eruptions, bw = "sj")
     fe <- sort(faithful$eruptions)
     dw <- density(unique(fe), weights = table(fe)/length(fe), bw = d$bw)
     summary(dw$y)
+
+This error is not seen when -O2 is used with pqR-2014-11-16, though nothing aimed at addressing the problem was done. Possibly some change to pqR has had the unintended effect of bypassing a bug in gcc. However, if other anomalous results are encountered, re-building with -O rather than -O2 might be advised.
 
 ### Mac OS X / Intel
 
