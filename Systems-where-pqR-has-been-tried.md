@@ -249,7 +249,7 @@ There are errors (non-fatal, in the pqR version of the test scripts) when "xz" c
 
 > Compiling with gcc 4.8.2 and gfortran 4.8.2, works (passes "make check-all") and without byte compiling of base and recommended packages.
 
-> Configuration options [pqR-2014-09-30]:
+> Configuration options [pqR-2014-11-16]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
@@ -260,7 +260,7 @@ There are errors (non-fatal, in the pqR version of the test scripts) when "xz" c
 
 > Compiling with gcc 4.8.2 and gfortran 4.8.2, works (passes "make check-all") and with byte compiling of base and recommended packages.
 
-> Configuration options [pqR-2014-09-30]:
+> Configuration options [pqR-2014-11-16]:
 
     --disable-helper-threads \
     CC="gcc-4.8" CFLAGS="-g -O2" \
