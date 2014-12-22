@@ -247,7 +247,7 @@ There are errors (non-fatal, in the pqR version of the test scripts) when "xz" c
     FFLAGS="-g -O2" \
     FCFLAGS="-g -O2"
 
-> Compiling with gcc 4.8.2 and gfortran 4.8.2, works (passes "make check-all") and without byte compiling of base and recommended packages.
+> Compiling with gcc 4.8.2 and gfortran 4.8.2, works (passes "make check-all") and without helper threads and without byte compiling of base and recommended packages.
 
 > Configuration options [pqR-2014-11-16]:
 
@@ -258,7 +258,7 @@ There are errors (non-fatal, in the pqR version of the test scripts) when "xz" c
     F77="gfortran-4.8" FFLAGS="-g -O2" \
     FC="gfortran-4.8" FCFLAGS="-g -O2"
 
-> Compiling with gcc 4.8.2 and gfortran 4.8.2, works (passes "make check-all") and with byte compiling of base and recommended packages.
+> Compiling with gcc 4.8.2 and gfortran 4.8.2, works (passes "make check-all") without helper threads and with byte compiling of base and recommended packages.
 
 > Configuration options [pqR-2014-11-16]:
 
