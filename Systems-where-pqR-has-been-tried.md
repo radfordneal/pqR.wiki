@@ -315,33 +315,55 @@ Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 For
 
 **OS X 10.6.8 (Snow Leopard), MacBookAir 3,1 (late 2010) with Intel Core 2 Duo processor (1.4 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
 
-Apple's Xcode 3.2.6 and X11 were used. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/. Two C compilers were tried - the gcc 4.2.1 compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads.
-
-With both compilers, builds pass "make check-all" except for one error in reg-tests-1b, in which the following expression fails to produce an error (instead returning a match of length zero) [pqR-2014-06-19]:
+All the builds below pass "make check-all" except for one error in reg-tests-1b, in which the following expression fails to produce an error (instead returning a match of length zero):
 
     regexpr("a{2-}", "")
 
+The cause of this hasn't been investigated, but a guess would be that it relates to some 64-bit Snow Leopard system library.
+
+One can build pqR without helper threads using the C compiler (gcc 4.2.1) from Apple's Xcode 3.2.6, and with the version of X11 distributed with Snow Leopard. The gfortran-4.2.3 Fortran compiler can be installed from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)). 
+
 > Compiling with gcc 4.2.1, works (passes "make check-all" except as noted above) with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
 
-> Configuration options [pqR-2014-06-19]:
+> Configuration options [pqR-2014-11-16]:
 
     --disable-helper-threads \
     CFLAGS="-g -O2 -m64 -mtune=native -DENABLE_ISNAN_TRICK" \
     CXXFLAGS="-g -O2 -m64 -mtune=native" \
-    FFLAGS="-O2 -m64 -mtune=native" \
-    FCFLAGS="-O2 -m64 -mtune=native"
+    OBJCFLAGS="-g -O2 -m64 -mtune=native" \
+    FFLAGS="-O3 -m64 -mtune=native" \
+    FCFLAGS="-O3 -m64 -mtune=native"
 
-> Compiling with gcc 4.7.3 (supports OpenMP 3.1), works (passes "make check-all" except as noted above) with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 0 helper threads and with 1 helper thread.)
+> Compiling with gcc 4.2.1, works (passes "make check-all" except as noted above) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
+
+> Configuration options [pqR-2014-11-16]:
+
+    --disable-byte-compiled-packages \
+    --disable-helper-threads \
+    CFLAGS="-g -O2 -m64 -mtune=native -DENABLE_ISNAN_TRICK" \
+    CXXFLAGS="-g -O2 -m64 -mtune=native" \
+    OBJCFLAGS="-g -O2 -m64 -mtune=native" \
+    FFLAGS="-O3 -m64 -mtune=native" \
+    FCFLAGS="-O3 -m64 -mtune=native"
+
+One can build pqR with helper threads enabled using gcc 4.7 obtained from macports.org, from where one can also get gfortran 4.7.
+
+> Compiling with gcc 4.7.3 (supports OpenMP 3.1) and gfortran 4.7.3, works with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 0 helper threads and with 1 helper thread.)
 
 > Configuration options (now revised to support packages using C++) [pqR-2014-06-19]:
 
     --disable-byte-compiled-packages \
-    CC="gcc-mp-4.7" \
+    CC="gcc-mp-4.7 -std=gnu99" \
     CXX="g++-mp-4.7 -L/opt/local/lib" \
+    OBJC="gcc-mp-4.7" \
+    F77="gfortran-mp-4.7" \
+    FC="gfortran-mp-4.7" \
     CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
     CXXFLAGS="-g -O2 -m64 -march=native -mtune=native -I/opt/local/include/gcc47/c++" \
-    FFLAGS="-O2 -m64 -mtune=native" \
-    FCFLAGS="-O2 -m64 -mtune=native" \
+    OBJCFLAGS="-g -O2 -m64 -march=native -mtune=native" \
+    CPPFLAGS="-I/usr/include" \
+    FFLAGS="-g -O2 -m64 -march=native -mtune=native" \
+    FCFLAGS="-g -O2 -m64 -march=native -mtune=native" \
     LDFLAGS="-L/opt/local/lib" \
     R_XTRA_LIBS="/opt/local/lib/gcc47/gcc/x86_64-apple-darwin10/4.7.3/libgcc.a"
 
