@@ -350,7 +350,7 @@ One can build pqR with helper threads enabled using gcc 4.7 obtained from macpor
 
 > Compiling with gcc 4.7.3 (supports OpenMP 3.1) and gfortran 4.7.3, works with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 0 helper threads and with 1 helper thread.)
 
-> Configuration options (now revised to support packages using C++) [pqR-2014-06-19]:
+> Configuration options [pqR-2014-11-16]:
 
     --disable-byte-compiled-packages \
     CC="gcc-mp-4.7 -std=gnu99" \
