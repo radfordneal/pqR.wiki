@@ -276,9 +276,9 @@ Apple's Xcode 6.1 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2.3
 
 Apple's Xcode 6.1.1 was installed. XQuartz 2.7.7 was installed.  
 
-Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads. For use with the Xcode C compiler, the gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)).
+Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads. 
 
-> Compiling with Apple LLVM version 6.0 (clang-600.0.56, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages. 
+> After installing the gfortran-4.2.3 Fortran compiler from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)), compiling with Apple LLVM version 6.0 (clang-600.0.56, called "gcc") and gfortran 4.2.3 works (passes "make check-all") with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages. 
 
 > Configuration options [pqR-2014-11-16]:
 
