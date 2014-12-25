@@ -255,11 +255,13 @@ Tests on Macs are for pqR installed from source and run in a terminal window.  T
 
 A recent version of the Apple C compiler (version 6.0) produces a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error. These and other spurious warnings can be suppressed with suitable compiler options (see below).
 
+Helper threads cannot be used when building with the Apple C compiler (for any version of Xcode), since these compilers do not support OpenMP, but other C compilers (eg, gcc 4.7) do support OpenMP, and can be used to build pqR with helper threads enabled.
+
 **OS X 10.10.1 (Yosemite), Mac mini 3,1 (early 2009) with Intel Core 2 Duo processor (2.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
 
-Apple's Xcode 6.1 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)). 
+Apple's Xcode 6.1 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)).
 
-> Compiling with Apple LLVM version 6.0 (clang-600.0.54, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages. Note that this C compiler does not support OpenMP, so helper threads cannot be enabled when using it.
+> Compiling with Apple LLVM version 6.0 (clang-600.0.54, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
 
 > Configuration options [pqR-2014-11-16]:
 
@@ -272,46 +274,40 @@ Apple's Xcode 6.1 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2.3
 
 **OS X 10.9.5 (Mavericks), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 32 GBytes RAM.**
 
-Apple's Xcode 6.0.1 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)). 
+Apple's Xcode 6.1.1 was installed. XQuartz 2.7.7 was installed.  
 
-> Compiling with Apple LLVM version 6.0 (clang-600.0.51, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages. 
+Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads. For use with the Xcode C compiler, the gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)).
 
-> Configuration options [pqR-2014-09-30]:
+> Compiling with Apple LLVM version 6.0 (clang-600.0.56, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages. 
 
+> Configuration options [pqR-2014-11-16]:
+
+    --disable-byte-compiled-packages \
     --disable-helper-threads \
-    CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CFLAGS="-g -O2 -m64 -march=native -mtune=native -Wno-unused-value -Wno-logical-op-parentheses -DENABLE_ISNAN_TRICK" \
     CXXFLAGS="-g -O2 -m64 -march=native -mtune=native" \
-    FFLAGS="-O2 -m64 -mtune=native" \
-    FCFLAGS="-O2 -m64 -mtune=native"
+    OBJCFLAGS="-g -O2 -m64 -march=native -mtune=native" \
+    FFLAGS="-O3 -m64 -mtune=native" \
+    FCFLAGS="-O3 -m64 -mtune=native"
 
-**OS X 10.9.3 (Mavericks), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 32 GBytes RAM.**
+Compiling with gcc 4.7.3 (supports OpenMP 3.1), works with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 5 helper threads.)
 
-Apple's Xcode 5.1.1 was installed. XQuartz was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/. Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads.
-
-> Compiling with Apple LLVM version 5.1, works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
-
-> Configuration options [pqR-2014-06-19]:
-
-    --disable-helper-threads \
-    CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
-    CXXFLAGS="-g -O2 -m64 -march=native -mtune=native" \
-    FFLAGS="-O2 -m64 -mtune=native" \
-    FCFLAGS="-O2 -m64 -mtune=native"
-
-> Compiling with gcc 4.7.3 (supports OpenMP 3.1), works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 1 helper thread and with 5 helper threads.)
-
-> Configuration options (now revised to support packages using C++) [pqR-2014-06-19]:
+> Configuration options [pqR-2014-11-16]:
 
     --disable-byte-compiled-packages \
     CC="gcc-mp-4.7" \
     CXX="g++-mp-4.7 -L/opt/local/lib" \
+    FC="gfortran-mp-4.7" \
+    F77="gfortran-mp-4.7" \
+    OBJC="gcc-mp-4.7" \
     CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
     CXXFLAGS="-g -O2 -m64 -march=native -mtune=native -I/opt/local/include/gcc47/c++" \
-    FFLAGS="-O2 -m64 -mtune=native" \
-    FCFLAGS="-O2 -m64 -mtune=native" \
+    FCFLAGS="-g -O3 -m64 -march=native -mtune=native" \
+    FFLAGS="-g -O3 -m64 -march=native -mtune=native" \
+    OBJCFLAGS="-g -O2 -m64 -march=native -mtune=native" \
+    CPPFLAGS="-I/usr/include" \
     LDFLAGS="-L/opt/local/lib" \
     R_XTRA_LIBS="/opt/local/lib/gcc47/gcc/x86_64-apple-darwin13/4.7.3/libgcc.a"
-
 
 **OS X 10.6.8 (Snow Leopard), MacBookAir 3,1 (late 2010) with Intel Core 2 Duo processor (1.4 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
 
