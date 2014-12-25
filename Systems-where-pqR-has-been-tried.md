@@ -290,7 +290,7 @@ Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which 
     FFLAGS="-O3 -m64 -mtune=native" \
     FCFLAGS="-O3 -m64 -mtune=native"
 
-After installing gcc 4.7 and gfortran 4.7 from macports.org, compiling with gcc 4.7.3 (supports OpenMP 3.1) and gfortran 4.7.3 works with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 5 helper threads.)
+> After installing gcc 4.7 and gfortran 4.7 from macports.org, compiling with gcc 4.7.3 (supports OpenMP 3.1) and gfortran 4.7.3 works with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 5 helper threads.)
 
 > Configuration options [pqR-2014-11-16]:
 
