@@ -2,7 +2,7 @@ This page reports on R packages that do and do not work with pqR, and describes 
 
 ### A repository of packages that work with pqR
 
-A collection of packages that are known to work (at least on a Linux system) with the current stable release of pqR is available from the ftp://price.utstat.utoronto.ca repository.  The base and recommended packages distributed with pqR are also known to work (they are not included in the repository).  Repositories for specific versions of pqR (currently pqR-2014-06-19, pqR-2014-09-30, pqR-2014-10-23, pqR-2014-11-16) can be obtained by appending the release date, as /YYYY-MM-DD, to the URL.
+A collection of packages that are known to work (at least on a Linux system) with the current stable release of pqR is available from the ftp://price.utstat.utoronto.ca repository.  The base and recommended packages distributed with pqR are also known to work (they are not included in the repository).  Repositories for some specific versions of pqR can be obtained by appending the release date, as /YYYY-MM-DD, to the URL.
 
 These packages pass all checks (including running vignettes) on an Ubuntu 12.04 system with a 64-bit Intel processor, except that a small number of packages can't complete some checks because they need other packages that are not in this repository, and a small number of checks fail for reasons known to be innocuous.  Also, some packages fail unless run in a UTF-8 or Latin-1 locale (not C/POSIX), some packages require software that is not installed by default with Ubuntu 12.04, and some packages may fail if an external URL cannot be found.
 
@@ -14,11 +14,17 @@ The list of packages in this repository is [[here|pqR-package-repository-content
 
 ### Packages that do not work with pqR
 
-At present (2014-11-18) there are no packages that are known to fail with pqR-2014-11-16 because of bugs in pqR, or incompatibilties of pqR with R-2.15.0.  An exception is ltm, which is incompatible with pqR because pqR has been changed to be compatible with later R Core releases.  Also, a few packages do dubious things that don't work in pqR, but that happen to work in R-2.15.0, though it is clear that such things are not intended to work even in R-2.15.0.
+At present (2015-06-24) a few packages are known to fail with pqR-2014-11-16 because of incompatibilties of pqR with R-2.15.0. A few more packages do dubious things that don't work in pqR, but that happen to work in R-2.15.0, though it is clear that such things are not intended to work even in R-2.15.0. 
+
+These include coxme, which doesn't like the suppression of parentheses that pqR-2015-06-24 does ltm, which is incompatible with pqR because pqR has been changed to be compatible with later R Core releases.  
 
 Of course, a number of packages state that they depend on a version of R later than 2.15.0, on which pqR is based. These have not been tested with pqR (though some might work, if their declared dependence is actually unnecessary).
 
 Below, are some packages that do not work with pqR, or have problems on some platforms.  Of course, packages that depend on these packages will also not work with pqR.
+
+coxme
+
+> This package uses formulas in which the presence of parentheses is significant beyond their role in overriding operator precedence.  It doesn't work with pqR-2015-06-24 because in this version the parentheses are sometimes not actually there.  A future version of pqR may suppress elimination of parentheses in formula expressions in order to fix this.
 
 data.table - current version 1.9.2 and earlier versions.
 
