@@ -16,8 +16,6 @@ The list of packages in this repository is [[here|pqR-package-repository-content
 
 At present (2015-06-24) a few packages are known to fail with pqR-2014-11-16 because of incompatibilties of pqR with R-2.15.0. A few more packages do dubious things that don't work in pqR, but that happen to work in R-2.15.0, though it is clear that such things are not intended to work even in R-2.15.0. 
 
-These include coxme, which doesn't like the suppression of parentheses that pqR-2015-06-24 does ltm, which is incompatible with pqR because pqR has been changed to be compatible with later R Core releases.  
-
 Of course, a number of packages state that they depend on a version of R later than 2.15.0, on which pqR is based. These have not been tested with pqR (though some might work, if their declared dependence is actually unnecessary).
 
 Below, are some packages that do not work with pqR, or have problems on some platforms.  Of course, packages that depend on these packages will also not work with pqR.
