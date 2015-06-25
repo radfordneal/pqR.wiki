@@ -26,7 +26,22 @@ The version of pqR used is noted for each report.  The reports are updated to re
 
 ### Linux / Intel (or AMD)
 
-Note: on Intel (or AMD) processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
+**Fedora 22, Zotac ZBOX C1520 nano, Intel i3 4020Y processor (1.5 GHz, 64-bit, 2 cores, each with 2 threads), 8 GBytes RAM.**
+
+Compiled with gcc 5.1.1 (supports OpenMP 4.0) and gfortran 5.1.1.
+
+> Works with helper threads enabled and no byte compiling of packages, with -O2 for C compilations and -O3 for Fortran compilations, building as a shared library (so it can be used with rstudio). Tested with "make check-all" when using 2 helper threads.
+
+> Configuration options [pqR-2015-06-24]:
+
+    --disable-byte-compiled-packages \
+    --enable-R-shlib \
+    CFLAGS="-g -O2 -march=native -mtune=native" \
+    CXXFLAGS='-g -O2 -march=native -mtune=native' \
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
+
+This build was confirmed as working with RStudio 0.99.447 (though not all RStudio facilities were tested).  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running rstudio. The environment variable R_HELPERS may be set to the number of helper threads to use.
 
 **Ubuntu 12.04.5, system with four AMD Opteron 6348 processors (64-bit, 12 cores each, 48 cores total), 64 GBytes RAM.**
 
