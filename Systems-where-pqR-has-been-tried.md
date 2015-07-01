@@ -14,7 +14,7 @@ These reports are categorized below by operating system and processor type:
 
 * [[Linux / Intel (or AMD)|systems where pqr has been tried#linux--intel-or-amd]]
 
-* [[Linux / Raspberry Pi|systems where pqr has been tried#linux--raspberry-pi]]
+* [[Linux / ARM|systems where pqr has been tried#linux--arm]]
 
 * [[Mac OS X / Intel|systems where pqr has been tried#mac-os-x--intel]]
 
@@ -205,9 +205,7 @@ Helper threads were disabled, since this system has only a single core, so no be
     FFLAGS='-g -O2 -march=native -mtune=native' \
     FCFLAGS='-g -O2 -march=native -mtune=native'
 
-### Linux / Raspberry Pi
-
-Note: on the Rasberry Pi's ARM processor, the -DENABLE_ISNAN_TRICK option should work, but may not improve performance.
+### Linux / ARM
 
 **Rasbian Linux, Raspberry Pi Model B with ARMv6-compatible processor (700 MHz, 32-bit, single core), 512 MBytes RAM.**
 
@@ -262,8 +260,6 @@ This error is not seen when -O2 is used with pqR-2014-11-16, though nothing aime
 
 ### Mac OS X / Intel
 
-Note: on Intel processors, the -DENABLE_ISNAN_TRICK option should work, and should improve performance.
-
 Tests on Macs are for pqR installed from source and run in a terminal window.  The Mac GUI has been reported to work if helper threads are disabled, but will require modifications to work with helper threads.  [RStudio](http://rstudio.com) works, but note that if you haven't installed pqR as your current version of R, you must start RStudio from a terminal window, with a command of the form
 
      RSTUDIO_WHICH_R=path-to-pqR-build-directory/bin/R /Applications/RStudio.app/Contents/MacOS/RStudio
@@ -271,6 +267,21 @@ Tests on Macs are for pqR installed from source and run in a terminal window.  T
 A recent version of the Apple C compiler (version 6.0) produces a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error. These and other spurious warnings can be suppressed with suitable compiler options (see below).
 
 Helper threads cannot be used when building with the Apple C compiler (for any version of Xcode), since these compilers do not support OpenMP, but other C compilers (eg, gcc 4.7) do support OpenMP, and can be used to build pqR with helper threads enabled.
+
+**OS X 10.10.3 (Yosemite), MacBook Pro 3,1 (mid/late 2007) with Intel Core 2 Duo processor (2.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
+
+Apple's Xcode 6.3.2 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)).
+
+> Compiling with Apple LLVM version 6.1.0 (clang 3.6.0, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
+
+> Configuration options [pqR-2015-06-24]:
+
+    --disable-helper-threads \
+    CFLAGS="-g -O3 -march=native -mtune=native -Wno-unused-value -Wno-logical-op-parentheses" \
+    CXXFLAGS="-g -O3 -march=native -mtune=native" \
+    OBJCFLAGS="-g -O3 -march=native -mtune=native" \
+    FFLAGS="-O3 -m64 -mtune=native" \
+    FCFLAGS="-O3 -m64 -mtune=native"
 
 **OS X 10.10.1 (Yosemite), Mac mini 3,1 (early 2009) with Intel Core 2 Duo processor (2.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
 
