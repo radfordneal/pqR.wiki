@@ -300,7 +300,7 @@ Apple's Xcode 6.1 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2.3
 
 **OS X 10.9.5 (Mavericks), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 32 GBytes RAM.**
 
-Apple's Xcode 6.1.1 was installed. XQuartz 2.7.7 was installed.  
+Apple's Xcode 6.2 was installed. XQuartz 2.7.7 was installed.  
 
 Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads. 
 
@@ -316,9 +316,9 @@ Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which 
     FFLAGS="-O3 -m64 -mtune=native" \
     FCFLAGS="-O3 -m64 -mtune=native"
 
-> After installing gcc 4.7 and gfortran 4.7 from macports.org, compiling with gcc 4.7.3 (supports OpenMP 3.1) and gfortran 4.7.3 works with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 5 helper threads.)
+> After installing gcc 4.7 and gfortran 4.7 from macports.org, compiling with gcc 4.7.3 (supports OpenMP 3.1) and gfortran 4.7.3 works with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with no helper threads and with 7 helper threads.)
 
-> Configuration options [pqR-2014-11-16]:
+> Configuration options [pqR-2015-06-24]:
 
     --disable-byte-compiled-packages \
     CC="gcc-mp-4.7" \
@@ -326,7 +326,7 @@ Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which 
     FC="gfortran-mp-4.7" \
     F77="gfortran-mp-4.7" \
     OBJC="gcc-mp-4.7" \
-    CFLAGS="-g -O2 -m64 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CFLAGS="-g -O2 -m64 -march=native -mtune=native" \
     CXXFLAGS="-g -O2 -m64 -march=native -mtune=native -I/opt/local/include/gcc47/c++" \
     FCFLAGS="-g -O3 -m64 -march=native -mtune=native" \
     FFLAGS="-g -O3 -m64 -march=native -mtune=native" \
