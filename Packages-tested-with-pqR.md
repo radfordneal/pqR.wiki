@@ -20,9 +20,14 @@ Of course, a number of packages state that they depend on a version of R later t
 
 Below, are some packages that do not work with pqR, or have problems on some platforms.  Of course, packages that depend on these packages will also not work with pqR.
 
-coxme
+coxme, frailtyHL, phmm
 
-> This package uses formulas in which the presence of parentheses is significant beyond their role in overriding operator precedence.  It doesn't work with pqR-2015-06-24 because in this version the parentheses are sometimes not actually there.  A future version of pqR may suppress elimination of parentheses in formula expressions in order to fix this.
+> These packages uses formulas in which the presence of parentheses is significant beyond their role in overriding operator precedence.  This doesn't work with pqR-2015-06-24 because in this version the parentheses are sometimes not actually there.  A future version of pqR may suppress elimination of parentheses in formula expressions in order to fix this.
+
+likeLTD
+
+> This package uses OpenMP, in some way that doesn't interact well with pqR's helper threads, so it
+doesn't work when helper threads are used.
 
 data.table - current version 1.9.2 and earlier versions.
 
