@@ -288,7 +288,7 @@ Apple's Xcode 6.3.2 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2
 
 > Compiling with Apple LLVM version 6.1.0 (clang 3.6.0, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
 
-> Configuration options [pqR-2015-06-24]:
+> Configuration options [pqR-2015-07-08]:
 
     --disable-helper-threads \
     CFLAGS="-g -O3 -march=native -mtune=native -Wno-unused-value -Wno-logical-op-parentheses" \
