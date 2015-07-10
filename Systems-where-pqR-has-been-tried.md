@@ -12,7 +12,7 @@ Note that pqR is not compatible with packages installed with other versions of R
 
 These reports are categorized below by operating system and processor type:
 
-* [[Linux / Intel (or AMD)|systems where pqr has been tried#linux--intel-or-amd]]
+* [[Linux / Intel or AMD|systems where pqr has been tried#linux--intel-or-amd]]
 
 * [[Linux / ARM|systems where pqr has been tried#linux--arm]]
 
@@ -24,7 +24,32 @@ These reports are categorized below by operating system and processor type:
 
 The version of pqR used is noted for each report.  The reports are updated to refer to the current stable release as soon as possible, but some reports for previous releases may remain if they cannot be updated. 
 
-### Linux / Intel (or AMD)
+### Linux / Intel or AMD
+
+**Ubuntu 14.04.2, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
+
+Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
+
+> Works with helper threads and without byte compiling of base and recommended packages, building as a shared library (as needed for RStudio).  Tested by running "make check-all" with 0 helper threads and 1 helper thread.  Confirmed as working with RStudio 0.99.464. If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio". The environment variable R_HELPERS may be set to the number of helper threads to use.
+
+> Configuration options [pqR-2015-07-08]:
+
+    --disable-byte-compiled-packages \
+    --enable-R-shlib \
+    CFLAGS="-g -O2 -march=native -mtune=native" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native" \
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
+
+> Works with helper threads disabled and with byte compiling of base and recommended packages. Tested by running "make check-all".
+
+> Configuration options [pqR-2015-07-08]:
+
+    --disable-helper-threads \
+    CFLAGS="-g -O2 -march=native -mtune=native" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native" \
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
 
 **Fedora 22, Zotac ZBOX C1520 nano, Intel i3 4020Y processor (1.5 GHz, 64-bit, 2 cores, each with 2 threads), 8 GBytes RAM.**
 
@@ -78,33 +103,6 @@ Compiled with gcc 4.6.4 (supports OpenMP 3.0) and gfortran 4.6.4.
     CXXFLAGS="-g -O2 -march=native -mtune=native" \
     FFLAGS="-g -O2 -march=native -mtune=native" \
     FCFLAGS="-g -O2 -march=native -mtune=native"
-
-**Ubuntu 14.04.1, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
-
-Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
-
-> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0 helper threads and 1 helper thread.)
-
-> Configuration options [pqR-2014-11-16]:
-
-    --disable-byte-compiled-packages \
-    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
-    CXXFLAGS="-g -O2 -march=native -mtune=native" \
-    FFLAGS="-g -O3 -march=native -mtune=native" \
-    FCFLAGS="-g -O3 -march=native -mtune=native"
-
-> Works as a shared library (as needed for RStudio), with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with 1 helper thread.)
-
-> Configuration options [pqR-2014-11-16]:
-
-    --disable-byte-compiled-packages \
-    --enable-R-shlib \
-    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
-    CXXFLAGS="-g -O2 -march=native -mtune=native" \
-    FFLAGS="-g -O3 -march=native -mtune=native" \
-    FCFLAGS="-g -O3 -march=native -mtune=native"
-
-This build was confirmed as working with RStudio 0.98.1091 (though not all RStudio facilities were tested).  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running rstudio. The environment variable R_HELPERS may be set to the number of helper threads to use.
 
 **Red Hat Enterprise Linux Server 6.5, Dell PowerEdge R710 system with two Intel X5680 processors (3.33 GHz, 64-bit, 6 cores each, 12 cores total), 48 GBytes RAM.**
 
@@ -264,9 +262,25 @@ Tests on Macs are for pqR installed from source and run in a terminal window.  T
 
      RSTUDIO_WHICH_R=path-to-pqR-build-directory/bin/R /Applications/RStudio.app/Contents/MacOS/RStudio
 
-A recent version of the Apple C compiler (version 6.0) produces a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error. These and other spurious warnings can be suppressed with suitable compiler options (see below).
+Recent versions of the Apple C compiler produces a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error. These and other spurious warnings can be suppressed with suitable compiler options (see below).
 
-Helper threads cannot be used when building with the Apple C compiler (for any version of Xcode), since these compilers do not support OpenMP, but other C compilers (eg, gcc 4.7) do support OpenMP, and can be used to build pqR with helper threads enabled.
+Helper threads cannot be used when building with the Apple C compiler (for any version of Xcode as of July 2015), since these compilers do not support OpenMP, but other C compilers (eg, gcc 4.7) do support OpenMP, and can be used to build pqR with helper threads enabled.
+
+**OS X 10.10.4 (Yosemite), Mac mini 3,1 (early 2009) with Intel Core 2 Duo processor (2.0 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
+
+Apple's Xcode 6.4 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)).
+
+> Compiling with Apple LLVM version 6.1.0 (based on LLVM 3.6.0, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages disabled.
+
+> Configuration options [pqR-2015-07-08]:
+
+    --disable-byte-compiled-packages \
+    --disable-helper-threads \
+    CFLAGS="-g -O3 -march=native -mtune=native -Wno-unused-value -Wno-logical-op-parentheses" \
+    CXXFLAGS="-g -O3 -march=native -mtune=native" \
+    OBJCFLAGS="-g -O3 -march=native -mtune=native" \
+    FFLAGS="-O3 -m64 -mtune=native" \
+    FCFLAGS="-O3 -m64 -mtune=native"
 
 **OS X 10.10.3 (Yosemite), MacBook Pro 3,1 (mid/late 2007) with Intel Core 2 Duo processor (2.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
@@ -278,21 +292,6 @@ Apple's Xcode 6.3.2 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2
 
     --disable-helper-threads \
     CFLAGS="-g -O3 -march=native -mtune=native -Wno-unused-value -Wno-logical-op-parentheses" \
-    CXXFLAGS="-g -O3 -march=native -mtune=native" \
-    OBJCFLAGS="-g -O3 -march=native -mtune=native" \
-    FFLAGS="-O3 -m64 -mtune=native" \
-    FCFLAGS="-O3 -m64 -mtune=native"
-
-**OS X 10.10.1 (Yosemite), Mac mini 3,1 (early 2009) with Intel Core 2 Duo processor (2.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
-
-Apple's Xcode 6.1 was installed. XQuartz 2.7.7 was installed. The gfortran-4.2.3 Fortran compiler was installed from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)).
-
-> Compiling with Apple LLVM version 6.0 (clang-600.0.54, called "gcc"), works (passes "make check-all") with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
-
-> Configuration options [pqR-2014-11-16]:
-
-    --disable-helper-threads \
-    CFLAGS="-g -O3 -march=native -mtune=native -Wno-unused-value -Wno-logical-op-parentheses -DENABLE_ISNAN_TRICK" \
     CXXFLAGS="-g -O3 -march=native -mtune=native" \
     OBJCFLAGS="-g -O3 -march=native -mtune=native" \
     FFLAGS="-O3 -m64 -mtune=native" \
@@ -406,7 +405,59 @@ Apple's Xcode 3.2.6 and XQuartz 2.3.6 were used (the old X11 that comes with Sno
 
 ### Solaris / SPARC
 
-Note: on SPARC processors, the -DENABLE_ISNAN_TRICK option does not work.
+The Oracle Solaris Studio compilers support OpenMP.  However, helper threads run continually even when they have nothing to do, a problem which I have so far not been able to solve by fiddling with the Solaris OpenMP options. Also, one test with 10 helper threads on a T5140 system resulted in the tests hanging up, with no progress made (though this was not repeatable).  Examination of the core file produced when terminating this test indicated that the problem was likely a resource starvation issue with the Oracle implementation of the OpenMP atomic read and write operations.  This problem is unlikely to arise except when many helper threads are running on an otherwise idle system.
+
+**Oracle Solaris 11.2, SPARC Enterprise T5140 with two UltraSPARC T2 Plus processors (1.2 GHz, 8 cores each, 8 threads per core, 128 threads total), 16 GBytes RAM.**
+
+Installed Oracle Solaris Studio 12.4, which includes C and Fortran compilers (supporting OpenMP 4.0).
+
+> Works in a 32-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with 6 helper threads.  
+
+> Configuration options [pqR-2015-07-08]:
+
+    --disable-byte-compiled-packages \
+    CC='cc -xc99' \
+    CFLAGS='-g -O3 -xlibmil -xlibmieee -xtarget=native -I/opt/csw/include' \
+    CXX='CC -library=stlport4' \
+    CXXFLAGS='-g -O3 -xtarget=native' \
+    FC=f95 \
+    FCFLAGS='-g -O3 -xlibmil -xtarget=native' \
+    F77=f95 \
+    FFLAGS='-g -O3 -xtarget=native' \
+    FCLIBS="-lfai -lfai2 -lfsu" \
+    LDFLAGS="-L/opt/csw/lib -L/opt/solarisstudio12.4/lib"
+
+> Works in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with 6 helper threads.  
+
+> Configuration options [pqR-2015-07-08]:
+
+    --disable-byte-compiled-packages \
+    CC='cc -xc99 -m64' \
+    CFLAGS='-g -O3 -xlibmil -xlibmieee -xtarget=native -I/opt/csw/include' \
+    CXX='CC -library=stlport4 -m64' \
+    CXXFLAGS='-g -O3 -xtarget=native' \
+    FC='f95 -m64' \
+    FCFLAGS='-g -O3 -xlibmil -xtarget=native' \
+    F77='f95 -m64' \
+    FFLAGS='-g -O3 -xtarget=native' \
+    FCLIBS="-lfai -lfai2 -lfsu" \
+    LDFLAGS="-L/opt/csw/lib/sparcv9 -L/opt/solarisstudio12.4/lib/sparcv9"
+
+> Works in a 32-bit build with helper threads disabled and with byte compiling of base and recommended packages.  Tested with "make check-all.
+
+> Configuration options [pqR-2015-07-08]:
+
+    --disable-helper-threads \
+    CC='cc -xc99' \
+    CFLAGS='-g -O3 -xlibmil -xlibmieee -xtarget=native -I/opt/csw/include' \
+    CXX='CC -library=stlport4' \
+    CXXFLAGS='-g -O3 -xtarget=native' \
+    FC=f95 \
+    FCFLAGS='-g -O3 -xlibmil -xtarget=native' \
+    F77=f95 \
+    FFLAGS='-g -O3 -xtarget=native' \
+    FCLIBS="-lfai -lfai2 -lfsu" \
+    LDFLAGS="-L/opt/csw/lib -L/opt/solarisstudio12.4/lib"
 
 **SunOS 5.10, Sun Fire V880 with 8 UltraSPARC-III+ processors (1.2 GHz, 1 core each, 8 cores total), 24 GBytes RAM.**
 
