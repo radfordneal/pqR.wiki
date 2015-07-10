@@ -30,7 +30,7 @@ The version of pqR used is noted for each report.  The reports are updated to re
 
 Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
 
-> Works with helper threads and without byte compiling of base and recommended packages, building as a shared library (as needed for RStudio).  Tested by running "make check-all" with 0 helper threads and 1 helper thread.  Confirmed as working with RStudio 0.99.464. If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio". The environment variable R_HELPERS may be set to the number of helper threads to use.
+> Works with helper threads and without byte compiling of base and recommended packages, building as a shared library (as needed for RStudio).  Tested by running "make check-all" with 0 helper threads and with 1 helper thread.  Confirmed as working with RStudio 0.99.464. If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio". The environment variable R_HELPERS may be set to the number of helper threads to use.
 
 > Configuration options [pqR-2015-07-08]:
 
@@ -204,6 +204,28 @@ Helper threads were disabled, since this system has only a single core, so no be
     FCFLAGS='-g -O2 -march=native -mtune=native'
 
 ### Linux / ARM
+
+**Debian/Trusty Linux, CuBox-i4Pro with ARMv7 Cortex-A9 i.MX6 processor (1 GHz, 32-bit, 4 cores), 2 GByte RAM.**
+
+> Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with helper threads enabled and without byte compiling of base and recommended packages.  Tested with "make check-all" with no helper threads and with 3 helper threads.
+
+> Configuration options [pqR-2015-07-08]:
+
+    --disable-byte-compiled-packages \
+    CFLAGS="-g -O2" \
+    CXXFLAGS="-g -O2" \
+    FFLAGS="-g -O2" \
+    FCFLAGS="-g -O2"
+
+> Compiling with gcc 4.8.4 and gfortran 4.8.4, works with helper threads disabled and with byte compiling of base and recommended packages (tested with "make check-all").
+
+> Configuration options [pqR-2015-07-08]:
+
+    --disable-helper-threads \
+    CFLAGS="-g -O2" \
+    CXXFLAGS="-g -O2" \
+    FFLAGS="-g -O2" \
+    FCFLAGS="-g -O2"
 
 **Rasbian Linux, Raspberry Pi Model B with ARMv6-compatible processor (700 MHz, 32-bit, single core), 512 MBytes RAM.**
 
