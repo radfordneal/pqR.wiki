@@ -429,7 +429,7 @@ Apple's Xcode 3.2.6 and XQuartz 2.3.6 were used (the old X11 that comes with Sno
 
 The Oracle Solaris Studio compilers support OpenMP.  However, helper threads run continually even when they have nothing to do, a problem which I have so far not been able to solve by fiddling with the Solaris OpenMP options. Also, one test with 10 helper threads on a T5140 system resulted in the tests hanging up, with no progress made (though this was not repeatable).  Examination of the core file produced when terminating this test indicated that the problem was likely a resource starvation issue with the Oracle implementation of the OpenMP atomic read and write operations.  This problem is unlikely to arise except when many helper threads are running on an otherwise idle system.
 
-Note that build time can be quite long when helper threads are enabled, since compiling the merged-ops.c file then takes several hours (on a T5140 system).
+Note that build time can be quite long, especially when helper threads are enabled, since compiling the merged-ops.c file can take several hours (on a T5140 system).
 
 **Oracle Solaris 11.2, SPARC Enterprise T5140 with two UltraSPARC T2 Plus processors (1.2 GHz, 8 cores each, 8 threads per core, 128 threads total), 16 GBytes RAM.**
 
