@@ -26,11 +26,15 @@ The version of pqR used is noted for each report.  The reports are updated to re
 
 ### Linux / Intel or AMD
 
+On Intel/AMD Linux systems, pqR would usually be compiled with gcc and gfortran, though some systems clang can be used instead of gcc (though gfortran is still needed).  
+
+RStudio can be used with pqR provided it is compiled with the --enable-R-shlib option.  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio". The environment variable R_HELPERS may be set to the number of helper threads to use.
+
 **Ubuntu 14.04.2, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
 Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
 
-> Works with helper threads and without byte compiling of base and recommended packages, building as a shared library (as needed for RStudio).  Tested by running "make check-all" with 0 helper threads and with 1 helper thread.  Confirmed as working with RStudio 0.99.464. If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio". The environment variable R_HELPERS may be set to the number of helper threads to use.
+> Works with helper threads and without byte compiling of base and recommended packages, building as a shared library (as needed for RStudio).  Tested by running "make check-all" with 0 helper threads and with 1 helper thread.  Confirmed as working with RStudio 0.99.464. 
 
 > Configuration options [pqR-2015-07-08]:
 
@@ -55,7 +59,7 @@ Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
 
 Compiled with gcc 5.1.1 (supports OpenMP 4.0) and gfortran 5.1.1.
 
-> Works with helper threads enabled and no byte compiling of packages, with -O2 for C compilations and -O3 for Fortran compilations, building as a shared library (so it can be used with rstudio). Tested with "make check-all" when using 2 helper threads.
+> Works with helper threads enabled and no byte compiling of packages, with -O2 for C compilations and -O3 for Fortran compilations, building as a shared library (so it can be used with rstudio). Tested with "make check-all" when using 2 helper threads.  Confirmed as working with RStudio 0.99.447.
 
 > Configuration options [pqR-2015-06-24]:
 
@@ -66,7 +70,6 @@ Compiled with gcc 5.1.1 (supports OpenMP 4.0) and gfortran 5.1.1.
     FFLAGS="-g -O3 -march=native -mtune=native" \
     FCFLAGS="-g -O3 -march=native -mtune=native"
 
-This build was confirmed as working with RStudio 0.99.447 (though not all RStudio facilities were tested).  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running rstudio. The environment variable R_HELPERS may be set to the number of helper threads to use.
 
 **Ubuntu 12.04.5, system with four AMD Opteron 6348 processors (64-bit, 12 cores each, 48 cores total), 64 GBytes RAM.**
 
@@ -204,6 +207,8 @@ Helper threads were disabled, since this system has only a single core, so no be
     FCFLAGS='-g -O2 -march=native -mtune=native'
 
 ### Linux / ARM
+
+On ARM Linux systems, gcc and gfortran appear to be the only options for compilers.  RStudio is not available (unless perhaps it can be installed from source, as at https://github.com/dashaub/ARM-RStudio).
 
 **Debian/Trusty Linux, CuBox-i4Pro with ARMv7 Cortex-A9 i.MX6 processor (1 GHz, 32-bit, 4 cores), 2 GByte RAM.**
 
