@@ -26,7 +26,7 @@ The version of pqR used is noted for each report.  The reports are updated to re
 
 ### Linux / Intel or AMD
 
-On Intel/AMD Linux systems, pqR would usually be compiled with gcc and gfortran, though on some systems clang can be used instead of gcc (though gfortran is still needed).  
+On Intel/AMD Linux systems, pqR would usually be compiled with gcc and gfortran, though on some systems clang can be used instead of gcc (though gfortran is still needed).  The most recent versions of both gcc and clang support OpenMP, and hence could be used with helper threads enabled.
 
 RStudio can be used with pqR provided it is compiled with the --enable-R-shlib option.  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio". The environment variable R_HELPERS may be set to the number of helper threads to use.
 
