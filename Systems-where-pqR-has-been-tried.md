@@ -167,7 +167,7 @@ Compiled with gcc 4.6.4 and gfortran 4.6.4, which support OpenMP 3.0.
 > Configuration options [pqR-2015-07-11]:
 
     --disable-byte-compiled-packages \
-    CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK" \
+    CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
     FFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
     FCFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse"
 
