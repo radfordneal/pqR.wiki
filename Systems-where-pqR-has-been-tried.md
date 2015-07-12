@@ -164,28 +164,9 @@ Compiled with gcc 4.6.3 and gfortran 4.6.3.
 
 > Works with helper threads and without byte compiling of base and recommended packages. Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance. (Tested by running "make check-all" with no helper threads and with 1 helper thread.)
 
-> Configuration options [pqR-2014-09-30]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-byte-compiled-packages \
-    CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK" \
-    FFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
-    FCFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse"
-
-> Works when built as a shared library (as needed for RStudio), with helper threads, without byte compiling of base and recommended packages, and without use of the SSE2 instructions for floating point (the 387 FPU used instead). Using the 387 FPU is probably slower than using SSE2 instructions, but it does give consistent preference for NA over NaN when both are operands. (Tested by running "make check-all" with no helper threads and with 1 helper thread.)
-
-> Configuration options [pqR-2014-09-30]:
-
-    --disable-byte-compiled-packages \
-    --enable-R-shlib \
-    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
-    FFLAGS="-g -O2 -march=native -mtune=native" \
-    FCFLAGS="-g -O2 -march=native -mtune=native"
-
-> Works with the deferred evaluation framework disabled (hence no helper threads and no task merging) and without byte compiling of base and recommended packages, using the SSE2 instructions for floating point operations. Note that disabling deferred evaluation is NOT recommended, but this test shows it does work. (Tested by running "make check-all".)
-
-> Configuration options [pqR-2014-09-30]:
-
-    --disable-deferred-evaluation \
     CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK" \
     FFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
     FCFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse"
