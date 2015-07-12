@@ -95,17 +95,17 @@ Compiling in the source directory is not recommended, but was tested above.  (Al
 
 **Ubuntu 12.04.5, Dell Precision T7500 system with Intel X5680 processor (3.33 GHz, 64-bit, 6 cores), 24 GBytes RAM.**
 
-Compiled with gcc 4.6.4 (supports OpenMP 3.0) and gfortran 4.6.4.
+Compiled with gcc 4.6.4 and gfortran 4.6.4, which support OpenMP 3.0.
 
-> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0, 1, and 4 helper threads.)
+> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with no helper threads and with 4 helper threads.)
 
-> Configuration options [pqR-2014-11-16]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-byte-compiled-packages \
-    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CFLAGS="-g -O2 -march=native -mtune=native" \
     CXXFLAGS="-g -O2 -march=native -mtune=native" \
-    FFLAGS="-g -O2 -march=native -mtune=native" \
-    FCFLAGS="-g -O2 -march=native -mtune=native"
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
 
 **Red Hat Enterprise Linux Server 6.5, Dell PowerEdge R710 system with two Intel X5680 processors (3.33 GHz, 64-bit, 6 cores each, 12 cores total), 48 GBytes RAM.**
 
