@@ -195,23 +195,23 @@ On ARM Linux systems, gcc and gfortran appear to be the only options for compile
 
 > Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with helper threads enabled and without byte compiling of base and recommended packages.  Tested with "make check-all" with no helper threads and with 3 helper threads.
 
-> Configuration options [pqR-2015-07-08]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-byte-compiled-packages \
-    CFLAGS="-g -O2" \
-    CXXFLAGS="-g -O2" \
-    FFLAGS="-g -O2" \
-    FCFLAGS="-g -O2"
+    CFLAGS="-g -O2 -march=native -mtune=native" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native" \
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
 
 > Compiling with gcc 4.8.4 and gfortran 4.8.4, works with helper threads disabled and with byte compiling of base and recommended packages (tested with "make check-all").
 
-> Configuration options [pqR-2015-07-08]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-helper-threads \
-    CFLAGS="-g -O2" \
-    CXXFLAGS="-g -O2" \
-    FFLAGS="-g -O2" \
-    FCFLAGS="-g -O2"
+    CFLAGS="-g -O2 -march=native -mtune=native" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native" \
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
 
 **Rasbian Linux, Raspberry Pi Model B with ARMv6-compatible processor (700 MHz, 32-bit, single core), 512 MBytes RAM.**
 
