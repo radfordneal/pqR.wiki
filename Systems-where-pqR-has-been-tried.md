@@ -311,21 +311,21 @@ Apple's Xcode 6.2 was installed. XQuartz 2.7.7 was installed.
 
 Two C compilers were tried - the Apple LLVM compiler supplied with Xcode, which does not allow for helper threads (lack of OpenMP support), and gcc 4.7 obtained from macports.org, which does allow for helper threads. 
 
-> After installing the gfortran-4.2.3 Fortran compiler from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)), compiling with Apple LLVM version 6.0 (clang-600.0.56, called "gcc") and gfortran 4.2.3 works (passes "make check-all") with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages. 
+> After installing the gfortran-4.2.3 Fortran compiler from http://cran.r-project.org/bin/macosx/tools/ (also available [here](http://pqR-project.org/gfortran-4.2.3.pkg)), compiling with Apple LLVM version 6.0 (clang-600.0.57, called "gcc") and gfortran 4.2.3 works (passes "make check-all") with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages. 
 
-> Configuration options [pqR-2014-11-16]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-byte-compiled-packages \
     --disable-helper-threads \
-    CFLAGS="-g -O2 -m64 -march=native -mtune=native -Wno-unused-value -Wno-logical-op-parentheses -DENABLE_ISNAN_TRICK" \
-    CXXFLAGS="-g -O2 -m64 -march=native -mtune=native" \
-    OBJCFLAGS="-g -O2 -m64 -march=native -mtune=native" \
+    CFLAGS="-g -O3 -march=native -mtune=native -Wno-unused-value -Wno-logical-op-parentheses" \
+    CXXFLAGS="-g -O3 -march=native -mtune=native" \
+    OBJCFLAGS="-g -O3 -march=native -mtune=native" \
     FFLAGS="-O3 -m64 -mtune=native" \
     FCFLAGS="-O3 -m64 -mtune=native"
 
-> After installing gcc 4.7 and gfortran 4.7 from macports.org, compiling with gcc 4.7.3 (supports OpenMP 3.1) and gfortran 4.7.3 works with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with no helper threads and with 7 helper threads.)
+> After installing gcc 4.7 and gfortran 4.7 from macports.org, compiling with gcc 4.7.3 (supports OpenMP 3.1) and gfortran 4.7.3 works with helper threads and without byte compiling of base and recommended packages. (Tested by running "make check-all" with no helper threads and with 5 helper threads.)
 
-> Configuration options [pqR-2015-06-24]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-byte-compiled-packages \
     CC="gcc-mp-4.7" \
