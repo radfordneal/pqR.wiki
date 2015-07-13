@@ -406,35 +406,19 @@ Apple's Xcode 3.2.6 and XQuartz 2.3.6 were used (the old X11 that comes with Sno
 
 ### Solaris / SPARC
 
-The Oracle Solaris Studio compilers can be used to build pqR, in conjunction with some software (eg, the readline library) from www.opencsw.org.
+The Oracle Solaris Studio compilers can be used to build pqR, in conjunction with some software (eg, the readline library) from www.opencsw.org.  One can also install gcc from www.opencsw.org, and use it to compiler pqR.
 
 The Oracle Solaris Studio compilers support OpenMP.  However, helper threads run continually even when they have nothing to do, a problem which I have so far not been able to solve by fiddling with the Solaris OpenMP options. Also, one test with 10 helper threads on a T5140 system resulted in the tests hanging up, with no progress made (though this was not repeatable).  Examination of the core file produced when terminating this test indicated that the problem was likely a resource starvation issue with the Oracle implementation of the OpenMP atomic read and write operations.  This problem is unlikely to arise except when many helper threads are running on an otherwise idle system.
 
-Note that build time can be quite long, especially when helper threads are enabled, since compiling the merged-ops.c file can take several hours (on a T5140 system).
+Build time with the Oracle compilers can be quite long, especially when helper threads are enabled, since compiling the merged-ops.c file can then take several hours (on a T5140 system).
+
+Recent versions of gcc also support OpenMP, and can be used to build pqR with helper threads.  With the gcc implementation of OpenMP, helper threads without a task to perform do not consume CPU time (with default settings for OpenMP options). 
 
 **Oracle Solaris 11.2, SPARC Enterprise T5140 with two UltraSPARC T2 Plus processors (1.2 GHz, 8 cores each, 8 threads per core, 128 threads total), 16 GBytes RAM.**
 
-Installed Oracle Solaris Studio 12.4, which includes C and Fortran compilers (supporting OpenMP 4.0).
+> Works with Oracle Solaris Studio 12.4 in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with no helper threads and with 10 helper threads.  
 
-> Works in a 32-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with 6 helper threads.  
-
-> Configuration options [pqR-2015-07-08]:
-
-    --disable-byte-compiled-packages \
-    CC='cc -xc99' \
-    CFLAGS='-g -O3 -xlibmil -xlibmieee -xtarget=native -I/opt/csw/include' \
-    CXX='CC -library=stlport4' \
-    CXXFLAGS='-g -O3 -xtarget=native' \
-    FC=f95 \
-    FCFLAGS='-g -O3 -xlibmil -xtarget=native' \
-    F77=f95 \
-    FFLAGS='-g -O3 -xtarget=native' \
-    FCLIBS="-lfai -lfai2 -lfsu" \
-    LDFLAGS="-L/opt/csw/lib -L/opt/solarisstudio12.4/lib"
-
-> Works in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with 6 helper threads.  
-
-> Configuration options [pqR-2015-07-08]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-byte-compiled-packages \
     CC='cc -xc99 -m64' \
@@ -448,9 +432,9 @@ Installed Oracle Solaris Studio 12.4, which includes C and Fortran compilers (su
     FCLIBS="-lfai -lfai2 -lfsu" \
     LDFLAGS="-L/opt/csw/lib/sparcv9 -L/opt/solarisstudio12.4/lib/sparcv9"
 
-> Works in a 32-bit build with helper threads disabled and with byte compiling of base and recommended packages.  Tested with "make check-all.
+> Works except as noted below with Oracle Solaris Studio 12.4 in a 32-bit build with helper threads disabled and with byte compiling of base and recommended packages.  Tested with "make check-all", with the only failure being in the check of the "mgcv" package, which produced a relocation error involving perl when attempting to do a test using the "parallel" package.
 
-> Configuration options [pqR-2015-07-08]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-helper-threads \
     CC='cc -xc99' \
@@ -464,40 +448,53 @@ Installed Oracle Solaris Studio 12.4, which includes C and Fortran compilers (su
     FCLIBS="-lfai -lfai2 -lfsu" \
     LDFLAGS="-L/opt/csw/lib -L/opt/solarisstudio12.4/lib"
 
-**SunOS 5.10, Sun Fire V880 with 8 UltraSPARC-III+ processors (1.2 GHz, 1 core each, 8 cores total), 24 GBytes RAM.**
+> Works with gcc 4.9.2 and gfortran 4.9.2 in a 32-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with no helper threads and with 10 helper threads. 
 
-Two C compilers were tried - gcc 3.4.3, which does not allow for helper threads (lack of OpenMP support), and the Solaris C compiler (cc), version 5.12, which does allow for helper threads (using OpenMP 3.1). The gcc configurations use the g77 Fortran 77 compiler, version 3.4.6; the Solaris C configurations used the Solaris f95 Fortran compiler, version 8.6.
-
-For all configurations, tests from "make check-all" all passed, except for a strange syntax error after one test completes for the "parallel" package. This strange error also occurs with R-2.15.0, so it isn't related to changes for pqR.
-
-> Compiling with gcc 3.4.3, works without helper threads and without byte compiling of base and recommended packages. 
-
-> Configuration options [pqR-2014-06-19]:
-
-    --disable-helper-threads \
-    --disable-byte-compiled-packages \
-    CC=gcc \
-    CFLAGS='-g -O2' \
-    FFLAGS='-g -O2' \
-    FCFLAGS='-g -O2'
-
-> Compiling with gcc 3.4.3, works without helper threads and with byte compiling of base and recommended packages. 
-
-> Configuration options [pqR-2014-06-19]:
-
-    --disable-helper-threads \
-    CC=gcc \
-    CFLAGS='-g -O2' \
-    FFLAGS='-g -O2' \
-    FCFLAGS='-g -O2'
-
-> Compiling with cc, works with helper threads and without byte compiling of base and recommended packages. The -DASSUME_ATOMIC_READ_CHAR option is used to speed up operations with helper threads (the OpenMP implementation seems to unnecessarily perform a lock operation for atomic access to a byte). Tested by running "make check-all" with 0 helper threads and with 3 helper threads.  Note that although it works with helper threads, the threads run continually even when they have nothing to do, a problem which I have so far not been able to solve by fiddling with the Solaris OpenMP options.
-
-> Configuration options [pqR-2014-06-19]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-byte-compiled-packages \
-    CC=cc \
-    CFLAGS='-g -O3 -DASSUME_ATOMIC_READ_CHAR'
+    CC='gcc -std=gnu99' \
+    CXX=g++ \
+    F77=gfortran \
+    FC=gfortran \
+    OBJC=gcc \
+    CFLAGS='-g -O2 -mcpu=v9' \
+    CXXFLAGS='-g -O2 -mcpu=v9' \
+    FFLAGS='-g -O3 -mcpu=v9' \
+    FCFLAGS='-g -O3 -mcpu=v9'
+
+> Works with gcc 4.9.2 and gfortran 4.9.2 in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with no helper threads and with 10 helper threads. 
+
+> Configuration options [pqR-2015-07-11]:
+
+    --disable-byte-compiled-packages \
+    CC='gcc -std=gnu99 -m64' \
+    CXX='g++ -m64' \
+    F77='gfortran -m64' \
+    FC='gfortran -m64' \
+    OBJC='gcc -m64' \
+    CFLAGS='-g -O2 -mcpu=v9' \
+    CXXFLAGS='-g -O2 -mcpu=v9' \
+    FFLAGS='-g -O3 -mcpu=v9' \
+    FCFLAGS='-g -O3 -mcpu=v9'
+
+**Oracle Solaris 10, Sun Fire V880 with 8 UltraSPARC-III+ processors (1.2 GHz, 1 core each, 8 cores total), 24 GBytes RAM.**
+
+> Works with Oracle Solaris Studio 12.3 compilers in a 32-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with no helper threads and with 2 helper threads.  
+
+> Configuration options [pqR-2015-07-11]:
+
+    --disable-byte-compiled-packages \
+    CC='cc -xc99' \
+    CFLAGS='-g -O3 -xlibmil -xlibmieee -xtarget=native -I/opt/csw/include' \
+    CXX='CC -library=stlport4' \
+    CXXFLAGS='-g -O3 -xtarget=native' \
+    FC=f95 \
+    FCFLAGS='-g -O3 -xlibmil -xtarget=native' \
+    F77=f95 \
+    FFLAGS='-g -O3 -xtarget=native' \
+    FCLIBS="-lfai -lfai2 -lfsu" \
+    LDFLAGS="-L/opt/csw/lib -L/opt/solarisstudio12.3/lib"
 
 ### Microsoft Windows / Intel
 
