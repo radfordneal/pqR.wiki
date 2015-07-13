@@ -164,6 +164,16 @@ Since this processor supports the SSE2 instructions, the compiler option to use 
     FFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
     FCFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse"
 
+> Works compiled as a shared library (for use with RStudio) with helper threads and with byte compiling of base and recommended packages. Tested by running "make check-all" with no helper threads and with 1 helper thread. Verified to work with RStudio 0.98.1056.
+
+> Configuration options [pqR-2015-07-11]:
+
+   --enable-R-shlib \
+   CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
+   CXXFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
+   FFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
+   FCFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse"
+
 **Ubuntu 12.04.4, Dell Optiplex GX200 system with Pentium III processor (1 GHz, 32-bit, single core), 1 GByte RAM.**
 
 Compiled with gcc 4.6.3 and gfortran 4.6.3.
