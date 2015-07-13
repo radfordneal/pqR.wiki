@@ -139,24 +139,14 @@ Helper threads were disabled, since this system has only a single core, so no be
 
 > Works with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  
 
-> Configuration options [pqR-2014-11-16]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
     CFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK' \
     CXXFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
-    FFLAGS='-g -O3 -march=native -mtune=native -mfpmath=sse' \
-    FCFLAGS='-g -O3 -march=native -mtune=native -mfpmath=sse'
-
-> Works with helper threads disabled (but task merging enabled) and with byte compiling of base and recommended packages.
-
-> Configuration options [pqR-2014-11-16]:
-
-    --disable-helper-threads \
-    CFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK' \
-    CXXFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
-    FFLAGS='-g -O3 -march=native -mtune=native -mfpmath=sse' \
-    FCFLAGS='-g -O3 -march=native -mtune=native -mfpmath=sse'
+    FFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
+    FCFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse'
 
 **Ubuntu 12.04.5, Dell Precision 530 system with two Xeon processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 2 GBytes RAM.**
 
