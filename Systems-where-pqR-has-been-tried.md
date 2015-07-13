@@ -168,11 +168,11 @@ Since this processor supports the SSE2 instructions, the compiler option to use 
 
 > Configuration options [pqR-2015-07-11]:
 
-   --enable-R-shlib \
-   CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
-   CXXFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
-   FFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
-   FCFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse"
+    --enable-R-shlib \
+    CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
+    FFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
+    FCFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse"
 
 **Ubuntu 12.04.4, Dell Optiplex GX200 system with Pentium III processor (1 GHz, 32-bit, single core), 1 GByte RAM.**
 
