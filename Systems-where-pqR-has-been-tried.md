@@ -150,9 +150,11 @@ Helper threads were disabled, since this system has only a single core, so no be
 
 **Ubuntu 12.04.5, Dell Precision 530 system with two Xeon processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 2 GBytes RAM.**
 
-Compiled with gcc 4.6.4 and gfortran 4.6.4, which support OpenMP 3.0.
+Compiled with gcc 4.6.4 and gfortran 4.6.4, which support OpenMP 3.0. 
 
-> Works with helper threads and without byte compiling of base and recommended packages. Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance. (Tested by running "make check-all" with no helper threads and with 1 helper thread.)
+Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance.
+
+> Works with helper threads and without byte compiling of base and recommended packages. Tested by running "make check-all" with no helper threads and with 1 helper thread.
 
 > Configuration options [pqR-2015-07-11]:
 
