@@ -143,7 +143,7 @@ Helper threads were disabled, since this system has only a single core, so no be
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
-    CFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK' \
+    CFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
     CXXFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
     FFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
     FCFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse'
@@ -160,6 +160,7 @@ Since this processor supports the SSE2 instructions, the compiler option to use 
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
     FFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
     FCFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse"
 
