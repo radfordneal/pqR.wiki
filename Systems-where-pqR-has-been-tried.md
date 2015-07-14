@@ -30,7 +30,7 @@ On Intel/AMD Linux systems, pqR would usually be compiled with gcc and gfortran,
 
 RStudio can be used with pqR provided it is compiled with the --enable-R-shlib option.  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio". The environment variable R_HELPERS may be set to the number of helper threads to use.
 
-Recent Intel and AMD processors have fused multiply-add instructions that can produce results that are rounded differently than the results of separate multiply and add instructions.  Although the results with fused multiply-add instructions will usually be more accurate, rather than less accurate, this introduces an element on non-reproducibility, since two ways of doing what appears to be the same computation may produce different results, and the results with builds on diffferent platforms or with different compilers or compiler options may differ.  Use of these fused instructions is controlled by the -ffp-contract=off (not used) or -ffp-contract=fast (used) options for gcc and clang, with clang defaulting to "off" and gcc defaulting to "fast".  If gcc is used with these processors, some tests may produce differing output, or even explicit errors, unless the -ffp-contract=off option is included in CFLAGS, FFLAGS, and FCFLAGS.
+Recent Intel and AMD processors have fused multiply-add instructions that can produce results that are rounded differently than the results of separate multiply and add instructions.  Although the results with fused multiply-add instructions will usually be more accurate, rather than less accurate, this introduces an element on non-reproducibility, since two ways of doing what appears to be the same computation may produce different results, and the results with builds on diffferent platforms or with different compilers or compiler options may differ.  Use of these fused instructions is controlled by the -ffp-contract=off (not used) or -ffp-contract=fast (used) options for gcc/gfortran and clang, with clang defaulting to "off" and gcc and gfortran defaulting to "fast".  If gcc or gfortran is used with these processors, some tests may produce differing output, or even explicit errors, unless the -ffp-contract=off option is included in CFLAGS, FFLAGS, and FCFLAGS.
 
 **Ubuntu 14.04.2, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
@@ -75,25 +75,36 @@ Compiled with gcc 5.1.1 (supports OpenMP 4.0) and gfortran 5.1.1.
 
 **Ubuntu 12.04.5, system with four AMD Opteron 6348 processors (64-bit, 12 cores each, 48 cores total), 64 GBytes RAM.**
 
-Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.  
+Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.  This processor has fused multiply-add instructions.  Different results are sometimes obtained with gcc/gfortran depending on whether or not the -ffp-contract=off option is used (at least if -O3 is also used).
 
-> Works when compiled in the source directory with default values for all configurations options, hence with helper threads and byte compiling of base and recommended packages enabled.  (Tested by running "make check-all" with 0 helper threads and with 2 helper threads.)
+> Works when compiled in the source directory with default values for all configurations options, hence with helper threads enabled and byte compiling of base and recommended packages enabled, and with optimization level set to -O2.  Tested by running "make check-all" with 0 helper threads and with 2 helper threads.
 
-> Configuration options [pqR-2014-11-16]:
+> Configuration options [pqR-2015-07-11]:
 
     -- none --
 
 Compiling in the source directory is not recommended, but was tested above.  (All other reports in this page used a separate build directory.) Letting all the configuration options default is also not recommended for this system, since somewhat better performance can be obtained by configuring as below.  
 
-> Works with helper threads enabled and no byte compiling of packages, with -O3 for Fortran compilations.  (Tested with "make check-all" when using 0 helper threads, and when using 14 helper threads, which is the maximum that is sensible since pqR allows only 15 outstanding tasks, unless MAX_TASKS is changed in src/extra/helpers/helpers-app.h).
+> Works with helper threads enabled and no byte compiling of packages, with -O3 for Fortran compilations.  Tested with "make check-all" when using 0 helper threads, and when using 1 helper threads. Some differences in numerical output are seen with respect to the saved results compared against, and with respect to the other two builds described in this section.
 
-> Configuration options [pqR-2014-11-16]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-byte-compiled-packages \
-    CFLAGS='-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK' \
-    CXXFLAGS='-g -O2 -march=native -mtune=native' \
-    FFLAGS='-g -O3 -march=native -mtune=native' \
-    FCFLAGS='-g -O3 -march=native -mtune=native'
+    CFLAGS="-g -O2 -march=native -mtune=native" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native" \
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
+
+> Works when built as a shared library (as needed for RStudio), with helper threads enabled and no byte compiling of packages, and with -O3 for Fortran compilations.  The -ffpcontract=off option is used to suppress use of fused multiply-add instructions. Tested with "make check-all" when using 0 helper threads, and when using 15 helper threads, which is the maximum that is sensible since pqR allows only 15 outstanding tasks (unless MAX_TASKS is changed in src/extra/helpers/helpers-app.h). Verified as working with RStudio 0.98.1091.
+
+> Configuration options [pqR-2015-07-11]:
+
+    --disable-byte-compiled-packages \
+    --enable-R-shlib \
+    CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
 **Ubuntu 12.04.5, Dell Precision T7500 system with Intel X5680 processor (3.33 GHz, 64-bit, 6 cores), 24 GBytes RAM.**
 
