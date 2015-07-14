@@ -79,13 +79,13 @@ Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.  This processo
 
 > Works when compiled in the source directory with default values for all configurations options, hence with helper threads enabled and byte compiling of base and recommended packages enabled, and with optimization level set to -O2.  Tested by running "make check-all" with 0 helper threads and with 2 helper threads.
 
+> Compiling in the source directory is not recommended (all other reports in this page used a separate build directory). Letting all the configuration options default is also not recommended for this system, since somewhat better performance can be obtained by setting some compiler options.  
+
 > Configuration options [pqR-2015-07-11]:
 
     -- none --
 
-Compiling in the source directory is not recommended, but was tested above.  (All other reports in this page used a separate build directory.) Letting all the configuration options default is also not recommended for this system, since somewhat better performance can be obtained by configuring as below.  
-
-> Works with helper threads enabled and no byte compiling of packages, with -O3 for Fortran compilations.  Tested with "make check-all" when using 0 helper threads, and when using 1 helper threads. Some differences in numerical output are seen with respect to the saved results compared against, and with respect to the other two builds described in this section.
+> Works with helper threads enabled and no byte compiling of packages, with -O3 for Fortran compilations.  Tested with "make check-all" when using 0 helper threads, and when using 1 helper threads. Some differences in numerical output are seen with respect to the saved results compared against, and with respect to the other two builds described in this section, presumably due to use of fused multiply-add instructions.
 
 > Configuration options [pqR-2015-07-11]:
 
