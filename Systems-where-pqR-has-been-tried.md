@@ -442,7 +442,7 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
     FCLIBS="-lfai -lfai2 -lfsu" \
     LDFLAGS="-L/opt/csw/lib/sparcv9 -L/opt/solarisstudio12.4/lib/sparcv9"
 
-> Works except as noted below with Oracle Solaris Studio 12.4 in a 32-bit build with helper threads disabled and with byte compiling of base and recommended packages.  Tested with "make check-all", with the only failure being in the check of the "mgcv" package, which produced a relocation error involving perl when attempting to do a test using the "parallel" package.
+> Works except as noted below with Oracle Solaris Studio 12.4 in a 32-bit build with helper threads disabled and with byte compiling of base and recommended packages.  Tested with "make check-all", with the only failure being in the check of the "mgcv" package, which produced a relocation error involving perl when attempting to do a test using the "parallel" package. The same error occurs with a 32-bit build with helper threads enabled and no byte compiling of base and recommended packages, but this error does not occur with 64-bit builds, or when gcc is used (see below). It is perhaps due to some system configuration problem not related to pqR.
 
 > Configuration options [pqR-2015-07-11]:
 
