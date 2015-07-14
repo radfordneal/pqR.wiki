@@ -30,6 +30,8 @@ On Intel/AMD Linux systems, pqR would usually be compiled with gcc and gfortran,
 
 RStudio can be used with pqR provided it is compiled with the --enable-R-shlib option.  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio". The environment variable R_HELPERS may be set to the number of helper threads to use.
 
+Recent Intel and AMD processors have fused multiply-add instructions that can produce results that are rounded differently than the results of separate multiply and add instructions.  Although the results with fused multiply-add instructions will usually be more accurate, rather than less accurate, this introduces an element on non-reproducibility, since two ways of doing what appears to be the same computation may produce different results, and the results with builds on diffferent platforms or with different compilers or compiler options may differ.  Use of these fused instructions is controlled by the -ffp-contract=off (not used) or -ffp-contract=fast (used) options for gcc and clang, with clang defaulting to "off" and gcc defaulting to "fast".  If gcc is used with these processors, some tests may produce differing output, or even explicit errors, unless the -ffp-contract=off option is included in CFLAGS, FFLAGS, and FCFLAGS.
+
 **Ubuntu 14.04.2, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
 Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
