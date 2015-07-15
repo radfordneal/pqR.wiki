@@ -386,11 +386,11 @@ Apple's Xcode 3.2.6 and XQuartz 2.3.6 were used (the old X11 that comes with Sno
 
 > Works (passes "make check-all") with helper threads disabled (but task merging enabled), with SSE2 instructions used for floating point operations, and without byte compiling of base and recommended packages.
 
-> Configuration options [pqR-2014-11-16]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-byte-compiled-packages \
     --disable-helper-threads \
-    CFLAGS="-g -O2 -mtune=native -mfpmath=sse -DENABLE_ISNAN_TRICK" \
+    CFLAGS="-g -O2 -mtune=native -mfpmath=sse" \
     CXXFLAGS="-g -O2 -mtune=native -mfpmath=sse" \
     FFLAGS="-g -O3 -mtune=native -mfpmath=sse" \
     FCFLAGS="-g -O3 -mtune=native -mfpmath=sse"
