@@ -34,11 +34,11 @@ Recent Intel and AMD processors have fused multiply-add instructions that can pr
 
 **Ubuntu 14.04.2, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
-Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
+Compiled with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4.
 
 > Works with helper threads and without byte compiling of base and recommended packages, building as a shared library (as needed for RStudio).  Tested by running "make check-all" with 0 helper threads and with 1 helper thread.  Confirmed as working with RStudio 0.99.464. 
 
-> Configuration options [pqR-2015-07-08]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-byte-compiled-packages \
     --enable-R-shlib \
@@ -49,7 +49,7 @@ Compiled with gcc 4.8.2 (supports OpenMP 3.1) and gfortran 4.8.2.
 
 > Works with helper threads disabled and with byte compiling of base and recommended packages. Tested by running "make check-all".
 
-> Configuration options [pqR-2015-07-08]:
+> Configuration options [pqR-2015-07-11]:
 
     --disable-helper-threads \
     CFLAGS="-g -O2 -march=native -mtune=native" \
