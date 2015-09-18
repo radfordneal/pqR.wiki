@@ -35,7 +35,7 @@ memisc
 
 pipeR
 
-> Fails in pqR unless options(keep.parens=FALSE) is used because it relies on parentheses being preserved in expressions such as x %>>% (a ~ b), but by default pqR now deletes such parentheses (which are needed to override precedence).
+> Fails in pqR unless options(keep.parens=TRUE) is used because it relies on parentheses being preserved in expressions such as x %>>% (a ~ b), but by default pqR now deletes such parentheses (which are needed to override precedence).
 
 ltm - current version 1.0.0 and earlier versions.
 
