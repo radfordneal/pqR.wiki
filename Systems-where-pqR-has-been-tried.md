@@ -4,7 +4,7 @@ All the configurations below use the BLAS and LAPACK routines supplied with pqR.
 
 Failures of checks due to Latex or related software not being installed are ignored. (But pqR does pass these checks on systems with the appropriate software.) Similarly, some systems did not have Tcl/Tk installed, but failure due to this is not noted below.  (Tcl/Tk does work with pqR on system where it is installed.) Note that it is normal to get some test output that indicates differences from the saved output being compared against, as long as it is not marked with "ERROR" or "FAILURE".  For example, tests of 32-bit builds will show differences in object sizes (in lines starting with "RPROFMEM").
 
-See the pqR [installation instructions](http://pqR-project.org/INSTALL.txt) and pqR's [R-admin manual](http://pqR-project.org/R-admin.html) for information on configuration of pqR. Note that many combinations of configuration options are possible, not all of which have been tested on every system, but any combinations that are known not to work are noted.
+See the pqR installation instructions ([Linux/Unix/Mac](http://pqR-project.org/INSTALL.txt) or [Windows](http://pqR-project.org/INSTALL-win.txt)) and pqR's [R-admin manual](http://pqR-project.org/R-admin.html) for information on configuration of pqR. Note that many combinations of configuration options are possible, not all of which have been tested on every system, but any combinations that are known not to work are noted.
 
 Tests with "make check-all" can be run with helper threads (if they are enabled) by setting the R_HELPERS environment variable to the number of threads to use.
 
