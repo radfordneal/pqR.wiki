@@ -14,15 +14,11 @@ The list of packages in this repository is [[here|pqR-package-repository-content
 
 ### Packages that do not work with pqR
 
-At present (2015-06-24) a few packages are known to fail with pqR-2014-11-16 because of incompatibilties of pqR with R-2.15.0. A few more packages do dubious things that don't work in pqR, but that happen to work in R-2.15.0, though it is clear that such things are not intended to work even in R-2.15.0. 
+A few packages are known to fail with pqR-2015-09-14 because of incompatibilties of pqR with R-2.15.0. A few more packages do dubious things that don't work in pqR, but that happen to work in R-2.15.0, though it is clear that such things are not intended to work even in R-2.15.0. 
 
 Of course, a number of packages state that they depend on a version of R later than 2.15.0, on which pqR is based. These have not been tested with pqR (though some might work, if their declared dependence is actually unnecessary).
 
 Below, are some packages that do not work with pqR, or have problems on some platforms.  Of course, packages that depend on these packages will also not work with pqR.
-
-coxme, frailtyHL, phmm
-
-> These packages uses formulas in which the presence of parentheses is significant beyond their role in overriding operator precedence.  This doesn't work with pqR-2015-06-24 because in this version the parentheses are sometimes not actually there.  A future version of pqR may suppress elimination of parentheses in formula expressions in order to fix this.
 
 likeLTD
 
@@ -32,6 +28,14 @@ doesn't work when helper threads are used.
 data.table - current version 1.9.2 and earlier versions.
 
 > Version 1.8.10 and earlier versions of this package contained code that modified an object without first checking that it was unshared (ie, had NAMED of 0).  This happened to work in R-2.15.0, but not in pqR, and probably not in R-3.1.0.  Version 1.9.2 has eliminated some such object modifications, but apparently not all, since it also doesn't pass its tests with pqR-2014-06-19.
+
+memisc
+
+> This fails in pqR because it relies on the -> operator being automatically converted by the parser to the <- operator with operands swapped, which the new pqR parser doesn't do (-> is treated the same as other operators).
+
+pipeR
+
+> Fails in pqR unless options(keep.parens=FALSE) is used because it relies on parentheses being preserved in expressions such as x %>>% (a ~ b), but by default pqR now deletes such parentheses (which are needed to override precedence).
 
 ltm - current version 1.0.0 and earlier versions.
 
