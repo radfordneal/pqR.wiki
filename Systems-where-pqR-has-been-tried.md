@@ -506,7 +506,7 @@ All builds were tested and work when running R in the console window, with the W
 
 > Configuration [pqR-2015-09-14]: 
 
-    Use pqR-win-extras-64
-    Copy MkRules.dist64 to MkRules.local
-    Set R_NO_BASE_COMPILE to TRUE
+>  Use pqR-win-extras-64
+   Copy MkRules.dist64 to MkRules.local
+   Set R_NO_BASE_COMPILE to TRUE
 
