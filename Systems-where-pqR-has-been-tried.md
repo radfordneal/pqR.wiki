@@ -504,7 +504,9 @@ All builds were tested and work when running R in the console window, with the W
 
 > Works with a 64-bit build with helper threads enabled, and with no byte compiling of base and recommended packages (setting R_NO_BASE_COMPILE to TRUE).  Tested with "make check-all" with 0 helper threads and with 1 helper thread.  Works with RStudio 0.99.467.
 
-> Configuration: 
+> Configuration [pqR-2015-09-14]: 
 
-    Use pqR-win-extras-64, copy MkRules.dist64 to MkRules.local, set R_NO_BASE_COMPILE=TRUE
+    Use pqR-win-extras-64
+    Copy MkRules.dist64 to MkRules.local
+    Set R_NO_BASE_COMPILE to TRUE
 
