@@ -38,7 +38,7 @@ This is a "Haswell" processor, that has fused multiply-add instructions, so the 
 
 Compiled with gcc 5.1.1 (supports OpenMP 4.0) and gfortran 5.1.1 (but also works with clang 3.5.0 if helper threads are not enabled).
 
-> Works with helper threads enabled and no byte compiling of packages, with -O2 for C compilations and -O3 for Fortran compilations, building as a shared library (so it can be used with rstudio). Confirmed as working with RStudio 0.99.447.  Tested with "make check-all" when using 0 helper threads and using 1 helper thread.  Some small numerical differences from saved output for some tests (eg, reg-tests-1b), as expected since by default the fused multiply-add instructions may be used. 
+> Works with helper threads enabled and no byte compiling of packages, with -O2 for C compilations and -O3 for Fortran compilations, building as a shared library (so it can be used with rstudio). Confirmed as working with RStudio 0.99.447.  Tested with "make check-all" when using 0 helper threads and using 1 helper thread.  Some small numerical differences from saved output are seen for some tests (eg, reg-tests-1b), as expected, since by default the fused multiply-add instructions may be used. 
 
 > Configuration options [pqR-2015-09-14]:
 
