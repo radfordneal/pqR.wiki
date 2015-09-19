@@ -32,6 +32,34 @@ RStudio can be used with pqR provided it is compiled with the --enable-R-shlib o
 
 Recent Intel and AMD processors have fused multiply-add instructions that can produce results that are rounded differently than the results of separate multiply and add instructions.  Although the results with fused multiply-add instructions will usually be more accurate, rather than less accurate, this introduces an element on non-reproducibility, since two ways of doing what appears to be the same computation may produce different results, and the results with builds on diffferent platforms or with different compilers or compiler options may differ.  Use of these fused instructions is controlled by the -ffp-contract=off (not used) or -ffp-contract=fast (used) options for gcc/gfortran and clang.  Therefore, one some processors, some tests may produce differing output, or even explicit errors, unless the -ffp-contract=off option is included in CFLAGS, FFLAGS, and FCFLAGS.
 
+**Fedora 22, Zotac ZBOX C1520 nano, Intel i3 4020Y processor (1.5 GHz, 64-bit, 2 cores, each with 2 threads), 8 GBytes RAM.**
+
+This is a "Haswell" processor, that has fused multiply-add instructions, so the setting of the -ffp-contract option makes a difference.
+
+Compiled with gcc 5.1.1 (supports OpenMP 4.0) and gfortran 5.1.1 (but also works with clang 3.5.0 if helper threads are not enabled).
+
+> Works with helper threads enabled and no byte compiling of packages, with -O2 for C compilations and -O3 for Fortran compilations, building as a shared library (so it can be used with rstudio). Confirmed as working with RStudio 0.99.447.  Tested with "make check-all" when using 0 helper threads and using 1 helper thread.  Some small numerical differences from saved output for some tests (eg, reg-tests-1b), as expected since by default the fused multiply-add instructions may be used. 
+
+> Configuration options [pqR-2015-09-14]:
+
+    --disable-byte-compiled-packages \
+    --enable-R-shlib \
+    CFLAGS="-g -O2 -march=native -mtune=native" \
+    CXXFLAGS='-g -O2 -march=native -mtune=native' \
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
+
+> Works with helper threads enabled and no byte compiling of packages, with use of fused multiply-add disabled, and with -O2 for C compilations and -O3 for Fortran compilations, building as a shared library (so it can be used with rstudio). Confirmed as working with RStudio 0.99.447.  Tested with "make check-all" when using 0 helper threads and using 3 helper threads.  The numerical differences from saved ouptut that are seen when -ffp-contract=off is omitted are no longer present. 
+
+> Configuration options [pqR-2015-09-14]:
+
+    --disable-byte-compiled-packages \
+    --enable-R-shlib \
+    CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
+
 **Ubuntu 14.04.2, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
 Compiled with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4.
@@ -56,22 +84,6 @@ Compiled with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4.
     CXXFLAGS="-g -O2 -march=native -mtune=native" \
     FFLAGS="-g -O3 -march=native -mtune=native" \
     FCFLAGS="-g -O3 -march=native -mtune=native"
-
-**Fedora 22, Zotac ZBOX C1520 nano, Intel i3 4020Y processor (1.5 GHz, 64-bit, 2 cores, each with 2 threads), 8 GBytes RAM.**
-
-Compiled with gcc 5.1.1 (supports OpenMP 4.0) and gfortran 5.1.1.
-
-> Works with helper threads enabled and no byte compiling of packages, with -O2 for C compilations and -O3 for Fortran compilations, building as a shared library (so it can be used with rstudio). Tested with "make check-all" when using 2 helper threads.  Confirmed as working with RStudio 0.99.447.
-
-> Configuration options [pqR-2015-06-24]:
-
-    --disable-byte-compiled-packages \
-    --enable-R-shlib \
-    CFLAGS="-g -O2 -march=native -mtune=native" \
-    CXXFLAGS='-g -O2 -march=native -mtune=native' \
-    FFLAGS="-g -O3 -march=native -mtune=native" \
-    FCFLAGS="-g -O3 -march=native -mtune=native"
-
 
 **Ubuntu 12.04.5, system with four AMD Opteron 6348 processors (64-bit, 12 cores each, 48 cores total), 64 GBytes RAM.**
 
