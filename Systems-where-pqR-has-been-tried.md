@@ -496,5 +496,5 @@ Further reports for different versions of Windows will be added soon.
 
 **Windows 8, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
-Works with a 64-bit build (configuring by simply copying MkRules.dist64 to MkRules.local) with helper threads enabled.  Tested with "make check-all" with 0 helper threads and with 1 helper thread.  Works with RStudio 0.99.467.
+Works with a 64-bit build (copying MkRules.dist64 to MkRules.local) with helper threads enabled, and no byte compiling of base and recommended packages (setting R_NO_BASE_COMPILE to TRUE).  Tested with "make check-all" with 0 helper threads and with 1 helper thread.  Works with RStudio 0.99.467.
 
