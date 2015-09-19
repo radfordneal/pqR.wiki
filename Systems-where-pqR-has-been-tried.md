@@ -488,13 +488,19 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
 
 ### Microsoft Windows / Intel
 
-As of pqR-2015-09-14, pqR has been tested and works on Microsoft Windows 7, 8, and 8.1. There are some problems with building on Windows 10, though it is possible.  All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt). (Note however that installing Latex (step 1 in the instructions) is not essential to build pqR, though it will lead to the obvious failures to make some manuals.)
-
-All builds were tested and work when running R in the console window, with the Windows R Gui, and with RStudio.
+As of pqR-2015-09-14, pqR has been tested and works on Microsoft Windows 7, 8, and 8.1. There are some problems with building on Windows 10, though it is possible.  All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt). (Note however that installing Tex (step 1 in the instructions) is not essential to build pqR, though it will lead to the obvious failures to make some manuals.) 
 
 Further reports for different versions of Windows will be added soon.
 
-**Windows 8, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
+At present, the only way to specify the number of helper threads to use is by setting the R_HELPERS
+environment variable in a console prompt window before starting R.
 
-Works with a 64-bit build (copying MkRules.dist64 to MkRules.local) with helper threads enabled, and no byte compiling of base and recommended packages (setting R_NO_BASE_COMPILE to TRUE).  Tested with "make check-all" with 0 helper threads and with 1 helper thread.  Works with RStudio 0.99.467.
+All builds were tested and work when running R in the console window, with the Windows R Gui, and with RStudio.  To set RStudio to use a pqR installation, you will need to hold down the control key when starting RStudio, or select Global Options... under the Tools menu once RStudio is running.  To use helper threads with RStudio, you will need to set R_HELPERS in a command prompt window, and then start RStudio the hard way, with something like
+
+    set R_HELPERS=1
+    "c:\Program Files\RStudio\bin\rstudio"
+
+**Windows 8 (64-bit), Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
+
+Works with a 64-bit build (using pqR-win-extras-64 and copying MkRules.dist64 to MkRules.local) with helper threads enabled, and with no byte compiling of base and recommended packages (setting R_NO_BASE_COMPILE to TRUE).  Tested with "make check-all" with 0 helper threads and with 1 helper thread.  Works with RStudio 0.99.467.
 
