@@ -152,7 +152,7 @@ Helper threads were disabled, since this system has only a single core, so no be
 
 > Works with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  
 
-> Configuration options [pqR-2015-07-11]:
+> Configuration options [pqR-2015-09-14]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
