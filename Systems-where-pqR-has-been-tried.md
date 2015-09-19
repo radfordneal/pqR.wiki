@@ -488,7 +488,7 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
 
 ### Microsoft Windows / Intel
 
-As of pqR-2015-09-14, pqR has been tested and works on Microsoft Windows 7, 8, and 8.1. There are some problems with building on Windows 10, though it is possible.  All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt). (Note however that installing Tex (step 1 in the instructions) is not essential to build pqR, though it will lead to the obvious failures to make some manuals.) 
+As of pqR-2015-09-14, pqR has been tested and works on Microsoft Windows 7, 8, and 8.1. There are some problems with building on Windows 10, though it is possible.  All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt). (Note however that installing Tex (step 1 in the instructions) is not essential to build pqR, though omitting this step will lead to the obvious failures to make some manuals.) 
 
 Further reports for different versions of Windows will be added soon.
 
