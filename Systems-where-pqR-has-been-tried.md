@@ -508,3 +508,11 @@ All builds were tested and work when running R in the console window, with the W
 - Use pqR-win-extras-64  
 - Copy MkRules.dist64 to MkRules.local  
 - Set R_NO_BASE_COMPILE to TRUE
+
+> Works with a 32-bit build (using SSE2 instructions) with helper threads enabled, and with byte compiling of base and recommended packages.  Tested with "make check-all" with 0 helper threads and with 1 helper thread.  Works with RStudio 0.99.467.
+
+> Configuration [pqR-2015-09-14]:  
+- Use pqR-win-extras-32  
+- Copy MkRules.dist32-sse2 to MkRules.local  
+- Do not set R_NO_BASE_COMPILE
+
