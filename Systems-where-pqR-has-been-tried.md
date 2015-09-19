@@ -516,7 +516,7 @@ All builds were tested and work when running R in the console window, with the W
 - Copy MkRules.dist32-sse2 to MkRules.local  
 - Do not set R_NO_BASE_COMPILE
 
-**Windows 7 Professional (32-bit), Dell Precision T1600 with an Intel Xeon E31225 processor (3.1 GHz, 64-bit (but used in 32-bit mode), 4 cores), 12 GBytes RAM (3.16 GBytes usable in 32-bit mode).
+**Windows 7 Professional (32-bit), Dell Precision T1600 with an Intel Xeon E31225 processor (3.1 GHz, 64-bit (but used in 32-bit mode), 4 cores), 12 GBytes RAM (3.16 GBytes usable in 32-bit mode).**
 
 > Works with a 32-bit build (using SSE2 instructions) with helper threads enabled, and without byte compiling of base and recommended packages.  Tested with "make check-all" with 0 helper threads and with 3 helper threads.  Works with RStudio 0.99.473.
 
