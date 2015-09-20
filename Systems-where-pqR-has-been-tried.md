@@ -513,7 +513,7 @@ All builds were tested and work when running R in the console window, with the W
 
 **Windows 10 (64-bit), Aspire V5-132-2852 laptop with Intel Celeron 1019Y processor (1.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
 
-> Works with a 64-bit build with helper threads enabled, with no byte compiling of base and recommended packages, except that make check-all fails in the no-segfault test, for reasons that appear to have nothing to do with pqR or Windows 10, as described inf [pqR issue #29](https://github.com/radfordneal/pqR/issues/29). After applying the patch found there, it passes make check-all with one helper thread.
+> Works with a 64-bit build with helper threads enabled, with no byte compiling of base and recommended packages, except that make check-all fails in the no-segfault test, for reasons that appear to have nothing to do with pqR or Windows 10, as described inf [pqR issue #29](https://github.com/radfordneal/pqR/issues/29). After applying the patch found there, it passes make check-all with one helper thread.  Verified to work with RStudio 0.99.484.
 
 > Configuration [pqR-2015-09-14, Rtools33]:  
 - Use pqR-win-extras-64  
