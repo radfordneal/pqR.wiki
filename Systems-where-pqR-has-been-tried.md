@@ -547,7 +547,7 @@ All builds were tested and work when running R in the console window, with the W
 
 **Windows XP Home Edition SP3 (32-bit), Dell Optiplex GX200 system with Pentium III processor (1 GHz, 32-bit, single core), 1 GByte RAM.**
 
-> Works with a 32-bit build (not using SSE2 instructions, which this processor lacks), with helper threads disabled (as this processor has only one core) but with deferred evaluation for task merging still enabled, and without byte compiling of base and recommended packages.  Works with RStudio 0.98.1103 (last version compatible with Windows XP).
+> Works with a 32-bit build (not using SSE2 instructions, which this processor lacks), with helper threads disabled (as this processor has only one core) but with deferred evaluation for task merging still enabled, and without byte compiling of base and recommended packages.  Passes "make check-all".  Verified to work with RStudio 0.98.1103 (the last version compatible with Windows XP).
 
 > Configuration [pqR-2015-09-14, Rtools33]:
 - Use pqR-win-extras32
