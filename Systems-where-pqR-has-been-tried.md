@@ -500,7 +500,7 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
 
 ### Microsoft Windows / Intel
 
-As of pqR-2015-09-14, pqR has been tested and works on Microsoft Windows 7, 8, 8.1, and 10. All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt). (Note however that installing Tex (step 1 in the instructions) is not essential to build pqR, though omitting this step will lead to the obvious failures to make some manuals.) These instructions suggest using Rtools215, but later versions up to at least Rtools33 seem to work, and a later version such as Rtools33 is necessary for installing on Windows 10.
+As of pqR-2015-09-14, pqR has been tested and works on Microsoft Windows XP, 7, 8, 8.1, and 10 (it probably works with Windows Vista too). All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt). (Note however that installing Tex (step 1 in the instructions) is not essential to build pqR, though omitting this step will lead to the obvious failures to make some manuals.) These instructions suggest using Rtools215, but later versions up to at least Rtools33 seem to work, and a later version such as Rtools33 is necessary for installing on Windows 10.
 The Rtools33.exe installer can be obtained via [r-project.org](http://r-project.org), or [here](http://pqR-project.org/Rtools33.exe).
 
 At present, the only way to specify the number of helper threads to use is by setting the R_HELPERS
@@ -513,7 +513,7 @@ All builds were tested and work when running R in the console window, with the W
 
 **Windows 10 (64-bit), Aspire V5-132-2852 laptop with Intel Celeron 1019Y processor (1.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
 
-> Works with a 64-bit build with helper threads enabled, with no byte compiling of base and recommended packages, except that make check-all fails in the no-segfault test, for reasons that appear to have nothing to do with pqR or Windows 10, as described inf [pqR issue #29](https://github.com/radfordneal/pqR/issues/29). After applying the patch found there, it passes make check-all with one helper thread.  Verified to work with RStudio 0.99.484.
+> Works with a 64-bit build with helper threads enabled, with no byte compiling of base and recommended packages, except that make check-all fails in the no-segfault test, for reasons that appear to have nothing to do with pqR or Windows 10, as described inf [pqR issue #29](https://github.com/radfordneal/pqR/issues/29). After applying the patch found there, it passes make check-all with 0 helper threads and with 1 helper thread.  Verified to work with RStudio 0.99.484.
 
 > Configuration [pqR-2015-09-14, Rtools33]:  
 - Use pqR-win-extras-64  
@@ -543,4 +543,14 @@ All builds were tested and work when running R in the console window, with the W
 > Configuration [pqR-2015-09-14, Rtools215]:  
 - Use pqR-win-extras-32  
 - Copy MkRules.dist32-sse2 to MkRules.local  
+- Set R_NO_BASE_COMPILE to TRUE
+
+**Windows XP Home Edition SP3 (32-bit), Dell Optiplex GX200 system with Pentium III processor (1 GHz, 32-bit, single core), 1 GByte RAM.**
+
+> Works with a 32-bit build (not using SSE2 instructions, which this processor lacks), with helper threads disabled (as this processor has only one core) but with deferred evaluation for task merging still enabled, and without byte compiling of base and recommended packages.  Works with RStudio 0.98.1103 (last version compatible with Windows XP).
+
+> Configuration [pqR-2015-09-14, Rtools33]:
+- Use pqR-win-extras32
+- Copy MkRules.dist32 to MkRules.local
+- Comment out the line "#define R_HELPER_THREADS" in src/gnuwin32/fixed/h/config.h.
 - Set R_NO_BASE_COMPILE to TRUE
