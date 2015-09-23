@@ -223,7 +223,7 @@ On ARM Linux systems, gcc and gfortran appear to be the only options for compile
 
 > Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with helper threads enabled and without byte compiling of base and recommended packages.  Tested with "make check-all" with no helper threads and with 3 helper threads.
 
-> Configuration options [pqR-2015-07-11]:
+> Configuration options [pqR-2015-09-14]:
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native" \
@@ -233,7 +233,7 @@ On ARM Linux systems, gcc and gfortran appear to be the only options for compile
 
 > Compiling with gcc 4.8.4 and gfortran 4.8.4, works with helper threads disabled and with byte compiling of base and recommended packages (tested with "make check-all").
 
-> Configuration options [pqR-2015-07-11]:
+> Configuration options [pqR-2015-09-14]:
 
     --disable-helper-threads \
     CFLAGS="-g -O2 -march=native -mtune=native" \
