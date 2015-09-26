@@ -511,7 +511,7 @@ All builds were tested and work when running R in the console window, with the W
     set R_HELPERS=1
     "c:\Program Files\RStudio\bin\rstudio"
 
-NOTES: It may be necessary to disable or uninstall any anti-virus programs or similar malware that may be installed in order for building pqR to work reliably (such programs may, for example, open files created during the build, causing errors when the build process later attempts to modify these files, but is not allowed to do so because another process has them open). Performance on Windows systems may be subject to large randomly-timed degradations when Windows security and updating processes decide to run automatically, without user permission, appropriating a substantial fraction of CPU and other resources.
+NOTES: It may be necessary to disable or uninstall any anti-virus programs or similar malware that may be installed in order for building pqR to work reliably (such programs may, for example, open files created during the build, causing errors when the build process later attempts to modify these files, but is not allowed to do so because another process has them open). Performance on Windows systems may be subject to large randomly-timed degradations when Windows security and updating processes decide to run automatically, appropriating a substantial fraction of CPU and other resources.
 
 **Windows 10 (64-bit), Aspire V5-132-2852 laptop with Intel Celeron 1019Y processor (1.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
 
