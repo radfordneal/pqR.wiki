@@ -522,6 +522,17 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 - Copy MkRules.dist64 to MkRules.local  
 - Set R_NO_BASE_COMPILE to TRUE
 
+**Windows 8.1 (64-bit), Aspire V5-132-2852 laptop with Intel Celeron 1019Y processor (1.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
+
+For reliable operation, it is necessary to uninstall the McAfee anti-virus software that comes pre-installed on this machine. 
+
+> Works with a 64-bit build with helper threads enabled, with no byte compiling of base and recommended packages. Passes make check-all with 0 helper threads and with 1 helper thread.  Verified to work with RStudio 0.99.484.
+
+> Configuration [pqR-2015-09-14, Rtools33]:  
+- Use pqR-win-extras-64  
+- Copy MkRules.dist64 to MkRules.local  
+- Set R_NO_BASE_COMPILE to TRUE
+
 **Windows 8 (64-bit), Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
 > Works with a 64-bit build with helper threads enabled, and with no byte compiling of base and recommended packages.  Tested with "make check-all" with 0 helper threads and with 1 helper thread.  Works with RStudio 0.99.467.
