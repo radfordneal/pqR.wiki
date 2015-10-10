@@ -132,29 +132,29 @@ Compiled with gcc 4.6.4 and gfortran 4.6.4, which support OpenMP 3.0.
     FFLAGS="-g -O3 -march=native -mtune=native" \
     FCFLAGS="-g -O3 -march=native -mtune=native"
 
-**Red Hat Enterprise Linux Server 6.5, Dell PowerEdge R710 system with two Intel X5680 processors (3.33 GHz, 64-bit, 6 cores each, 12 cores total), 48 GBytes RAM.**
+**Red Hat Enterprise Linux Server 6.7, Dell PowerEdge R710 system with two Intel X5680 processors (3.33 GHz, 64-bit, 6 cores each, 12 cores total), 48 GBytes RAM.**
 
 Compiled with gcc 4.4.7 (supports OpenMP 3.0) and gfortran 4.4.7.
 
-> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0 helper threads and with 3 helper threads.)
+> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0 helper threads and with 5 helper threads.)
 
-> Configuration options [pqR-2014-10-23]:
+> Configuration options [pqR-2015-09-14]:
 
     --disable-byte-compiled-packages \
-    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CFLAGS='-g -O2 -march=native -mtune=native' \
     CXXFLAGS='-g -O2 -march=native -mtune=native' \
-    FFLAGS="-g -O2 -march=native -mtune=native" \
-    FCFLAGS="-g -O2 -march=native -mtune=native"
+    FFLAGS='-g -O3 -march=native -mtune=native' \
+    FCFLAGS='-g -O3 -march=native -mtune=native'
 
 > Works without helper threads and with byte compiling of base and recommended packages.  (Tested by running "make check-all".)
 
-> Configuration options [pqR-2014-10-23]:
+> Configuration options [pqR-2015-09-14]:
 
     --disable-helper-threads \
-    CFLAGS="-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK" \
+    CFLAGS='-g -O2 -march=native -mtune=native' \
     CXXFLAGS='-g -O2 -march=native -mtune=native' \
-    FFLAGS="-g -O2 -march=native -mtune=native" \
-    FCFLAGS="-g -O2 -march=native -mtune=native"
+    FFLAGS='-g -O3 -march=native -mtune=native' \
+    FCFLAGS='-g -O3 -march=native -mtune=native'
 
 **Ubuntu 12.04.5, Dell Precision 350 system with Pentium 4 processor (3.06 GHz, 32-bit, single core), 2 GBytes RAM.**
 
