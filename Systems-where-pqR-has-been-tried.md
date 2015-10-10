@@ -408,7 +408,7 @@ Apple's Xcode 3.2.6 and XQuartz 2.3.6 were used (the old X11 that comes with Sno
 
 ### Solaris / SPARC
 
-The Oracle Solaris Studio compilers can be used to build pqR, in conjunction with some software (eg, the readline library) from www.opencsw.org.  One can also install gcc from www.opencsw.org, and use it to compiler pqR.
+The Oracle Solaris Studio compilers can be used to build pqR, in conjunction with some software (eg, the readline library) from www.opencsw.org.  One can also install gcc and gfortran from www.opencsw.org, and use them to compile pqR.
 
 The Oracle Solaris Studio compilers support OpenMP.  However, helper threads run continually even when they have nothing to do, a problem which I have so far not been able to solve by fiddling with the Solaris OpenMP options. Also, one test with 10 helper threads on a T5140 system resulted in the tests hanging up, with no progress made (though this was not repeatable).  Examination of the core file produced when terminating this test indicated that the problem was likely a resource starvation issue with the Oracle implementation of the OpenMP atomic read and write operations.  This problem is unlikely to arise except when many helper threads are running on an otherwise idle system.
 
@@ -418,9 +418,9 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
 
 **Oracle Solaris 11.2, SPARC Enterprise T5140 with two UltraSPARC T2 Plus processors (1.2 GHz, 8 cores each, 8 threads per core, 128 threads total), 16 GBytes RAM.**
 
-> Works with Oracle Solaris Studio 12.4 in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with no helper threads and with 10 helper threads.  
+> Works with Oracle Solaris Studio 12.4 in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with 7 helper threads.  
 
-> Configuration options [pqR-2015-07-11]:
+> Configuration options [pqR-2015-09-14]:
 
     --disable-byte-compiled-packages \
     CC='cc -xc99 -m64' \
@@ -436,7 +436,7 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
 
 > Works except as noted below with Oracle Solaris Studio 12.4 in a 32-bit build with helper threads disabled and with byte compiling of base and recommended packages.  Tested with "make check-all", with the only failure being in the check of the "mgcv" package, which produced a relocation error involving perl when attempting to do a test using the "parallel" package. The same error occurs with a 32-bit build with helper threads enabled and no byte compiling of base and recommended packages, but this error does not occur with 64-bit builds, or when gcc is used (see below). It is perhaps due to some system configuration problem not related to pqR.
 
-> Configuration options [pqR-2015-07-11]:
+> Configuration options [pqR-2015-09-14]:
 
     --disable-helper-threads \
     CC='cc -xc99' \
@@ -450,9 +450,9 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
     FCLIBS="-lfai -lfai2 -lfsu" \
     LDFLAGS="-L/opt/csw/lib -L/opt/solarisstudio12.4/lib"
 
-> Works with gcc 4.9.2 and gfortran 4.9.2 in a 32-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with no helper threads and with 10 helper threads. 
+> Works with gcc 4.9.2 and gfortran 4.9.2 in a 32-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Fused multiply-add instructions are disabled, though it's not clear this actually changes anything.  Tested using "make check-all" with no helper threads and with 15 helper threads. 
 
-> Configuration options [pqR-2015-07-11]:
+> Configuration options [pqR-2015-09-14]:
 
     --disable-byte-compiled-packages \
     CC='gcc -std=gnu99' \
@@ -460,14 +460,14 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
     F77=gfortran \
     FC=gfortran \
     OBJC=gcc \
-    CFLAGS='-g -O2 -mcpu=v9' \
-    CXXFLAGS='-g -O2 -mcpu=v9' \
-    FFLAGS='-g -O3 -mcpu=v9' \
-    FCFLAGS='-g -O3 -mcpu=v9'
+    CFLAGS='-g -O2 -mcpu=v9 -ffp-contract=off' \
+    CXXFLAGS='-g -O2 -mcpu=v9 -ffp-contract=off' \
+    FFLAGS='-g -O3 -mcpu=v9 -ffp-contract=off' \
+    FCFLAGS='-g -O3 -mcpu=v9 -ffp-contract=off'
 
-> Works with gcc 4.9.2 and gfortran 4.9.2 in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with no helper threads and with 10 helper threads. 
+> Works with gcc 4.9.2 and gfortran 4.9.2 in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with 15 helper threads. 
 
-> Configuration options [pqR-2015-07-11]:
+> Configuration options [pqR-2015-09-14]:
 
     --disable-byte-compiled-packages \
     CC='gcc -std=gnu99 -m64' \
