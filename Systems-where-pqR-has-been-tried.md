@@ -500,8 +500,10 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
 
 ### Microsoft Windows / Intel
 
-As of pqR-2015-09-14, pqR has been tested and works on Microsoft Windows XP, 7, 8, 8.1, and 10 (it probably works with Windows Vista too). All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt). (Note however that installing Tex (step 1 in the instructions) is not essential to build pqR, though omitting this step will lead to the obvious failures to make some manuals.) These instructions suggest using Rtools215, but later versions up to at least Rtools33 seem to work, and a later version such as Rtools33 is necessary for installing on Windows 10.
+As of pqR-2015-09-14, pqR has been tested and works on Microsoft Windows XP, 7, 8, 8.1, and 10 (it probably works with Windows Vista too). All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt).  These instructions suggest using Rtools215, but later versions up to at least Rtools33 seem to work, and a later version such as Rtools33 is necessary for installing on Windows 10.
 The Rtools33.exe installer can be obtained via [r-project.org](http://r-project.org), or [here](http://pqR-project.org/Rtools33.exe).
+
+Note that installing Tex (step 1 in the instructions) is not essential to build pqR, though omitting this step will lead to the obvious failures to make some manuals. If you've downloaded the latest version of miktex, the r-devel post [here](https://stat.ethz.ch/pipermail/r-devel/2015-October/071915.html) may be helpful (but it hasn't been tested with pqR).
 
 At present, the only way to specify the number of helper threads to use is by setting the R_HELPERS
 environment variable in a console prompt window before starting R.
