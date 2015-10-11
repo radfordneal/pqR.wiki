@@ -482,9 +482,9 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
 
 **Oracle Solaris 10, Sun Fire V880 with 8 UltraSPARC-III+ processors (1.2 GHz, 1 core each, 8 cores total), 24 GBytes RAM.**
 
-> Works with Oracle Solaris Studio 12.3 compilers in a 32-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with no helper threads and with 2 helper threads.  
+> Works with Oracle Solaris Studio 12.3 compilers in a 32-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with no helper threads and with 3 helper threads.  
 
-> Configuration options [pqR-2015-07-11]:
+> Configuration options [pqR-2015-09-14]:
 
     --disable-byte-compiled-packages \
     CC='cc -xc99' \
