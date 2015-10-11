@@ -16,6 +16,8 @@ These reports are categorized below by operating system and processor type:
 
 * [[Linux / ARM|systems where pqr has been tried#linux--arm]]
 
+* [[Linux / PowerPC|systems where pqr has been tried#linux--powerpc]]
+
 * [[Mac OS X / Intel|systems where pqr has been tried#mac-os-x--intel]]
 
 * [[Solaris / SPARC|systems where pqr has been tried#solaris--sparc]]
@@ -252,6 +254,29 @@ When running "make check-all", there are errors (non-fatal, in the pqR version o
 > Compiling with gcc 4.6.3 and gfortran 4.6.3, works (passes "make check-all", when swap file size increased) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
 
 > Configuration options [pqR-2015-07-11]:
+
+    --disable-helper-threads \
+    --disable-byte-compiled-packages \
+    CFLAGS="-g -O2" \
+    CXXFLAGS="-g -O2" \
+    FFLAGS="-g -O2" \
+    FCFLAGS="-g -O2"
+
+### Linux / PowerPC
+
+PowerPC Linux systems will generally have gcc and gfortran available (clang is also available, but has not yet been tried).  RStudio is not available (unless perhaps it can be installed from source).
+
+**Lubuntu 14.04, Apple iBook G4 with PowerPC G4 processor (800 MHz, 32-bit, 1 core), 1.125 GByte RAM.**
+
+[ Note: To install Lubuntu 14.04 on this machine, one must use "video=ofonly radeon.agpmode=-1", not just the "video=ofonly" option suggested by the installer. ]
+
+The easiest way to install most of the development tools is "sudo apt-get install r-base-core", which installs gcc, gfortran, and other development tools along with R-3.0.2.  One also needs "sudo apt-get install xorg-dev".  
+
+This system has only one processor core, so one would expect no benefit from using helper threads.
+
+> Compiling with gcc 4.8.4 and gfortran 4.8.4, works with helper threads disabled and without byte compiling of base and recommended packages (tested with "make check-all").
+
+> Configuration options [pqR-2015-09-14]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
