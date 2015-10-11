@@ -422,7 +422,7 @@ Apple's Xcode 3.2.6 and XQuartz 2.3.6 were used (the old X11 that comes with Sno
 
 > Works (passes "make check-all") with helper threads disabled (but task merging enabled), with SSE2 instructions used for floating point operations, and without byte compiling of base and recommended packages.
 
-> Configuration options [pqR-2015-07-11]:
+> Configuration options [pqR-2015-09-14]:
 
     --disable-byte-compiled-packages \
     --disable-helper-threads \
