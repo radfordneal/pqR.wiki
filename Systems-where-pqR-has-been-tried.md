@@ -274,7 +274,7 @@ The easiest way to install most of the development tools is "sudo apt-get instal
 
 This system has only one processor core, so one would expect no benefit from using helper threads.
 
-> Compiling with gcc 4.8.4 and gfortran 4.8.4, works with helper threads disabled and without byte compiling of base and recommended packages (tested with "make check-all").
+> Compiling with gcc 4.8.4 and gfortran 4.8.4, works (except as noted below) with helper threads disabled and without byte compiling of base and recommended packages. Tested with "make check-all", ....
 
 > Configuration options [pqR-2015-09-14]:
 
