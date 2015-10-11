@@ -274,7 +274,7 @@ The easiest way to install most of the development tools is "sudo apt-get instal
 
 This system has only one processor core, so one would expect no benefit from using helper threads.
 
-> Compiling with gcc 4.8.4 and gfortran 4.8.4, works (except as noted below) with helper threads disabled and without byte compiling of base and recommended packages. Tested with "make check-all", ....
+> Compiling with gcc 4.8.4 and gfortran 4.8.4, works (except as noted below) with helper threads disabled and without byte compiling of base and recommended packages. Testing with "make check-all" fails the p-d-q-r-tests, because the value output on line 1018 is 0.39894228 rather than 0.39894227, presumably do to slightly different floating-point precision. Editing tests/Examples/d-p-q-r-tests.Rout.save in the source directory to match the value produced allows "make check-all" to complete. A few other instances of slightly different floating-point output are also seen, including one instance where symbolic representations differ ("*" vs. "+"), due to slightly different floating-point errors when the value is near the cutoff point.
 
 > Configuration options [pqR-2015-09-14]:
 
