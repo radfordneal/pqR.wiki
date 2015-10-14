@@ -31,7 +31,7 @@ data.table - current version 1.9.2 and earlier versions.
 
 memisc
 
-> This fails in pqR because it relies on the -> operator being automatically converted by the parser to the <- operator with operands swapped, which the new pqR parser doesn't do (-> is treated the same as other operators).
+> The CRAN version of this package fails in pqR because it relies on the -> operator being automatically converted by the parser to the <- operator with operands swapped, which the new pqR parser doesn't do (-> is treated the same as other operators). The pqR repository has a modified version of memisc 0.96-9 that corrects this problem (with version number changed to 0.96-9.1).
 
 pipeR
 
