@@ -1,6 +1,8 @@
 By using ftp://price.utstat.utoronto.ca as your repository for install.packages, you will get packages tested as working (on Linux) with the current stable version of pqR.  Adding /YYYY-MM-DD to the URL will get you packages tested as working with version pqR-YYYY-MM-DD.  Note that the packages in this repository are in addition to the base and recommended packages that are distributed as part of the pqR release, which you do not need to install.
 
-Below are the 5150 packages available for the current stable version, pqR-2015-09-14:
+Note that in pqR-2016-09-14, it may be desirable to set the environment variable R_PARSE_DOTDOT to FALSE when installing (and checking) old packages, which won't use the new .. operator, and might perhaps have .. in the middle of a name.
+
+Below are the 5150 packages available for the current version (which were checked with pqR-2015-09-14, and will soon be rechecked with pqR-2016-06-24):
 
     A3_0.9.2                   VisuClust_1.1         makeR_1.0.2
     ABCExtremes_1.0            VizCompX_0.1          malaria.em_2.0
