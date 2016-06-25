@@ -181,9 +181,9 @@ Compiled with gcc 4.6.4 and gfortran 4.6.4, which support OpenMP 3.0.
 
 Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance.
 
-> Works with helper threads and without byte compiling of base and recommended packages. Tested by running "make check-all" with no helper threads and with 1 helper thread.
+> Works with helper threads and without byte compiling of base and recommended packages. Tested by running "make check-all" with 1 helper thread.
 
-> Configuration options [pqR-2015-09-14]:
+> Configuration options [pqR-2016-06-24]:
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
