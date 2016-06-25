@@ -525,8 +525,8 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
 
 ### Microsoft Windows / Intel
 
-As of pqR-2015-09-14, pqR has been tested and works on Microsoft Windows XP, 7, 8, 8.1, and 10 (it probably works with Windows Vista too). All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt).  These instructions suggest using Rtools215, but later versions up to at least Rtools33 seem to work, and a later version such as Rtools33 is necessary for installing on Windows 10.
-The Rtools33.exe installer can be obtained via [r-project.org](http://r-project.org), or [here](http://pqR-project.org/Rtools33.exe).
+As of pqR-2015-09-14, pqR has been tested and works on Microsoft Windows XP, 7, 8, 8.1, and 10 (it probably works with Windows Vista too). All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt).  For Windows 10, Rtools33 is needed (obtainable via [r-project.org](http://r-project.org), or [here](http://pqR-project.org/Rtools33.exe,
+but earlier versions back to Rtools215 may work on pre-10 Windows.
 
 Note that installing Tex (step 1 in the instructions) is not essential to build pqR, though omitting this step will lead to the obvious failures to make some manuals. If you've downloaded the latest version of miktex, the r-devel post [here](https://stat.ethz.ch/pipermail/r-devel/2015-October/071915.html) may be helpful (but it hasn't been tested with pqR).
 
@@ -538,7 +538,16 @@ All builds were tested and work when running R in the console window, with the W
     set R_HELPERS=1
     "c:\Program Files\RStudio\bin\rstudio"
 
-NOTES: It may be necessary to disable or uninstall any anti-virus programs or similar malware that may be installed in order for building pqR to work reliably (such programs may, for example, open files created during the build, causing errors when the build process later attempts to modify these files, but is not allowed to do so because another process has them open). Performance on Windows systems may be subject to large randomly-timed degradations when Windows security and updating processes decide to run automatically, appropriating a substantial fraction of CPU and other resources.
+NOTES: It may be necessary to disable or uninstall any anti-virus programs or similar malware that may be installed in order for building pqR to work reliably (such programs may, for example, open files created during the build, causing errors when the build process later attempts to modify these files, but is not allowed to do so because another process has them open). Performance on Windows systems may be subject to large randomly-timed degradations when Windows security and updating processes decide to run automatically, appropriating a substantial fraction of CPU and other resources. Errors from failure of internet accesses in "make check" may result if you have the Windows firewall enabled.
+
+**Windows 10 (64-bit), Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 8 GBytes RAM.**
+
+> Works with a 64-bit build with helper threads enabled, and with byte compiling of included packages (except base).  Tested with "make check-all" with 1 helper thread.  Works with RStudio 0.99.902.
+
+> Configuration [pqR-2016-06-24, Rtools33]:  
+- Use pqR-win-extras-64  
+- Copy MkRules.dist64 to MkRules.local  
+- Do not set R_NO_BASE_COMPILE
 
 **Windows 10 (64-bit), Aspire V5-132-2852 laptop with Intel Celeron 1019Y processor (1.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
 
