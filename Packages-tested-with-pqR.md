@@ -24,7 +24,7 @@ data.table - current version 1.9.2 and earlier versions.
 
 pipeR
 
-> Fails in pqR unless options(keep.parens=TRUE) is used because it relies on parentheses being preserved in expressions such as x %>>% (a ~ b), but by default pqR now deletes such parentheses (when they are needed to override precedence).
+> Fails in pqR unless options(keep.parens=TRUE) is used because it relies on parentheses being preserved in expressions such as x %>>% (a ~ b), but by default pqR now deletes such parentheses (when they are needed to override precedence, and hence will be automatically added if the expression is deparsed).
 
 For some packages with small, easily-fixable incompattibilities, the pqR repository has a new version with the necessary fixes, which do not alter functionality.  The version number is altered to recognize the changes.  These packages are the following: 
 
