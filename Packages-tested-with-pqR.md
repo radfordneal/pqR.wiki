@@ -6,7 +6,9 @@ A collection of packages that are known to work (at least on a Linux system) wit
 
 These packages pass all checks (including running vignettes) on an Ubuntu 12.04 system with a 64-bit Intel processor, except that a small number of packages can't complete some checks because they need other packages that are not in this repository, and a small number of checks fail for reasons known to be innocuous.  Also, some packages fail unless run in a UTF-8 or Latin-1 locale (not C/POSIX), some packages require software that is not installed by default with Ubuntu 12.04, and some packages may fail if an external URL cannot be found. Finally, some packages need to be installed with R_PARSE_DOTDOT set to FALSE (see help("..") for details).
 
-The list of packages in this repository is [[here|pqR-package-repository-contents]].  To use the repository when installing packages, simply include the argument repos="ftp://price.utstat.utoronto.ca" in the call of install.packages.  For example:
+The repository currently contains 6033 contributed packages, which are in addition to the 14 base packages and 16 recommended packages distributed with pqR.  The names and versions of all the contributed, recommended, and base packages are [listed here](http://pqR-project.org/pkg-list.txt).
+
+To use the repository when installing packages, simply include the argument repos="ftp://price.utstat.utoronto.ca" in the call of install.packages.  For example:
 
     install.packages ("ggplot2", repos="ftp://price.utstat.utoronto.ca")
 
@@ -29,4 +31,3 @@ pipeR
 For some packages with small, easily-fixable incompattibilities, the pqR repository has a new version with the necessary fixes, which do not alter functionality.  The version number is altered to recognize the changes.  These packages are the following: 
 
 > LIM, R.huge, devtools, jpeg, likeLTD, memisc, phylosim, rJava, robustfa, testthat
-
