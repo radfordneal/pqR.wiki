@@ -282,7 +282,9 @@ Tests on Macs are for pqR installed from source and run in a terminal window.  T
 
 Recent versions of the Apple C compiler produces a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error. These and other spurious warnings can be suppressed with suitable compiler options (see below).
 
-Helper threads cannot be used when building with the Apple C compiler (for any version of Xcode as of July 2015), since these compilers do not support OpenMP, but other C compilers (eg, gcc 4.7) do support OpenMP, and can be used to build pqR with helper threads enabled.
+Helper threads cannot be used when building with the Apple C compiler, since these compilers do not support OpenMP, but other C compilers (eg, gcc 4.7) do support OpenMP, and can be used to build pqR with helper threads enabled.
+
+On El Capitan and Sierra systems, there are problems installing the gfortran-4.2.3 Fortran compiler mentioned below.  One can instead install a fortran compiler using [homebrew](http://brew.sh) or [macports](https://www.macports.org).  More details on installation with El Capitan and Sierra will be provided soon.
 
 **OS X 10.10.4 (Yosemite), Mac mini 3,1 (early 2009) with Intel Core 2 Duo processor (2.0 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
