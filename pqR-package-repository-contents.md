@@ -2,4 +2,4 @@ By using ftp://price.utstat.utoronto.ca as your repository for install.packages,
 
 Note that in pqR-2016-09-14 and later versions, it may be desirable to set the environment variable R_PARSE_DOTDOT to FALSE when installing (and checking) old packages, which won't use the new .. operator, and might perhaps have .. in the middle of a name.
 
-The repository currently contains 6033 contributed packages, which are in addition to the 14 base packages and 16 recommended packages distributed with pqR.  The names and versions of all the contributed, recommended, and base packages are [listed here](ftp://price.utstat.utoronto.ca/src/pkg-list.txt).
+The repository currently contains 6033 contributed packages, which are in addition to the 14 base packages and 16 recommended packages distributed with pqR.  The names and versions of all the contributed, recommended, and base packages are [listed here](http://pqR-project.org/pkg-list.txt).
