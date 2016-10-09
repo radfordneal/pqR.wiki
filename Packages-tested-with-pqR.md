@@ -20,9 +20,9 @@ Of course, a number of packages state that they depend on a version of R later t
 
 Below, are some packages that do not work with pqR.  Of course, packages that depend on these packages will also not work with pqR.
 
-data.table - current version 1.9.2 and earlier versions.
+data.table - current version 1.9.6 and earlier versions.
 
-> Version 1.8.10 and earlier versions of this package contained code that modified an object without first checking that it was unshared (ie, had NAMED of 0).  This happened to work in R-2.15.0, but not in pqR, and probably not in R-3.1.0.  Version 1.9.2 has eliminated some such object modifications, but apparently not all, since it also doesn't pass its tests with pqR-2014-06-19.
+> Version 1.8.10 and earlier versions of this package contained code that modified an object without first checking that it was unshared (ie, had NAMED of 0).  This happened to work in R-2.15.0, but not in pqR, and probably not in R-3.1.0.  Version 1.9.6 has eliminated some such object modifications, but apparently not all, since it also doesn't pass its tests with pqR-2016-10-05.
 
 pipeR
 
