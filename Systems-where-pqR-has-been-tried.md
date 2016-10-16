@@ -58,7 +58,7 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
     CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
     CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" >& config.out
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
 > Compiled with gcc 5.4.0 and gfortran 5.4.0 (which support OpenMP 4.0).  Without helper threads; without fused multiply-add; with byte compiling of base and recommended packages.  Works when tested by running "make check-all".
 
