@@ -28,11 +28,60 @@ The version of pqR used is noted for each report.  The reports are updated to re
 
 ### Linux / Intel or AMD
 
-On Intel/AMD Linux systems, pqR would usually be compiled with gcc and gfortran, though on some systems clang can be used instead of gcc (though gfortran is still needed).  Recent versions of gcc support OpenMP, and hence can be used with helper threads enabled.  The proprietary Intel C and Fortran compilers (Intel Parallel Studio XE) can also be used, and support OpenMP.
+On Intel/AMD Linux systems, pqR would usually be compiled with gcc and gfortran, though on some systems clang can be used instead of gcc (though gfortran is still needed).  Recent versions of gcc and clang support OpenMP, and hence can be used with helper threads enabled.  The proprietary Intel C and Fortran compilers (Intel Parallel Studio XE) can also be used, and support OpenMP.
 
 RStudio can be used with pqR provided it is configured with the --enable-R-shlib option.  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio". The environment variable R_HELPERS may be set to the number of helper threads to use.
 
 Recent Intel and AMD processors have fused multiply-add instructions that can produce results that are rounded differently than the results of separate multiply and add instructions.  Although the results with fused multiply-add instructions will usually be more accurate, rather than less accurate, this introduces an element on non-reproducibility, since two ways of doing what appears to be the same computation may produce different results, and the results with builds on diffferent platforms or with different compilers or compiler options may differ.  Use of these fused instructions is controlled by the -ffp-contract=off (not used) or -ffp-contract=fast (used) options for gcc/gfortran and clang.  Therefore, one some processors, some tests may produce differing output, or even explicit errors, unless the -ffp-contract=off option is included in CFLAGS, FFLAGS, and FCFLAGS.
+
+**Ubuntu 16.04.1 LTS, Dell Precision T1600 system with Intel E3-1225 processor (3.1 GHz, 64-bit, 4 cores, 4 threads total), 12 GBytes RAM.**
+
+Tests were done on a Lubuntu installation, after installing required software as follows:
+
+    sudo apt install build-essential
+    sudo apt install gfortran
+    sudo apt install libreadline-dev
+    sudo apt install xorg-dev
+    sudo apt install texlive-full
+
+Other Ubuntu flavours may require a different set of installs, as what is already in the base system may differ. To use clang, the following were also installed:
+
+    sudo apt install clang
+    sudo apt install libiomp-dev
+
+> Compiled with gcc 5.4.0 and gfortran 5.4.0 (which support OpenMP 4.0).  With helper threads; without fused multiply-add; without byte compiling of base and recommended packages; as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads.
+
+> Configuration options [pqR-2016-10-05]:
+
+    --disable-byte-compiled-packages \
+    CFLAGS="-g -O2 -march=native -mtune=native" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native" \
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
+
+> Compiled with gcc 5.4.0 and gfortran 5.4.0 (which support OpenMP 4.0).  Without helper threads; without fused multiply-add; with byte compiling of base and recommended packages.  Works when tested by running "make check-all".
+
+> Configuration options [pqR-2016-10-05]:
+
+    --disable-helper-threads \
+    CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
+
+> Compiled with clang 3.8.0 (which supports OpenMP 3.1) and gfortran 5.4.0 (which supports OpenMP 4.0).  With helper threads; without fused multiply-add; without byte compiling of base and recommended packages; as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 2 helper threads.
+
+> Configuration options [pqR-2016-10-05]:
+
+    --disable-byte-compiled-packages \
+    --enable-R-shlib \
+    CC=clang \
+    CXX=clang++ \
+    OBJC=clang \
+    CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off -Wno-unused-value -Wno-logical-op-parentheses" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
 **Fedora 22, Zotac ZBOX C1520 nano, Intel i3-4020Y processor (1.5 GHz, 64-bit, 2 cores, each with 2 threads), 8 GBytes RAM.**
 
@@ -49,7 +98,7 @@ Compiled with gcc 5.3.1 (supports OpenMP 4.0) and gfortran 5.3.1.
     CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
     CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" 
 
 **Ubuntu 14.04.2, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
