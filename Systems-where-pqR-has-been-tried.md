@@ -572,16 +572,9 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 
 **Windows 10 (64-bit), Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 8 GBytes RAM.**
 
-> Works with a 64-bit build with helper threads enabled, and with byte compiling of included packages (except base).  Tested with "make check-all" with 1 helper thread.  Works with RStudio 0.99.902.
+> Works with a 64-bit build with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Works with RStudio 0.99.902.
 
-> Configuration [pqR-2016-06-24, Rtools33 from pqR-project.org/Rtools33.exe]:  
-- Use pqR-win-extras-64  
-- Copy MkRules.dist64 to MkRules.local  
-- Do not set R_NO_BASE_COMPILE
-
-> Works with a 64-bit build with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 0 helper threads and with 1 helper thread.  Works with RStudio 0.99.902.
-
-> Configuration [pqR-2016-06-24, Rtools33 from pqR-project.org/Rtools33.exe]:  
+> Configuration [pqR-2016-10-24, Rtools33 from pqR-project.org/Rtools33.exe]:  
 - Use pqR-win-extras-64  
 - Copy MkRules.dist64 to MkRules.local  
 - Set R_NO_BASE_COMPILE to TRUE
