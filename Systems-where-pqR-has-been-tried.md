@@ -60,7 +60,7 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
-> Compiled with clang 3.8.0 (which supports OpenMP 3.1) and gfortran 5.4.0 (which supports OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 2 helper threads.  Works with RStudio 1.0.44.
+> Compiled with clang 3.8.0 (which supports OpenMP 3.1) and gfortran 5.4.0 (which supports OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads.  Works with RStudio 1.0.44.
 
 > Configuration options [pqR-2016-10-24]:
 
