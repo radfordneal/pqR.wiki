@@ -556,7 +556,7 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
 
 ### Microsoft Windows / Intel
 
-As of pqR-2015-09-14, pqR has been tested and works on Microsoft Windows XP, 7, 8, 8.1, and 10 (it probably works with Windows Vista too). All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt).  
+pqR has been tested and works on Microsoft Windows XP, 7, 8, 8.1, and 10 (it probably works with Windows Vista too). All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt).  
 
 Note that installing Tex (step 1 in the instructions) is not essential to build pqR, though omitting this step will lead to the obvious failures to make some manuals. If you've downloaded the latest version of miktex, the r-devel post [here](https://stat.ethz.ch/pipermail/r-devel/2015-October/071915.html) may be helpful (but it hasn't been tested with pqR).
 
