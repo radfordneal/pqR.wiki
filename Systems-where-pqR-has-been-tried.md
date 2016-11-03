@@ -344,7 +344,7 @@ This will allow you to build pqR without support for helper threads using Apple'
     sudo chown <your-acct> clang+llvm-3.9.0-x86_64-apple-darwin
     tar xf ~/Downloads/clang+llvm-3.9.0-x86_64-apple-darwin.tar.xz
 
-This assumes that you downloaded version 3.9.0 and want to put it in /opt - obvious modifications are needed if you get a different version or want to put it elsewhere (but the configuration options below assume you put it in /opt).
+This assumes that you downloaded version 3.9.0 and want to put it in /opt -- obvious modifications are needed if you get a different version or want to put it elsewhere (but the configuration options below assume you put it in /opt).
 
 **OS X 10.11.6 (El Capitan), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 16 GBytes RAM.**
 
