@@ -348,7 +348,9 @@ This assumes that you downloaded version 3.9.0 and want to put it in /opt - obvi
 
 **OS X 10.11.6 (El Capitan), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 16 GBytes RAM.**
 
-> Works with Apple's clang (aka gcc) version 7.3.0/703.0.31 and gfortran 6.2.0 from homebrew, with helper threads disabled, and without byte compiling of base and recommended packages.
+Note: In the configurations below, the -ffp-contract=off option is used to disable use of fused multiply-add instructions, but this probably makes no difference with this processor.
+
+> Works with Apple's clang (aka gcc) version 7.3.0/703.0.31 and gfortran 6.2.0 from homebrew, with helper threads disabled, and without byte compiling of base and recommended packages. Tested by running "make check-all".  Works with RStudio 1.0.44.
 
 > Configuration options [pqR-2016-10-24]:
 
@@ -363,11 +365,9 @@ This assumes that you downloaded version 3.9.0 and want to put it in /opt - obvi
     CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
     OBJCFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" >& config.out
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
-Tested by running "make check-all".  Works with RStudio 1.0.44.
-
-> Works with clang 3.9.0 (supporting OpenMP) installed from the llvm website (see above) and gfortran 6.2.0 from homebrew, with helper threads enabled, and without byte compiling of base and recommended packages.
+> Works with clang 3.9.0 (supporting OpenMP) installed from the llvm website (see above) and gfortran 6.2.0 from homebrew, with helper threads enabled, and without byte compiling of base and recommended packages. Tested with "R_HELPERS=7 make check-all".  Works with RStudio 1.0.44.
 
 > Configuration options [pqR-2016-10-24]:
 
@@ -384,11 +384,9 @@ Tested by running "make check-all".  Works with RStudio 1.0.44.
   CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
   OBJCFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
   FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-  FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" >& config.out
+  FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
-Tested with "R_HELPERS=7 make check-all".  Works with RStudio 1.0.44.
-
-> Works with gcc 6.2.0 and gfortran 6.2.0, with helper threads enabled, without byte compiling of base and recommended packages.
+> Works with gcc 6.2.0 and gfortran 6.2.0, with helper threads enabled, without byte compiling of base and recommended packages. Tested with "R_HELPERS=7 make check-all".  Works with RStudio 1.0.44.
 
 > Configuration options [pqR-2016-10-24]:
 
@@ -400,9 +398,7 @@ Tested with "R_HELPERS=7 make check-all".  Works with RStudio 1.0.44.
     CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
     CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" >& config.out
-
-Tested with "R_HELPERS=7 make check-all".  Works with RStudio 1.0.44.
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
 
 **OS X 10.10.4 (Yosemite), Mac mini 3,1 (early 2009) with Intel Core 2 Duo processor (2.0 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
