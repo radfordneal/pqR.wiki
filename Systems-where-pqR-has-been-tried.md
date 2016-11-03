@@ -326,7 +326,7 @@ Helper threads cannot be used when building with the Apple-supplied C compiler, 
 
 A Fortran compiler is necessary to build pqR.  An old version of gfortran-4.2.3 is mentioned for some tests below, but it is probably better to use a newer version installed using [Homebrew](http://brew.sh) or [macports](https://www.macports.org).  
 
-The recent tests below were done using Homebrew, so this is recommended.  To begin, install [XQuartz](xquartz.org), then open a terminal in XQuartz and issue the following command to install the Apple development tools:
+The recent tests below were done using Homebrew, so this is recommended.  To begin, install [XQuartz](http://xquartz.org), then open a terminal in XQuartz and issue the following command to install the Apple development tools:
 
     xcode-select --install
 
