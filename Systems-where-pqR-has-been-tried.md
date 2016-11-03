@@ -320,11 +320,90 @@ Tests on Macs are for pqR installed from source and run in a terminal window.  T
 
      RSTUDIO_WHICH_R=path-to-pqR-build-directory/bin/R /Applications/RStudio.app/Contents/MacOS/RStudio
 
-Recent versions of the Apple C compiler produces a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error. These and other spurious warnings can be suppressed with suitable compiler options (see below).
+Recent versions of the Apple C compiler, clang, produce a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error. These and other spurious warnings can be suppressed with suitable compiler options (see below).
 
-Helper threads cannot be used when building with the Apple C compiler, since these compilers do not support OpenMP, but other C compilers (eg, gcc 4.7) do support OpenMP, and can be used to build pqR with helper threads enabled.
+Helper threads cannot be used when building with the Apple-supplied C compiler, since these compilers do not support OpenMP, but other versions of clang and gcc do support OpenMP, and can be used to build pqR with helper threads enabled.
 
-On El Capitan and Sierra systems, there are problems installing the gfortran-4.2.3 Fortran compiler mentioned below.  One can instead install a fortran compiler using [homebrew](http://brew.sh) or [macports](https://www.macports.org).  More details on installation with El Capitan and Sierra will be provided soon.
+A Fortran compiler is necessary to build pqR.  An old version of gfortran-4.2.3 is mentioned for some tests below, but it is probably better to use a newer version installed using [Homebrew](http://brew.sh) or [macports](https://www.macports.org).  
+
+The recent tests below were done using Homebrew, so this is recommended.  To begin, install [XQuartz](xquartz.org), then open a terminal in XQuartz and issue the following command to install the Apple development tools:
+
+    xcode-select --install
+
+Next, follow the instructions for installing Homebrew at http://brew.sh, and then do the following to install the gfortran and gcc compilers:
+
+    brew update
+    brew install gcc --without-multilib
+
+This unfortunately takes a while.  The --without-multilib option is essential in order to get OpenMP to work correctly, which is needed for helper threads (as well as some R packages).
+
+This will allow you to build pqR without support for helper threads using Apple's version of clang and gfortran, or to build pqR with helper threads using gcc and gfortran.  To build pqR with helper threads using clang, you will need to install a non-Apple version of clang that supports OpenMP, which can be done by downloading clang for Mac OS from http://llvm.org/releases/download.html and then installing it as follows:
+
+    cd /opt
+    sudo mkdir clang+llvm-3.9.0-x86_64-apple-darwin
+    sudo chown <your-acct> clang+llvm-3.9.0-x86_64-apple-darwin
+    tar xf ~/Downloads/clang+llvm-3.9.0-x86_64-apple-darwin.tar.xz
+
+This assumes that you downloaded version 3.9.0 and want to put it in /opt - obvious modifications are needed if you get a different version or want to put it elsewhere (but the configuration options below assume you put it in /opt).
+
+**OS X 10.11.6 (El Capitan), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 16 GBytes RAM.**
+
+> Works with Apple's clang (aka gcc) version 7.3.0/703.0.31 and gfortran 6.2.0 from homebrew, with helper threads disabled, and without byte compiling of base and recommended packages.
+
+> Configuration options [pqR-2016-10-24]:
+
+    --disable-byte-compiled-packages \
+    --disable-helper-threads \
+    CC="clang" \
+    CXX="clang++" \
+    OBJC="clang" \
+    FC="gfortran-6" \
+    F77="gfortran-6" \
+    CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off -Wno-unused-value -Wno-logical-op-parentheses" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    OBJCFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" >& config.out
+
+Tested by running "make check-all".  Works with RStudio 1.0.44.
+
+> Works with clang 3.9.0 (supporting OpenMP) installed from the llvm website (see above) and gfortran 6.2.0 from homebrew, with helper threads enabled, and without byte compiling of base and recommended packages.
+
+> Configuration options [pqR-2016-10-24]:
+
+  --disable-byte-compiled-packages \
+  CC="clang-3.9" \
+  CXX="clang-3.9" \
+  FC="gfortran-6" \
+  F77="gfortran-6" \
+  MAIN_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
+  SHLIB_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
+  DYLIB_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
+  LDFLAGS="-L/opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -L/usr/local/lib/gcc/6" \
+  CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off -Wno-unused-value -Wno-logical-op-parentheses" \
+  CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+  OBJCFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+  FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+  FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" >& config.out
+
+Tested with "R_HELPERS=7 make check-all".  Works with RStudio 1.0.44.
+
+> Works with gcc 6.2.0 and gfortran 6.2.0, with helper threads enabled, without byte compiling of base and recommended packages.
+
+> Configuration options [pqR-2016-10-24]:
+
+    --disable-byte-compiled-packages \
+    CC="gcc-6" \
+    CXX="g++-6" \
+    FC="gfortran-6" \
+    F77="gfortran-6" \
+    CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" >& config.out
+
+Tested with "R_HELPERS=7 make check-all".  Works with RStudio 1.0.44.
+
 
 **OS X 10.10.4 (Yosemite), Mac mini 3,1 (early 2009) with Intel Core 2 Duo processor (2.0 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
