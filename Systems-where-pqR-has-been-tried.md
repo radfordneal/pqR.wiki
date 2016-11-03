@@ -371,20 +371,20 @@ Note: In the configurations below, the -ffp-contract=off option is used to disab
 
 > Configuration options [pqR-2016-10-24]:
 
-  --disable-byte-compiled-packages \
-  CC="clang-3.9" \
-  CXX="clang-3.9" \
-  FC="gfortran-6" \
-  F77="gfortran-6" \
-  MAIN_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
-  SHLIB_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
-  DYLIB_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
-  LDFLAGS="-L/opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -L/usr/local/lib/gcc/6" \
-  CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off -Wno-unused-value -Wno-logical-op-parentheses" \
-  CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
-  OBJCFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
-  FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-  FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
+    --disable-byte-compiled-packages \
+    CC="clang-3.9" \
+    CXX="clang-3.9" \
+    FC="gfortran-6" \
+    F77="gfortran-6" \
+    MAIN_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
+    SHLIB_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
+    DYLIB_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
+    LDFLAGS="-L/opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -L/usr/local/lib/gcc/6" \
+    CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off -Wno-unused-value -Wno-logical-op-parentheses" \
+    CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    OBJCFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
 > Works with gcc 6.2.0 and gfortran 6.2.0, with helper threads enabled, without byte compiling of base and recommended packages. Tested with "R_HELPERS=7 make check-all".  Works with RStudio 1.0.44.
 
