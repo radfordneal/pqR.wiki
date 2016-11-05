@@ -324,7 +324,7 @@ Recent versions of the Apple C compiler, clang, produce a large number of warnin
 
 Helper threads cannot be used when building with the Apple-supplied C compiler, since these compilers do not support OpenMP, but other versions of clang and gcc do support OpenMP, and can be used to build pqR with helper threads enabled.
 
-A Fortran compiler is necessary to build pqR.  An old version of gfortran-4.2.3 is mentioned for some tests below, but it is probably better to use a newer version installed using [Homebrew](http://brew.sh) or [macports](https://www.macports.org).  
+A Fortran compiler is necessary to build pqR.  An old version of gfortran-4.2.3 is mentioned for some tests below, but it is probably better to use a newer version installed using [Homebrew](http://brew.sh) or [macports](https://www.macports.org).  If you want Java support, you should download the "legacy" Java from https://support.apple.com/kb/dl1572.
 
 The recent tests below were done using Homebrew, so this is recommended.  To begin, install [XQuartz](http://xquartz.org), then open a terminal in XQuartz and issue the following command to install the Apple development tools:
 
@@ -371,7 +371,7 @@ Note: In the configurations below, the -ffp-contract=off option is used to disab
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
-> Works with clang 3.9.0 (supporting OpenMP) installed from the llvm website (see above) and gfortran 6.2.0 from homebrew, with helper threads enabled, and without byte compiling of base and recommended packages. Tested with "R_HELPERS=7 make check-all".  Works with RStudio 1.0.44.
+> Works with clang 3.9.0 (supporting OpenMP) installed from the llvm website (see above) and gfortran 6.2.0 from homebrew, with helper threads enabled, and without byte compiling of base and recommended packages. Tested with "R_HELPERS=7 make check-all".  Works with RStudio 1.0.44.  Unfortunately, with the clang OpenMP implementation, the helper threads run even when they have nothing to do (eg, when the interpreter is waiting for user input).
 
 > Configuration options [pqR-2016-10-24]:
 
