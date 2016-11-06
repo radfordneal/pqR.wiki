@@ -373,7 +373,7 @@ Note: In the configurations below, the -ffp-contract=off option is used to disab
 
 > Configuration options [pqR-2016-10-24]:
 
-   --disable-byte-compiled-packages \
+    --disable-byte-compiled-packages \
     CC="clang-3.9" \
     CXX="clang-3.9" \
     FC="gfortran-6" \
