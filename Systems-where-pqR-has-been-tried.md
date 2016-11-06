@@ -324,7 +324,11 @@ Recent versions of the Apple C compiler, clang, produce a large number of warnin
 
 Helper threads cannot be used when building with the Apple-supplied C compiler, since these compilers do not support OpenMP, but other versions of clang and gcc do support OpenMP, and can be used to build pqR with helper threads enabled.
 
-A Fortran compiler is necessary to build pqR.  An old version of gfortran-4.2.3 is mentioned for some tests below, but it is probably better to use a newer version installed using [Homebrew](http://brew.sh) or [macports](https://www.macports.org).  If you want Java support, you should download the "legacy" Java from https://support.apple.com/kb/dl1572.
+A Fortran compiler is necessary to build pqR.  An old version of gfortran-4.2.3 is mentioned for some tests below, but it is probably better to use a newer version installed using [Homebrew](http://brew.sh) or [macports](https://www.macports.org).  
+
+If you want Java support, you should download the "legacy" Java from https://support.apple.com/kb/dl1572.
+
+On recent Apple systems, support for X Windows (which is needed) is supplied via [XQuartz](http://xquartz.org), so this must be installed.
 
 The recent tests below were done using Homebrew, so this is recommended.  To begin, install [XQuartz](http://xquartz.org), then open a terminal in XQuartz and issue the following command to install the Apple development tools:
 
