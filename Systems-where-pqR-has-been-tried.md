@@ -328,20 +328,21 @@ If you want Java support, you should download the "legacy" Java provided by Appl
 
 On recent Apple systems, support for X Windows (which is needed) is supplied via [XQuartz](http://xquartz.org), so this must be installed.
 
-A Fortran compiler is necessary to build pqR.  An old version of gfortran-4.2.3 is mentioned for some tests below, but it is probably better to use a newer version installed using [Homebrew](http://brew.sh) or [macports](https://www.macports.org).  
-
-The recent tests below were done using Homebrew, so this is recommended.  To begin, install [XQuartz](http://xquartz.org), then open a terminal in XQuartz and issue the following command to install the Apple development tools:
+After installing [XQuartz](http://xquartz.org), open a terminal in XQuartz and issue the following command to install the Apple development tools, which are also needed:
 
     xcode-select --install
 
-Next, follow the instructions for installing Homebrew at http://brew.sh, and then do the following to install the gfortran and gcc compilers:
+A Fortran compiler is necessary to build pqR.  An old version of gfortran-4.2.3 is mentioned for some tests below, but it is probably better to use a newer version installed using [Homebrew](http://brew.sh) or [macports](https://www.macports.org).  
+
+The recent tests below were done using Homebrew, so this is recommended.  
+Follow the instructions for installing Homebrew at http://brew.sh, and then do the following to install the gfortran and gcc compilers:
 
     brew update
     brew install gcc --without-multilib
 
-This unfortunately takes a while.  The --without-multilib option is essential in order to get OpenMP to work correctly, which is needed for helper threads (as well as some R packages).
+This unfortunately takes a while.  The --without-multilib option is essential in order to get OpenMP to work correctly, which is needed for helper threads, as well as some R packages.
 
-This will allow you to build pqR without support for helper threads using Apple's version of clang and gfortran, or to build pqR with helper threads using gcc and gfortran.  To build pqR with helper threads using clang, you will need to install a non-Apple version of clang that supports OpenMP, which can be done by downloading clang for Mac OS from http://llvm.org/releases/download.html and then installing it as follows:
+After installing these things, you will be able to build pqR without support for helper threads using Apple's version of clang and gfortran, or to build pqR with helper threads using gcc and gfortran.  To build pqR with helper threads using clang, you will need to install a non-Apple version of clang that supports OpenMP, which can be done by downloading clang for Mac OS from http://llvm.org/releases/download.html and then installing it as follows:
 
     cd /opt
     sudo mkdir clang+llvm-3.9.0-x86_64-apple-darwin
