@@ -401,7 +401,7 @@ Note: In the configurations below, the -ffp-contract=off option is used to disab
     CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" >& config.out
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
 **OS X 10.11.6 (El Capitan), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total, 8 threads total), 16 GBytes RAM.**
 
