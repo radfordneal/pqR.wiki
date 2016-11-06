@@ -350,7 +350,60 @@ You should then put /opt/clang+llvm-3.9.0-x86_64-apple-darwin/bin in your PATH s
 
 This all assumes that you downloaded version 3.9.0 and want to put it in /opt -- obvious modifications are needed if you get a different version or want to put it elsewhere (but the configuration options below assume you put it in /opt).
 
-**OS X 10.11.6 (El Capitan), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total), 16 GBytes RAM.**
+**macOS 10.12.1 (Sierra), Macbook 7,1 (Mid 2010) with one Intel Core 2 Duo processor (2.4 GHz, 64-bit, 2 cores, 2 threads total), 2 GBytes RAM.**
+
+Note: In the configurations below, the -ffp-contract=off option is used to disable use of fused multiply-add instructions, but this probably makes no difference with this processor.
+
+> Works with Apple's clang (aka gcc) version 8.0.0/800.0.42.1 and gfortran 6.2.0 from homebrew, with helper threads disabled, and with byte compiling of base and recommended packages. Tested by running "make check-all".  Works with RStudio 0.99.903.
+
+> Configuration options [pqR-2016-10-24]:
+
+    --disable-helper-threads \
+    CC="clang" \
+    CXX="clang++" \
+    OBJC="clang" \
+    FC="gfortran-6" \
+    F77="gfortran-6" \
+    CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -Wno-unused-value -Wno-logical-op-parentheses" \
+    CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
+
+> Works with clang 3.9.0 (supporting OpenMP) installed from the llvm website (see above) and gfortran 6.2.0 from homebrew, with helper threads enabled, and without byte compiling of base and recommended packages. Tested with "R_HELPERS=1 make check-all".  Works with RStudio 0.99.903.  Unfortunately, with the clang OpenMP implementation, the helper threads run even when they have nothing to do (eg, when the interpreter is waiting for user input).
+
+> Configuration options [pqR-2016-10-24]:
+
+   --disable-byte-compiled-packages \
+    CC="clang-3.9" \
+    CXX="clang-3.9" \
+    FC="gfortran-6" \
+    F77="gfortran-6" \
+    MAIN_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
+    SHLIB_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
+    DYLIB_LDFLAGS="-rpath /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -rpath /usr/local/lib/gcc/6 /opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib/libomp.dylib" \
+    LDFLAGS="-L/opt/clang+llvm-3.9.0-x86_64-apple-darwin/lib -L/usr/local/lib/gcc/6" \
+    CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -Wno-unused-value -Wno-logical-op-parentheses" \
+    CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    OBJCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
+
+> Works with gcc 6.2.0 and gfortran 6.2.0, with helper threads enabled, without byte compiling of base and recommended packages. Unfortunately, it is necessary to disable support for non-English languages, because an Apple-supplied include file used for this module contains code that gcc can't compile. Tested with "R_HELPERS=1 make check-all".  Works with RStudio 0.99.903.
+
+> Configuration options [pqR-2016-10-24]:
+
+    --disable-byte-compiled-packages \
+    --disable-nls \
+    CC="gcc-6" \
+    CXX="g++-6" \
+    FC="gfortran-6" \
+    F77="gfortran-6" \
+    CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" >& config.out
+
+**OS X 10.11.6 (El Capitan), Mac Pro 3,1 (early 2008) with two Intel E5462 processors (2.8 GHz, 64-bit, 4 cores each, 8 cores total, 8 threads total), 16 GBytes RAM.**
 
 Note: In the configurations below, the -ffp-contract=off option is used to disable use of fused multiply-add instructions, but this probably makes no difference with this processor.
 
