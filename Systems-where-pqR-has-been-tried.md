@@ -28,7 +28,7 @@ The version of pqR used is noted for each report.  The reports are updated to re
 
 ### Linux / Intel or AMD
 
-On Intel/AMD Linux systems, pqR would usually be compiled with gcc and gfortran, though on some systems clang can be used instead of gcc (though gfortran is still needed).  Recent versions of gcc and clang support OpenMP, and hence can be used with helper threads enabled.  The proprietary Intel C and Fortran compilers (Intel Parallel Studio XE) can also be used, and support OpenMP.
+On Intel/AMD Linux systems, pqR would usually be compiled with gcc and gfortran, though on some systems clang can be used instead of gcc (though gfortran is still needed).  Recent versions of gcc and clang support OpenMP, and hence can be used with helper threads enabled.  However, the OpenMP implementation for clang keeps helper threads running even when they are not in use (eg, when the interpreter is waiting for user input), so gcc is recommended for use with helper threads. The proprietary Intel C and Fortran compilers (Intel Parallel Studio XE) can also be used, and support OpenMP.
 
 RStudio can be used with pqR provided it is configured with the --enable-R-shlib option.  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio" (eg, a command such as RSTUDIO_WHICH_R=<build-dir>/bin/R rstudio). The environment variable R_HELPERS may be set to the number of helper threads to use.
 
@@ -60,7 +60,7 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
-> Compiled with clang 3.8.0 (which supports OpenMP 3.1) and gfortran 5.4.0 (which supports OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads.  Works with RStudio 1.0.44.
+> Compiled with clang 3.8.0 (which supports OpenMP 3.1) and gfortran 5.4.0 (which supports OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads.  Works with RStudio 1.0.44.  Unfortunately, with the clang OpenMP implementation, helper threads consume CPU time even when they have nothing to do.
 
 > Configuration options [pqR-2016-10-24]:
 
@@ -322,7 +322,7 @@ Tests on Macs are for pqR installed from source and run in a terminal window.  T
 
 Recent versions of the Apple C compiler, clang, produce a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error. These and other spurious warnings can be suppressed with suitable compiler options (see below).
 
-Helper threads cannot be used when building with the Apple-supplied C compiler, since these compilers do not support OpenMP, but other versions of clang and gcc do support OpenMP, and can be used to build pqR with helper threads enabled.
+Helper threads cannot be used when building with the Apple-supplied C compiler, since these compilers do not support OpenMP, but other versions of clang and gcc do support OpenMP, and can be used to build pqR with helper threads enabled.  However, the clang implementation of OpenMP keeps helper threads running even when they have nothing to do, so gcc is recommended if helper threads are to be used.
 
 If you want Java support, you should download the "legacy" Java provided by Apple at https://support.apple.com/kb/dl1572.
 
