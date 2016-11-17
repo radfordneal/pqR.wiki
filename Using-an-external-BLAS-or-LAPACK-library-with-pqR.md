@@ -1,4 +1,4 @@
-This page has information on how to use external BLAS or LAPACK libraries with pqR, including configuration options for doing this on various systems.  The configurations shown here are similar to some of those in the page on (systems where pqR has been tried)[Systems-where-pqR-has-been-tried], which all use the BLAS and LAPACK routines distributed with pqR.
+This page has information on how to use external BLAS or LAPACK libraries with pqR, including configuration options for doing this on various systems.  The configurations shown here are similar to some of those in the page on [systems where pqR has been tried](Systems-where-pqR-has-been-tried), which all use the BLAS and LAPACK routines distributed with pqR.
 
 Although the pqR BLAS is faster than the one distributed with R Core versions of R, advanced BLAS libraries are available for many platforms that are significantly faster. These libraries may also be able to use multiple cores when doing operations such as multiplies of large matrices, providing a further speed up. However, there can be issues with using multiple cores in BLAS operations while also using multiple cores for helper threads.
 
@@ -10,4 +10,4 @@ Another issue is whether the BLAS routines correctly propagate NA, NaN, and Inf 
 
 When an advanced BLAS is used, it would typically be faster (at least for large matrices) to use the BLAS routines rather than the C routines for `%*%`. However, they might not correctly handle NA, NaN, and Inf.  The default when the `--with-blas` configuration option is used is to use the BLAS routines for `%*%` only for large matrix-matrix multiplies (neither operand being a vector), and only if a preliminary check shows that the matrices do not contain NA or NaN values.  To change this to use always use the BLAS, the `mat_mult_with_BLAS=TRUE` option can be used with "configure".  See `help("%*%")` for more details on this option.
 
-
+Configuration details to come...
