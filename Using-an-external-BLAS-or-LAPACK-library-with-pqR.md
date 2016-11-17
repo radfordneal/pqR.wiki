@@ -1,6 +1,6 @@
 This page has information on how to use external BLAS or LAPACK libraries with pqR, including configuration options for doing this on various systems.  The configurations shown here are similar to some of those in the page on [systems where pqR has been tried](Systems-where-pqR-has-been-tried) (for which the BLAS and LAPACK routines distributed with pqR were used).
 
-# General issues regarding BLAS and LAPACK
+## General issues regarding BLAS and LAPACK
 
 Although the pqR BLAS is faster than the one distributed with R Core versions of R, significantly faster BLAS libraries are available for many platforms. These libraries may also be able to use multiple cores when doing operations such as multiplies of large matrices, providing a further speed up. However, there can be issues with using multiple cores in BLAS operations while also using multiple cores for helper threads. Although a different LAPACK can be used, this is not really recommended - compatibility problems are possible, and there is likely little or no speed advantage.
 
