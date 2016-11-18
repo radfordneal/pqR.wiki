@@ -1,4 +1,4 @@
-This page has information on how to use external BLAS or LAPACK libraries with pqR, including configuration options for doing this on various systems.  The configurations shown here are similar to some of those in the page on [systems where pqR has been tried](Systems-where-pqR-has-been-tried) (for which the BLAS and LAPACK routines distributed with pqR were used).
+This page has information on how to use external BLAS or LAPACK libraries with pqR, including configuration options for doing this on various systems.  The configurations shown here are similar to some of those in the page on [systems where pqR has been tried](Systems-where-pqR-has-been-tried) (for which the BLAS and LAPACK routines distributed with pqR were used).  First, though, is some information that applies to all systems.
 
 ## General issues regarding BLAS and LAPACK
 
@@ -12,4 +12,16 @@ Another issue is whether the BLAS routines correctly propagate NA, NaN, and Inf 
 
 When an advanced BLAS is used, it would typically be faster (at least for large matrices) to use the BLAS routines rather than the C routines for %\*%. However, they might not correctly handle NA, NaN, and Inf.  The default when the `--with-blas` configuration option is used is to use the BLAS routines for %\*% only for large matrix-matrix multiplies (neither operand being a vector), and only if a preliminary check shows that the matrices do not contain NA or NaN values.  To change this to use always use the BLAS, the `mat_mult_with_BLAS=TRUE` option can be used with "configure".  See `help("%*%")` for more details on this option.
 
-Configuration details to come...
+## Ubuntu Linux, 64-bit Intel/AMD
+
+On an Ubuntu Linux 64-bit Intel/AMD system, one can easily install three BLAS libraries
+
+  * A reference implementation, similar to that distributed with R Core versions of R.
+
+  * Openblas, a currently-supported derivative of the Goto BLAS.  The version in the standard repository is multi-threaded, using pthreads.
+
+  * Atlas, an implementation meant to be built for the particular processor used, but which is also available in a generic version.
+
+## Fedora Linux, 64-bit Intel/AMD
+
+## Mac OS X / macOS, 64-bit Intel
