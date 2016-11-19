@@ -32,7 +32,7 @@ To select which one will be used, issue the following command and then make a se
 
     sudo update-alternatives --config libblas.so.3
 
-Below are the configuration options for using pqR with OpenBLAS or Atlas (or whatever other alternative BLAS has been selected) on a 64-bit Ubuntu 16.04 system using gcc (clang can be used similarly).  See also the corresponding section in [systems where pqR has been tried](Systems-where-pqR-has-been-tried).
+Below are the configuration options for using pqR with OpenBLAS or Atlas (or whatever other alternative BLAS has been selected) on an example of a 64-bit Ubuntu 16.04 system using gcc (clang can be used similarly).  See also the corresponding section in [systems where pqR has been tried](Systems-where-pqR-has-been-tried).
 
 **Ubuntu 16.04.1 LTS, Dell Precision T1600 system with Intel E3-1225 processor (3.1 GHz, 64-bit, 4 cores, 4 threads total), 12 GBytes RAM.**
 
