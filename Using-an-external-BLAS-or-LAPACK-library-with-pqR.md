@@ -18,9 +18,9 @@ On an Ubuntu Linux 64-bit Intel/AMD system, one can easily install three BLAS li
 
   * A reference implementation, similar to that distributed with R Core versions of R. This version is slower than the BLAS distributed with pqR, so there is no reason to use it.
 
-  * Openblas, a currently-supported derivative of the Goto BLAS.  The version in the standard Ubuntu repository is multi-threaded, using pthreads. The number of threads used can be controlled by setting the OPENBLAS_NUM_THREADS environment variable.
+  * OpenBLAS, a currently-supported derivative of the Goto BLAS.  The version in the standard Ubuntu repository is multi-threaded, using pthreads. The number of threads used can be controlled by setting the OPENBLAS_NUM_THREADS environment variable.
 
-  * Atlas, an implementation meant to be built for the particular processor used, but which is also available for Ubuntu as a pre-built generic version, which is multi-threaded. The number of threads cannot be controlled - potentially all cores will be used.
+  * Atlas, an implementation meant to be built for the particular processor used, but which is also available for Ubuntu as a pre-built generic version, which appears to be use only one thread (though a custom build of Atlas can use multiple threads).  This generic, single-threaded Atlas BLAS is roughly twice as fast as pqR's BLAS, but is only about half as fast as OpenBLAS with OPENBLAS_NUM_THREADS=1.  So it seems that OpenBLAS should be preferred over Atlas (though this might not be so for a custom build of Atlas).
 
 ## Fedora Linux, 64-bit Intel/AMD
 
