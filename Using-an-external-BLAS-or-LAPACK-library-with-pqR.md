@@ -46,7 +46,7 @@ Below are the configuration options for using pqR with OpenBLAS or Atlas (or wha
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
-It is not clear that OpenBLAS is thread safe (even when using only one thread itself), so the BLAS_in_helpers configuration option should be left to default to FALSE.  From testing, it seems that both OpenBLAS and Atlas handle NA, NaN, and Inf properly (though I can not find a documented guarantee of this), so mat_mult_with_BLAS has been set to TRUE.
+It is not clear that OpenBLAS is thread safe (even when using only one thread itself), so the BLAS_in_helpers configuration option has been left to default to FALSE.  From testing, it seems that both OpenBLAS and Atlas handle NA, NaN, and Inf properly (though I can not find a documented guarantee of this), so mat_mult_with_BLAS has been set to TRUE.
 
 ## Fedora Linux, 64-bit Intel/AMD
 
