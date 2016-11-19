@@ -20,7 +20,7 @@ On an Ubuntu Linux 64-bit Intel/AMD system, one can easily install three BLAS li
 
   * OpenBLAS, a currently-supported derivative of the Goto BLAS.  The version in the standard Ubuntu repository is multi-threaded, using pthreads. The number of threads used can be controlled by setting the OPENBLAS_NUM_THREADS environment variable.
 
-  * Atlas, a BLAS implementation that is meant to be built for the particular processor used, but which is also available for Ubuntu as a pre-built generic version, which appears to be use only one thread (though a custom build of Atlas can use multiple threads).  This generic, single-threaded Atlas BLAS is roughly twice as fast as pqR's BLAS, but is only about half as fast as OpenBLAS with OPENBLAS_NUM_THREADS=1.  So it seems that OpenBLAS should be preferred over Atlas (though this might not be so for a custom build of Atlas).
+  * Atlas, a BLAS implementation that is meant to be built for the particular processor used, but which is also available for Ubuntu as a pre-built generic version, which appears to use only one thread (though a custom build of Atlas can use multiple threads).  This generic, single-threaded Atlas BLAS is roughly twice as fast as pqR's BLAS, but is only about half as fast as OpenBLAS with OPENBLAS_NUM_THREADS=1.  So it seems that OpenBLAS should be preferred over Atlas (though this might not be so for a custom build of Atlas).
 
 These libraries can be installed with the following commands:
 
@@ -45,6 +45,8 @@ Below are the configuration options for using pqR with OpenBLAS or Atlas (or wha
     CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
+
+It is not clear that OpenBLAS is thread safe (even when using only one thread itself), so the BLAS_in_helpers configuration option should be left to default to FALSE.  From testing, it seems that both OpenBLAS and Atlas handle NA, NaN, and Inf properly (though I can not find a documented guarantee of this), so mat_mult_with_BLAS has been set to TRUE.
 
 ## Fedora Linux, 64-bit Intel/AMD
 
