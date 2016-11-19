@@ -20,7 +20,31 @@ On an Ubuntu Linux 64-bit Intel/AMD system, one can easily install three BLAS li
 
   * OpenBLAS, a currently-supported derivative of the Goto BLAS.  The version in the standard Ubuntu repository is multi-threaded, using pthreads. The number of threads used can be controlled by setting the OPENBLAS_NUM_THREADS environment variable.
 
-  * Atlas, an implementation meant to be built for the particular processor used, but which is also available for Ubuntu as a pre-built generic version, which appears to be use only one thread (though a custom build of Atlas can use multiple threads).  This generic, single-threaded Atlas BLAS is roughly twice as fast as pqR's BLAS, but is only about half as fast as OpenBLAS with OPENBLAS_NUM_THREADS=1.  So it seems that OpenBLAS should be preferred over Atlas (though this might not be so for a custom build of Atlas).
+  * Atlas, a BLAS implementation that is meant to be built for the particular processor used, but which is also available for Ubuntu as a pre-built generic version, which appears to be use only one thread (though a custom build of Atlas can use multiple threads).  This generic, single-threaded Atlas BLAS is roughly twice as fast as pqR's BLAS, but is only about half as fast as OpenBLAS with OPENBLAS_NUM_THREADS=1.  So it seems that OpenBLAS should be preferred over Atlas (though this might not be so for a custom build of Atlas).
+
+These libraries can be installed with the following commands:
+
+    sudo apt install libblas3           # reference BLAS
+    sudo apt install libopenblas-base   # openBLAS
+    sudo apt install libatlas3-base     # ATLAS
+
+To select which one will be used, issue the following command and then make a selection:
+
+    sudo update-alternatives --config libblas.so.3
+
+Below are the configuration options for using pqR with OpenBLAS or Atlas (or whatever other alternative BLAS has been selected) on a 64-bit Ubuntu 16.04 system using gcc (clang can be used similarly).  See also the corresponding section in [systems where pqR has been tried](Systems-where-pqR-has-been-tried).
+
+**Ubuntu 16.04.1 LTS, Dell Precision T1600 system with Intel E3-1225 processor (3.1 GHz, 64-bit, 4 cores, 4 threads total), 12 GBytes RAM.**
+
+> Configuration options [pqR-2016-10-24]:
+
+    --disable-byte-compiled-packages \
+    --enable-R-shlib \
+    --with-blas=/usr/lib/libblas.so.3 mat_mult_with_BLAS=TRUE \
+    CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
 ## Fedora Linux, 64-bit Intel/AMD
 
