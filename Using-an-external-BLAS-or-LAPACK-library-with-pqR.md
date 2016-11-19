@@ -12,15 +12,15 @@ Another issue is whether the BLAS routines correctly propagate NA, NaN, and Inf 
 
 When an advanced BLAS is used, it would typically be faster (at least for large matrices) to use the BLAS routines rather than the C routines for %\*%. However, they might not correctly handle NA, NaN, and Inf.  The default when the `--with-blas` configuration option is used is to use the BLAS routines for %\*% only for large matrix-matrix multiplies (neither operand being a vector), and only if a preliminary check shows that the matrices do not contain NA or NaN values.  To change this to use always use the BLAS, the `mat_mult_with_BLAS=TRUE` option can be used with "configure".  See `help("%*%")` for more details on this option.
 
-## Ubuntu Linux, 64-bit Intel/AMD
+## Ubuntu 16.04 Linux, 64-bit Intel/AMD
 
 On an Ubuntu Linux 64-bit Intel/AMD system, one can easily install three BLAS libraries:
 
   * A reference implementation, similar to that distributed with R Core versions of R. This version is slower than the BLAS distributed with pqR, so there is no reason to use it.
 
-  * Openblas, a currently-supported derivative of the Goto BLAS.  The version in the standard Ubuntu repository is multi-threaded, using pthreads.
+  * Openblas, a currently-supported derivative of the Goto BLAS.  The version in the standard Ubuntu repository is multi-threaded, using pthreads. The number of threads used can be controlled by setting the OPENBLAS_NUM_THREADS environment variable.
 
-  * Atlas, an implementation meant to be built for the particular processor used, but which is also available for Ubuntu as a pre-built generic version, which is multi-threaded.
+  * Atlas, an implementation meant to be built for the particular processor used, but which is also available for Ubuntu as a pre-built generic version, which is multi-threaded. The number of threads cannot be controlled - potentially all cores will be used.
 
 ## Fedora Linux, 64-bit Intel/AMD
 
