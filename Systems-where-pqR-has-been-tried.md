@@ -204,15 +204,15 @@ Helper threads were disabled, since this system has only a single core, so no be
     FFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
     FCFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse'
 
-**Ubuntu 12.04.5, Dell Precision 530 system with two Xeon processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 2 GBytes RAM.**
+**Ubuntu 12.04.5 LTS, Dell Precision 530 system with two Xeon processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 2 GBytes RAM.**
 
 Compiled with gcc 4.6.4 and gfortran 4.6.4, which support OpenMP 3.0. 
 
-Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance.
+Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance, as well as more reproducible results.
 
 > Works with helper threads and without byte compiling of base and recommended packages. Tested by running "make check-all" with 1 helper thread.
 
-> Configuration options [pqR-2016-06-24]:
+> Configuration options [pqR-2016-10-24]:
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
@@ -222,7 +222,7 @@ Since this processor supports the SSE2 instructions, the compiler option to use 
 
 > Works compiled as a shared library (for use with RStudio) with helper threads and with byte compiling of base and recommended packages. Tested by running "make check-all" with no helper threads and with 1 helper thread. Verified to work with RStudio 0.98.1056.
 
-> Configuration options [pqR-2015-09-14]:
+> Configuration options [pqR-2016-10-24]:
 
     --enable-R-shlib \
     CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
