@@ -187,15 +187,15 @@ Compiled with gcc 4.4.7 (supports OpenMP 3.0) and gfortran 4.4.7.
     FFLAGS='-g -O3 -march=native -mtune=native' \
     FCFLAGS='-g -O3 -march=native -mtune=native'
 
-**Ubuntu 12.04.5, Dell Precision 350 system with Pentium 4 processor (3.06 GHz, 32-bit, single core), 2 GBytes RAM.**
+**Ubuntu 12.04.5 LTS, Dell Precision 350 system with Pentium 4 processor (3.06 GHz, 32-bit, single core), 2 GBytes RAM.**
 
 Compiled with gcc 4.6.3 and gfortran 4.6.3.
 
-Helper threads were disabled, since this system has only a single core, so no benefit would be expected. Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance.  (Note that using SSE2 instructions is the default for 64-bit processors, since all 64-bit processors have them.)
+Helper threads were disabled, since this system has only a single core, so no benefit would be expected. Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance, and more reproducible results.  (Note that using SSE2 instructions is the default for 64-bit processors, since all 64-bit processors have them.)
 
 > Works with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  
 
-> Configuration options [pqR-2015-09-14]:
+> Configuration options [pqR-2016-10-24]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
@@ -230,21 +230,6 @@ Since this processor supports the SSE2 instructions, the compiler option to use 
     FFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
     FCFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse"
 
-**Ubuntu 12.04.4, Dell Optiplex GX200 system with Pentium III processor (1 GHz, 32-bit, single core), 1 GByte RAM.**
-
-Compiled with gcc 4.6.3 and gfortran 4.6.3.
-
-Helper threads were disabled, since this system has only a single core, so no benefit would be expected.
-
-> Works (passes "make check-all") with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.  This processor does not support the SSE2 instructions, so the 387 FPU is used for floating point operations.
-
-> Configuration options [pqR-2014-09-30]:
-
-    --disable-helper-threads \
-    --disable-byte-compiled-packages \
-    CFLAGS='-g -O2 -march=native -mtune=native -DENABLE_ISNAN_TRICK' \
-    FFLAGS='-g -O2 -march=native -mtune=native' \
-    FCFLAGS='-g -O2 -march=native -mtune=native'
 
 ### Linux / ARM
 
