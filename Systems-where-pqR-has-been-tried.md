@@ -596,9 +596,9 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
 
 **Oracle Solaris 11.2, SPARC Enterprise T5140 with two UltraSPARC T2 Plus processors (1.2 GHz, 8 cores each, 8 threads per core, 128 threads total), 16 GBytes RAM.**
 
-> Works with Oracle Solaris Studio 12.4 in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with 7 helper threads.  
+> Works with Oracle Solaris Studio 12.4 in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with 10 helper threads.  
 
-> Configuration options [pqR-2015-09-14]:
+> Configuration options [pqR-2016-10-24]:
 
     --disable-byte-compiled-packages \
     CC='cc -xc99 -m64' \
@@ -612,9 +612,9 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
     FCLIBS="-lfai -lfai2 -lfsu" \
     LDFLAGS="-L/opt/csw/lib/sparcv9 -L/opt/solarisstudio12.4/lib/sparcv9"
 
-> Works except as noted below with Oracle Solaris Studio 12.4 in a 32-bit build with helper threads disabled and with byte compiling of base and recommended packages.  Tested with "make check-all", with the only failure being in the check of the "mgcv" package, which produced a relocation error involving perl when attempting to do a test using the "parallel" package. The same error occurs with a 32-bit build with helper threads enabled and no byte compiling of base and recommended packages, but this error does not occur with 64-bit builds, or when gcc is used (see below). It is perhaps due to some system configuration problem not related to pqR.
+> Works except as noted below with Oracle Solaris Studio 12.4 in a 32-bit build with helper threads disabled and with byte compiling of base and recommended packages.  Tested with "make check-all", with the only failure being in the check of the "mgcv" package, which produced a relocation error involving perl when attempting to do a test using the "parallel" package. This error does not occur with 64-bit builds, or when gcc is used (see below). It is perhaps due to some system configuration problem not related to pqR.
 
-> Configuration options [pqR-2015-09-14]:
+> Configuration options [pqR-2016-10-24]:
 
     --disable-helper-threads \
     CC='cc -xc99' \
@@ -628,9 +628,9 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
     FCLIBS="-lfai -lfai2 -lfsu" \
     LDFLAGS="-L/opt/csw/lib -L/opt/solarisstudio12.4/lib"
 
-> Works with gcc 4.9.2 and gfortran 4.9.2 in a 32-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Fused multiply-add instructions are disabled, though it's not clear this actually changes anything.  Tested using "make check-all" with no helper threads and with 15 helper threads. 
+> Works with gcc 4.9.2 and gfortran 4.9.2 in a 32-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Fused multiply-add instructions are disabled, though it's not clear this actually changes anything.  Tested using "make check-all" with no helper threads and with 10 helper threads. 
 
-> Configuration options [pqR-2015-09-14]:
+> Configuration options [pqR-2016-10-24]:
 
     --disable-byte-compiled-packages \
     CC='gcc -std=gnu99' \
@@ -643,9 +643,9 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
     FFLAGS='-g -O3 -mcpu=v9 -ffp-contract=off' \
     FCFLAGS='-g -O3 -mcpu=v9 -ffp-contract=off'
 
-> Works with gcc 4.9.2 and gfortran 4.9.2 in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Tested using "make check-all" with 15 helper threads. 
+> Works with gcc 4.9.2 and gfortran 4.9.2 in a 64-bit build with helper threads enabled and without byte compiling of base and recommended packages.  Fused multiply-add instructions are disabled, though it's not clear this actually changes anything.  Tested using "make check-all" with 14 helper threads. 
 
-> Configuration options [pqR-2015-09-14]:
+> Configuration options [pqR-2016-10-24]:
 
     --disable-byte-compiled-packages \
     CC='gcc -std=gnu99 -m64' \
@@ -653,10 +653,10 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
     F77='gfortran -m64' \
     FC='gfortran -m64' \
     OBJC='gcc -m64' \
-    CFLAGS='-g -O2 -mcpu=v9' \
-    CXXFLAGS='-g -O2 -mcpu=v9' \
-    FFLAGS='-g -O3 -mcpu=v9' \
-    FCFLAGS='-g -O3 -mcpu=v9'
+    CFLAGS='-g -O2 -mcpu=v9' -ffp-contract=off \
+    CXXFLAGS='-g -O2 -mcpu=v9' -ffp-contract=off \
+    FFLAGS='-g -O3 -mcpu=v9' -ffp-contract=off \
+    FCFLAGS='-g -O3 -mcpu=v9' -ffp-contract=off
 
 **Oracle Solaris 10, Sun Fire V880 with 8 UltraSPARC-III+ processors (1.2 GHz, 1 core each, 8 cores total), 24 GBytes RAM.**
 
