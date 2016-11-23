@@ -48,6 +48,8 @@ Below are the configuration options for using pqR with OpenBLAS or Atlas (or wha
 
 It is not clear that OpenBLAS is thread safe (even when using only one thread itself), so the BLAS_in_helpers configuration option has been left to default to FALSE.  From testing, it seems that both OpenBLAS and Atlas handle NA, NaN, and Inf properly (though I can not find a documented guarantee of this), so mat_mult_with_BLAS has been set to TRUE.
 
+The OpenBLAS documentation says that multithreaded OpenBLAS should not be combined with other multithreading, and that if OpenMP is used (it is used to implement helper threads), the version of OpenBLAS using OpenMP should be used, not the pthreads version provided by Ubuntu 16.04.  Nevertheless, testing would seem to indicate that it is safe to use OpenBLAS with more than one thread along with helper threads, and that performance is as good as would be expected if the number of OpenBLAS threads plus the number of helper threads is no more than the total number of cores available, overlap between parallel execution in helper threads and parallel operation of BLAS routines being sometimes observed.  But if the total number of threads exceeds the number of cores, performance may degrade.
+
 ## Fedora 24 Linux, 64-bit Intel/AMD
 
 ## Mac OS X / macOS, 64-bit Intel
