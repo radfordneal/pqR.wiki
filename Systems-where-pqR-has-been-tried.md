@@ -233,13 +233,13 @@ Since this processor supports the SSE2 instructions, the compiler option to use 
 
 ### Linux / ARM
 
-On ARM Linux systems, gcc and gfortran appear to be the only options for compilers.  RStudio is not available (unless perhaps it can be installed from source, as at https://github.com/dashaub/ARM-RStudio).
+On ARM Linux systems, gcc and fortran can be used.  Clang may also be available, but problems compiling Rcpp were observed when it was tried on the CuBox system below.  RStudio is not available (unless perhaps it can be installed from source, as at https://github.com/dashaub/ARM-RStudio).
 
 **Debian/Trusty Linux, CuBox-i4Pro with ARMv7 Cortex-A9 i.MX6 processor (1 GHz, 32-bit, 4 cores), 2 GByte RAM.**
 
 > Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with helper threads enabled and without byte compiling of base and recommended packages.  Tested with "make check-all" with no helper threads and with 3 helper threads.
 
-> Configuration options [pqR-2015-09-14]:
+> Configuration options [pqR-2016-10-24]:
 
     --disable-byte-compiled-packages \
     CFLAGS="-g -O2 -march=native -mtune=native" \
@@ -249,7 +249,7 @@ On ARM Linux systems, gcc and gfortran appear to be the only options for compile
 
 > Compiling with gcc 4.8.4 and gfortran 4.8.4, works with helper threads disabled and with byte compiling of base and recommended packages (tested with "make check-all").
 
-> Configuration options [pqR-2015-09-14]:
+> Configuration options [pqR-2016-10-24]:
 
     --disable-helper-threads \
     CFLAGS="-g -O2 -march=native -mtune=native" \
