@@ -259,15 +259,15 @@ On ARM Linux systems, gcc and fortran can be used.  Clang may also be available,
 
 **Rasbian GNU/Linux 7 (wheezy), Raspberry Pi Model B with ARMv6-compatible processor (700 MHz, 32-bit, single core), 512 MBytes RAM.**
 
-Additional software was installed in addition to what comes with Rasbian (the version released 2015-01-31), by running "apt-get install" for gfortran, libreadline-dev, and xorg-dev.
+Additional software was installed in addition to what comes with Rasbian (the version released 2015-01-30), by running "apt-get install" for gfortran, libreadline-dev, and xorg-dev.
 
 Helper threads were disabled, since this system has only a single core, so no benefit would be expected.
 
-When running "make check-all", there are errors (non-fatal, in the pqR version of the test scripts) when "xz" compression is attempted, due to lack of memory (error code 5), and in a test for the Matrix recommended package.  These tests succeed if the size of the system swap file is increased from 100 to 300 MBytes by editing /etc/dphys-swapfile (and then rebooting).
+When running "make check-all", there may be errors (non-fatal, in the pqR version of the test scripts) when "xz" compression is attempted, due to lack of memory (error code 5), and in a test for the Matrix recommended package.  These tests may succeed if the size of the system swap file is increased from 100 to 300 MBytes by editing /etc/dphys-swapfile (and then rebooting).
 
 > Compiling with gcc 4.6.3 and gfortran 4.6.3, works (passes "make check-all", when swap file size increased) with helper threads disabled (but task merging enabled) and without byte compiling of base and recommended packages.
 
-> Configuration options [pqR-2015-07-11]:
+> Configuration options [pqR-2016-10-24]:
 
     --disable-helper-threads \
     --disable-byte-compiled-packages \
