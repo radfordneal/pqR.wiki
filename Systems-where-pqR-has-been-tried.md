@@ -74,6 +74,40 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
+
+**Ubuntu 14.04.5 LTS, Dell Precision T3620 system with Intel E3-1270 v5 processor (3.6 GHz, 64-bit, 4 cores, 2 threads per core, 8 threads total), 32 GBytes RAM.**
+
+Ubuntu 14.04 was pre-installed by Dell, and further software was installed as follows:
+
+    sudo apt install build-essential
+    sudo apt install gfortran
+    sudo apt install default-jre
+    sudo apt install automake
+    sudo apt install texlive-latex-recommended
+    sudo apt install texlive-fonts-recommended
+    sudo apt install texlive-fonts-extra 
+    sudo apt install texinfo
+    sudo apt install libreadline6-dev
+    sudo apt install xorg-dev
+    sudo apt install libbz2-dev
+    sudo apt install liblzma-dev
+    sudo apt install libcairo2-dev
+    sudo apt install libcurl4-openssl-dev
+    sudo apt install tk-dev
+    sudo apt install tk-doc
+
+> Compiled with gcc 4.8.4 and fortran 4.8.4 (which support OpenMP 3.1).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with no helper threads and with 3 helper threads, except that a test for the the 'Matrix' package sometimes hangs up on a call of dev.off() when creating a PNG plot, perhaps only when using a remote X11 connection when system load is high (probably due to some X11 issue unrelated to pqR).
+
+> Configuration options [pqR-2016-10-24]:
+
+    --disable-byte-compiled-packages \
+    --enable-R-shlib \
+    CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
+
+
 **Fedora 24, Zotac ZBOX C1520 nano, Intel i3-4020Y processor (1.5 GHz, 64-bit, 2 cores, each with 2 threads, 4 threads total), 8 GBytes RAM.**
 
 This is a "Haswell" processor, that has fused multiply-add instructions, so the setting of the -ffp-contract option makes a difference.
