@@ -96,7 +96,9 @@ Ubuntu 14.04 was pre-installed by Dell, and further software was installed as fo
     sudo apt install tk-dev
     sudo apt install tk-doc
 
-> Compiled with gcc 4.8.4 and fortran 4.8.4 (which support OpenMP 3.1).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with no helper threads and with 3 helper threads, except that a test for the the 'Matrix' package sometimes hangs up on a call of dev.off() when creating a PNG plot, perhaps only when using a remote X11 connection when system load is high (probably due to some X11 issue unrelated to pqR).
+Compiled with gcc 4.8.4 and gfortran 4.8.4 (which support OpenMP 3.1).  
+
+> Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with no helper threads and with 3 helper threads, except that a test for the the 'Matrix' package sometimes hangs up on a call of dev.off() when creating a PNG plot, perhaps only when using a remote X11 connection when system load is high (probably due to some X11 issue unrelated to pqR).
 
 > Configuration options [pqR-2016-10-24]:
 
@@ -150,76 +152,21 @@ Compiled with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4.
     FFLAGS="-g -O3 -march=native -mtune=native" \
     FCFLAGS="-g -O3 -march=native -mtune=native"
 
-**Ubuntu 12.04.5, system with four AMD Opteron 6348 processors (64-bit, 12 cores each, 48 cores total), 64 GBytes RAM.**
+**CentOS release 6.8, Dell PowerEdge R920 system with 4 E7-8891 v2 processors (3.2 GHz, 64-bit, 10 cores per processor, 2 threads per core, 80 threads total), 256 GBytes RAM.**
 
-Compiled with gcc 4.6.3 (supports OpenMP 3.0) and gfortran 4.6.3.  This processor has fused multiply-add instructions.  Different results are sometimes obtained with gcc/gfortran depending on whether or not the -ffp-contract=off option is used (at least if -O3 is also used).
+Compiled with gcc 4.4.7 and fortran 4.4.7 (which support OpenMP 3.0).
 
-> Works when compiled in the source directory with default values for all configurations options, hence with helper threads enabled and byte compiling of base and recommended packages enabled, and with optimization level set to -O2.  Tested by running "make check-all" with 0 helper threads and with 2 helper threads.
+> Works with helper threads enabled, without byte compiling of base and recommended packages, built as a shared library.  Tested using 'make check-all' with no helper threads and with 9 helper threads.
 
-> Compiling in the source directory is not recommended (all other reports in this page used a separate build directory). Letting all the configuration options default is also not recommended for this system, since somewhat better performance can be obtained by setting some compiler options.  
-
-> Configuration options [pqR-2015-07-11]:
-
-    -- none --
-
-> Works with helper threads enabled and no byte compiling of packages, with -O3 for Fortran compilations.  Tested with "make check-all" when using 0 helper threads, and when using 1 helper threads. Some differences in numerical output are seen with respect to the saved results compared against, and with respect to the other two builds described in this section, presumably due to use of fused multiply-add instructions.
-
-> Configuration options [pqR-2015-07-11]:
-
-    --disable-byte-compiled-packages \
-    CFLAGS="-g -O2 -march=native -mtune=native" \
-    CXXFLAGS="-g -O2 -march=native -mtune=native" \
-    FFLAGS="-g -O3 -march=native -mtune=native" \
-    FCFLAGS="-g -O3 -march=native -mtune=native"
-
-> Works when built as a shared library (as needed for RStudio), with helper threads enabled and no byte compiling of packages, and with -O3 for Fortran compilations.  The -ffpcontract=off option is used to suppress use of fused multiply-add instructions. Tested with "make check-all" when using 0 helper threads, and when using 15 helper threads, which is the maximum that is sensible since pqR allows only 15 outstanding tasks (unless MAX_TASKS is changed in src/extra/helpers/helpers-app.h). Verified as working with RStudio 0.98.1091.
-
-> Configuration options [pqR-2015-07-11]:
+> Configuration options [pqR-2016-10-24]:
 
     --disable-byte-compiled-packages \
     --enable-R-shlib \
-    CFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
-    CXXFLAGS="-g -O2 -march=native -mtune=native -ffp-contract=off" \
-    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
-
-**Ubuntu 12.04.5, Dell Precision T7500 system with Intel X5680 processor (3.33 GHz, 64-bit, 6 cores), 24 GBytes RAM.**
-
-Compiled with gcc 4.6.4 and gfortran 4.6.4, which support OpenMP 3.0.
-
-> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with no helper threads and with 4 helper threads.)
-
-> Configuration options [pqR-2015-07-11]:
-
-    --disable-byte-compiled-packages \
-    CFLAGS="-g -O2 -march=native -mtune=native" \
-    CXXFLAGS="-g -O2 -march=native -mtune=native" \
-    FFLAGS="-g -O3 -march=native -mtune=native" \
-    FCFLAGS="-g -O3 -march=native -mtune=native"
-
-**Red Hat Enterprise Linux Server 6.7, Dell PowerEdge R710 system with two Intel X5680 processors (3.33 GHz, 64-bit, 6 cores each, 12 cores total), 48 GBytes RAM.**
-
-Compiled with gcc 4.4.7 (supports OpenMP 3.0) and gfortran 4.4.7.
-
-> Works with helper threads and without byte compiling of base and recommended packages.  (Tested by running "make check-all" with 0 helper threads and with 5 helper threads.)
-
-> Configuration options [pqR-2015-09-14]:
-
-    --disable-byte-compiled-packages \
-    CFLAGS='-g -O2 -march=native -mtune=native' \
-    CXXFLAGS='-g -O2 -march=native -mtune=native' \
+    CFLAGS='-g -O3 -march=native -mtune=native' \
+    CXXFLAGS='-g -O3 -march=native -mtune=native' \
     FFLAGS='-g -O3 -march=native -mtune=native' \
     FCFLAGS='-g -O3 -march=native -mtune=native'
 
-> Works without helper threads and with byte compiling of base and recommended packages.  (Tested by running "make check-all".)
-
-> Configuration options [pqR-2015-09-14]:
-
-    --disable-helper-threads \
-    CFLAGS='-g -O2 -march=native -mtune=native' \
-    CXXFLAGS='-g -O2 -march=native -mtune=native' \
-    FFLAGS='-g -O3 -march=native -mtune=native' \
-    FCFLAGS='-g -O3 -march=native -mtune=native'
 
 **Ubuntu 12.04.5 LTS, Dell Precision 350 system with Pentium 4 processor (3.06 GHz, 32-bit, single core), 2 GBytes RAM.**
 
@@ -237,6 +184,7 @@ Helper threads were disabled, since this system has only a single core, so no be
     CXXFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
     FFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
     FCFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse'
+
 
 **Ubuntu 12.04.5 LTS, Dell Precision 530 system with two Xeon processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 2 GBytes RAM.**
 
