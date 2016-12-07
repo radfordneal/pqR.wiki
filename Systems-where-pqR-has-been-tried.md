@@ -49,6 +49,8 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
     sudo apt install clang
     sudo apt install libiomp-dev
 
+NOTE: In all these configurations, the time needed for computation of some mathematical functions, such as exp, can vary by a factor of about six in apparently arbitrary (but not random) fashion, as a result of a performance bug in the glibc math libraries that manifests on processors that have AVX instructions.  This may be fixed in the development version of glibc. This is in addition to the well known behaviour in which mathematical functions such as exp and sin may take thousands of times longer to computer for certain apparently normal arguments (which is due to glibc's insistence on absolutely correct rounding).
+
 > Compiled with gcc 5.4.0 and gfortran 5.4.0 (which support OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads. Works with RStudio 1.0.44.
 
 > Configuration options [pqR-2016-10-24]:
