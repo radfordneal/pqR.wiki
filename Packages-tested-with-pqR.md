@@ -6,7 +6,7 @@ A collection of packages that are known to work (at least on a Linux system) wit
 
 These packages pass all checks (including running vignettes) on an Ubuntu 12.04 system with a 64-bit Intel processor, except that a small number of packages can't complete some checks because they need other packages that are not in this repository, and a small number of checks fail for reasons known to be innocuous.  Also, some packages fail unless run in a UTF-8 or Latin-1 locale (not C/POSIX), some packages require software that is not installed by default with Ubuntu 12.04, and some packages may fail if an external URL cannot be found. Finally, some packages need to be installed with R_PARSE_DOTDOT set to FALSE (see help("..") for details).
 
-The repository currently contains 6033 contributed packages, which are in addition to the 14 base packages and 16 recommended packages distributed with pqR.  The names and versions of all the contributed, recommended, and base packages are [listed here](http://pqR-project.org/pkg-list.txt).
+The repository currently contains 6363 contributed packages, which are in addition to the 14 base packages and 16 recommended packages distributed with pqR.  The names and versions of all the contributed, recommended, and base packages are [listed here](http://pqR-project.org/pkg-list.txt).
 
 To use the repository when installing packages, simply include the argument repos="ftp://price.utstat.utoronto.ca" in the call of install.packages.  For example:
 
@@ -14,7 +14,7 @@ To use the repository when installing packages, simply include the argument repo
 
 ### Packages that do not work with pqR
 
-A few packages are known to fail with pqR-2016-10-05 because of incompatibilties of pqR with R-2.15.1. A few more packages do dubious things that don't work in pqR, but that happen to work in R-2.15.1, though it is clear that such things are not intended to work even in R-2.15.1. 
+A few packages are known to fail with pqR-2017-06-09 because of incompatibilties of pqR with R-2.15.1. A few more packages do dubious things that don't work in pqR, but that happen to work in R-2.15.1, though it is clear that such things are not intended to work even in R-2.15.1. 
 
 Of course, a number of packages state that they depend on a version of R later than 2.15.1, which is the latest version that pqR aims to be compatible with. These have not been tested with pqR (though some might work, if their declared dependence is actually unnecessary).
 
