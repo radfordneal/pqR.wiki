@@ -30,7 +30,7 @@ The version of pqR used is noted for each report.  The reports are updated to re
 
 On Intel/AMD Linux systems, pqR would usually be compiled with gcc and gfortran, though on some systems clang can be used instead of gcc (though gfortran is still needed).  Recent versions of gcc and clang support OpenMP, and hence can be used with helper threads enabled.  However, the OpenMP implementation for clang keeps helper threads running even when they are not in use (eg, when the interpreter is waiting for user input), so gcc is recommended for use with helper threads. The proprietary Intel C and Fortran compilers (Intel Parallel Studio XE) can also be used, and support OpenMP.
 
-RStudio can be used with pqR provided it is configured with the --enable-R-shlib option.  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio" (eg, a command such as RSTUDIO_WHICH_R=<build-dir>/bin/R rstudio). The environment variable R_HELPERS may be set to the number of helper threads to use.
+RStudio can be used with pqR provided it is configured with the --enable-R-shlib option, and it is not configured with --enable-compressed-pointers on a 64-bit platform.  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio" (eg, a command such as RSTUDIO_WHICH_R=<build-dir>/bin/R rstudio). The environment variable R_HELPERS may be set to the number of helper threads to use.
 
 Recent Intel and AMD processors have fused multiply-add instructions that can produce results that are rounded differently than the results of separate multiply and add instructions.  Although the results with fused multiply-add instructions will usually be more accurate, rather than less accurate, this introduces an element of non-reproducibility, since two ways of doing what appears to be the same computation may produce different results, and the results with builds on diffferent platforms or with different compilers or compiler options may differ.  Use of these fused instructions is controlled by the -ffp-contract=off (not used) or -ffp-contract=fast (used) options for gcc/gfortran and clang.  Therefore, one some processors, some tests may produce differing output, or even explicit errors, unless the -ffp-contract=off option is included in CFLAGS, FFLAGS, and FCFLAGS.
 
@@ -307,7 +307,7 @@ This system has only one processor core, so one would expect no benefit from usi
 
 ### Mac OS X / Intel
 
-Tests on Macs are for pqR installed from source and run in a terminal window.  The Mac GUI has been reported to work if helper threads are disabled, but will require modifications to work with helper threads.  [RStudio](http://rstudio.com) works, but note that if you haven't installed pqR as your current version of R, you must start RStudio from a terminal window, with a command of the form
+Tests on Macs are for pqR installed from source and run in a terminal window.  The Mac GUI has been reported to work if helper threads are disabled, but will require modifications to work with helper threads.  [RStudio](http://rstudio.com) works, as long as pqR is not configured with --enable-compressed-pointers, but note that if you haven't installed pqR as your current version of R, you must start RStudio from a terminal window, with a command of the form
 
      RSTUDIO_WHICH_R=path-to-pqR-build-directory/bin/R /Applications/RStudio.app/Contents/MacOS/RStudio
 
@@ -691,7 +691,7 @@ Note that installing Tex (step 1 in the instructions) is not essential to build 
 At present, the only way to specify the number of helper threads to use is by setting the R_HELPERS
 environment variable in a console prompt window before starting R.
 
-All builds were tested and work when running R in the console window, with the Windows R Gui, and with RStudio.  To set RStudio to use a pqR installation, you will need to hold down the control key when starting RStudio (it seems that you may have to press control between the two clicks of a double click...), or select Global Options... under the Tools menu once RStudio is running.  To use helper threads with RStudio, you will need to set R_HELPERS in a command prompt window, and then start RStudio the hard way, with something like
+All builds were tested and work when running R in the console window, with the Windows R Gui, and with RStudio (except RStudio will not work if pqR is configured with --enable-compressed-pointers on a 64-bit platform).  To set RStudio to use a pqR installation, you will need to hold down the control key when starting RStudio (it seems that you may have to press control between the two clicks of a double click...), or select Global Options... under the Tools menu once RStudio is running.  To use helper threads with RStudio, you will need to set R_HELPERS in a command prompt window, and then start RStudio the hard way, with something like
 
     set R_HELPERS=1
     "c:\Program Files\RStudio\bin\rstudio"
