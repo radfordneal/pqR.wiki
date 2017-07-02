@@ -691,7 +691,7 @@ Note that installing Tex (step 1 in the instructions) is not essential to build 
 At present, the only way to specify the number of helper threads to use is by setting the R_HELPERS
 environment variable in a console prompt window before starting R.
 
-All builds were tested and work when running R in the console window, with the Windows R Gui, and with RStudio (except RStudio will not work if pqR is configured with --enable-compressed-pointers on a 64-bit platform).  To set RStudio to use a pqR installation, you will need to hold down the control key when starting RStudio (it seems that you may have to press control between the two clicks of a double click...), or select Global Options... under the Tools menu once RStudio is running.  To use helper threads with RStudio, you will need to set R_HELPERS in a command prompt window, and then start RStudio the hard way, with something like
+All builds were tested and work when running R in the console window, with the Windows R Gui, and with RStudio (except RStudio will not work if pqR is configured with --enable-compressed-pointers on a 64-bit platform, it crashes when you try to debug a function).  To set RStudio to use a pqR installation, you will need to hold down the control key when starting RStudio (it seems that you may have to press control between the two clicks of a double click...), or select Global Options... under the Tools menu once RStudio is running.  To use helper threads with RStudio, you will need to set R_HELPERS in a command prompt window, and then start RStudio the hard way, with something like
 
     set R_HELPERS=1
     "c:\Program Files\RStudio\bin\rstudio"
@@ -700,12 +700,28 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 
 **Windows 10 (64-bit), Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 8 GBytes RAM.**
 
-> Works with a 64-bit build with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Works with RStudio 0.99.902.
+> Works with a 64-bit build using uncompressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Works with RStudio 0.99.902.
 
-> Configuration [pqR-2016-10-24, Rtools33 from pqR-project.org/Rtools33.exe]:  
+> Configuration [pqR-2017-06-09, Rtools33 from pqR-project.org/Rtools33.exe]:  
 - Use pqR-win-extras-64  
 - Copy MkRules.dist64 to MkRules.local  
 - Set R_NO_BASE_COMPILE to TRUE
+
+> Works with a 64-bit build using compressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Does not work with RStudio.
+
+> Configuration [pqR-2017-06-09, Rtools33 from pqR-project.org/Rtools33.exe]:  
+- Use pqR-win-extras-64  
+- Copy MkRules.dist64 to MkRules.local  
+- Edit fixed\h\config.h to add #define USE_COMPRESSED_POINTERS 1
+- Set R_NO_BASE_COMPILE to TRUE
+
+> Works with a 64-bit build using uncompressed pointers with attributes stored as auxiliary information, with helper threads enabled, and with byte compiling of included packages.  Tested with "make check-all" with 1 helper thread. Works with RStudio 0.99.902.
+
+> Configuration [pqR-2017-06-09, Rtools33 from pqR-project.org/Rtools33.exe]:  
+- Use pqR-win-extras-64  
+- Copy MkRules.dist64 to MkRules.local  
+- Edit fixed\h\config.h to add #define USE_AUX_FOR_ATTRIB 1
+- Do not set R_NO_BASE_COMPILE (or set it to FALSE)
 
 **Windows 10 (64-bit), Aspire V5-132-2852 laptop with Intel Celeron 1019Y processor (1.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
 
