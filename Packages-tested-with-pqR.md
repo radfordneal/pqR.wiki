@@ -4,7 +4,7 @@ This page reports on R packages that do and do not work with pqR, and describes 
 
 A collection of packages that are known to work (at least on a Linux system) with the current stable release of pqR is available from the ftp://price.utstat.utoronto.ca repository.  The base and recommended packages distributed with pqR are also known to work (they are not included in the repository).  Repositories for some specific versions of pqR can be obtained by appending the release date, as /YYYY-MM-DD, to the URL.
 
-These packages pass all checks (including running vignettes) on an Ubuntu 12.04 system with a 64-bit Intel processor, except that a small number of packages can't complete some checks because they need other packages that are not in this repository, and a small number of checks fail for reasons known to be innocuous.  Also, some packages fail unless run in a UTF-8 or Latin-1 locale (not C/POSIX), some packages require software that is not installed by default with Ubuntu 12.04, and some packages may fail if an external URL cannot be found. Finally, some packages need to be installed with R_PARSE_DOTDOT set to FALSE (see help("..") for details).
+These packages pass all checks (including running vignettes) on an Ubuntu 12.04 system with a 64-bit Intel processor, using uncompressed pointers, except that a small number of packages can't complete some checks because they need other packages that are not in this repository, and a small number of checks fail for reasons known to be innocuous.  Also, some packages fail unless run in a UTF-8 or Latin-1 locale (not C/POSIX), some packages require software that is not installed by default with Ubuntu 12.04, and some packages may fail if an external URL cannot be found. Finally, some packages need to be installed with R_PARSE_DOTDOT set to FALSE (see help("..") for details).
 
 The repository currently contains 6363 contributed packages, which are in addition to the 14 base packages and 16 recommended packages distributed with pqR.  The names and versions of all the contributed, recommended, and base packages are [listed here](http://pqR-project.org/pkg-list.txt).
 
@@ -19,6 +19,8 @@ A few packages are known to fail with pqR-2017-06-09 because of incompatibilties
 Of course, a number of packages state that they depend on a version of R later than 2.15.1, which is the latest version that pqR aims to be compatible with. These have not been tested with pqR (though some might work, if their declared dependence is actually unnecessary).
 
 Below, are some packages that do not work with pqR.  Of course, packages that depend on these packages will also not work with pqR.
+
+Also, Rcpp does not work with pqR if compressed pointers are enabled.
 
 data.table - current version 1.9.6 and earlier versions.
 
