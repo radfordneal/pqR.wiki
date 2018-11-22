@@ -768,7 +768,7 @@ For reliable operation, it is necessary to uninstall the McAfee anti-virus softw
 - Copy MkRules.dist32-sse2 to MkRules.local  
 - Set R_NO_BASE_COMPILE to TRUE
 
-**Windows XP Home Edition SP3 (32-bit), Dell Optiplex GX200 system with Pentium III processor (1 GHz, 32-bit, single core), 1 GByte RAM.**
+<!-- **Windows XP Home Edition SP3 (32-bit), Dell Optiplex GX200 system with Pentium III processor (1 GHz, 32-bit, single core), 1 GByte RAM.**
 
 > Works with a 32-bit build (not using SSE2 instructions, which this processor lacks), with helper threads disabled (as this processor has only one core) but with deferred evaluation for task merging still enabled, and without byte compiling of base and recommended packages.  Passes "make check-all".  Verified to work with RStudio 0.98.1103 (the last version compatible with Windows XP).
 
@@ -777,3 +777,4 @@ For reliable operation, it is necessary to uninstall the McAfee anti-virus softw
 - Copy MkRules.dist32 to MkRules.local
 - Comment out the line "#define R_HELPER_THREADS" in src/gnuwin32/fixed/h/config.h.
 - Set R_NO_BASE_COMPILE to TRUE
+-->
