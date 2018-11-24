@@ -34,7 +34,7 @@ RStudio can be used with pqR provided that pqR is configured with the --enable-R
 
 Recent Intel and AMD processors have fused multiply-add instructions that can produce results that are rounded differently than the results of separate multiply and add instructions.  Although the results with fused multiply-add instructions will usually be more accurate, rather than less accurate, this introduces an element of non-reproducibility, since two ways of doing what appears to be the same computation may produce different results, and the results with builds on diffferent platforms or with different compilers or compiler options may differ.  Accordingly, use of such fused instruction is not recommended.  Whether they are used is controlled by the -ffp-contract=off (not used) or -ffp-contract=fast (used) options for gcc/gfortran and clang.  Therefore, on some processors, some tests may produce differing output, or even explicit errors, unless the -ffp-contract=off option is included in CFLAGS, FFLAGS, and FCFLAGS.
 
-**Ubuntu 16.04.3 LTS, Dell Precision T1600 system with Intel "Sandybridge" E3-1225 processor (3.1 GHz, 64-bit, 4 cores, 4 threads total), 12 GBytes RAM.**
+**Ubuntu 16.04.3 LTS, Dell Precision T1600 system with Intel "Sandy Bridge" E3-1225 processor (3.1 GHz, 64-bit, 4 cores, 4 threads total), 12 GBytes RAM.**
 
 Tests were done on a Lubuntu installation, after installing required software as follows:
 
@@ -228,16 +228,16 @@ On ARM Linux systems, gcc and fortran can be used.  Clang may also be available,
 
 **Debian/Trusty Linux, CuBox-i4Pro with ARMv7 Cortex-A9 i.MX6 processor (1 GHz, 32-bit, 4 cores), 2 GByte RAM.**
 
-> Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with helper threads enabled and without byte compiling of base and recommended packages.  Tested with "make check-all" with no helper threads and with 3 helper threads.
+> Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with helper threads enabled and without byte compiling of base and recommended packages.  Tested with "make check-all" with 3 helper threads.
 
-> Configuration options [pqR-2016-10-24]:
+> Configuration options [pqR-2018-11-18]:
 
-    --disable-byte-compiled-packages \
-    CFLAGS="-g -O2 -march=native -mtune=native" \
-    CXXFLAGS="-g -O2 -march=native -mtune=native" \
-    FFLAGS="-g -O3 -march=native -mtune=native" \
-    FCFLAGS="-g -O3 -march=native -mtune=native"
+   CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+   CXXFLAGS="-g -std=gnu++98 -O3 -march=native -mtune=native -ffp-contract=off"\
+   FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+   FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
+<!--
 > Compiling with gcc 4.8.4 and gfortran 4.8.4, works with helper threads disabled and with byte compiling of base and recommended packages (tested with "make check-all").
 
 > Configuration options [pqR-2016-10-24]:
@@ -247,7 +247,9 @@ On ARM Linux systems, gcc and fortran can be used.  Clang may also be available,
     CXXFLAGS="-g -O2 -march=native -mtune=native" \
     FFLAGS="-g -O3 -march=native -mtune=native" \
     FCFLAGS="-g -O3 -march=native -mtune=native"
+-->
 
+<!--
 **Rasbian GNU/Linux 7 (wheezy), Raspberry Pi Model B with ARMv6-compatible processor (700 MHz, 32-bit, single core), 512 MBytes RAM.**
 
 Additional software was installed in addition to what comes with Rasbian (the version released 2015-01-30), by running "apt-get install" for gfortran, libreadline-dev, and xorg-dev.
@@ -266,6 +268,7 @@ When running "make check-all", there may be errors (non-fatal, in the pqR versio
     CXXFLAGS="-g -O2" \
     FFLAGS="-g -O2" \
     FCFLAGS="-g -O2"
+-->
 
 ### Linux / PowerPC
 
@@ -316,9 +319,7 @@ Tests on Macs are for pqR installed from source and run in a terminal window.  T
 
      RSTUDIO_WHICH_R=path-to-pqR-build-directory/bin/R /Applications/RStudio.app/Contents/MacOS/RStudio
 
-Recent versions of the Apple C compiler, clang, produce a large number of warnings for "expression result unused" when compiling pqR, stemming from use of the expression "(0,(x))" in a macro. This is legal C code, used deliberately to ensure that any inappropriate use of some macros on the left side of an assignment statement will produce an error. These and other spurious warnings can be suppressed with suitable compiler options (see below).
-
-Helper threads cannot be used when building with the Apple-supplied C compiler, since these compilers do not support OpenMP, but other versions of clang and gcc do support OpenMP, and can be used to build pqR with helper threads enabled.  However, the clang implementation of OpenMP keeps helper threads running even when they have nothing to do, so gcc is recommended if helper threads are to be used.
+Helper threads cannot be used when building with the Apple-supplied C compiler, since it does not support OpenMP, but other versions of clang and gcc do support OpenMP, and can be used to build pqR with helper threads enabled.  However, the clang implementation of OpenMP keeps helper threads running even when they have nothing to do, so gcc is recommended if helper threads are to be used.
 
 If you want Java support, you should download the "legacy" Java provided by Apple at https://support.apple.com/kb/dl1572.
 
@@ -334,9 +335,7 @@ The recent tests below were done using Homebrew, so this is recommended.
 Follow the instructions for installing Homebrew at http://brew.sh, and then do the following to install the gfortran and gcc compilers:
 
     brew update
-    brew install gcc --without-multilib
-
-This unfortunately takes a while.  The --without-multilib option is essential in order to get OpenMP to work correctly, which is needed for helper threads, as well as some R packages.
+    brew install gcc
 
 After installing these things, you will be able to build pqR without support for helper threads using Apple's version of clang and gfortran, or to build pqR with helper threads using gcc and gfortran.  To build pqR with helper threads using clang, you will need to install a non-Apple version of clang that supports OpenMP, which can be done by downloading clang for Mac OS from http://llvm.org/releases/download.html and then installing it as follows:
 
@@ -350,6 +349,21 @@ You should then put /opt/clang+llvm-3.9.0-x86_64-apple-darwin/bin in your PATH s
     PATH=$PATH:/opt/clang+llvm-3.9.0-x86_64-apple-darwin/bin
 
 This all assumes that you downloaded version 3.9.0 and want to put it in /opt -- obvious modifications are needed if you get a different version or want to put it elsewhere (but the configuration options below assume you put it in /opt).
+
+**macOS 10.14.1 (Mojave), MacBook Pro 9,2 (13-inch, Mid 2012) with one Intel "Ivy Bridge" Core i5-3210M processor (2.5 GHz, 64-bit, 2 cores, 4 threads total), 4 GBytes RAM**
+
+> Works with gcc 8.2.0 and fortran 8.2.0 from Homebrew, with helper threads enabled, without byte compiling of base and recommended packages. Tested with "R_HELPERS=1 make check-all".  Works with RStudio 1.1.463.
+
+> Configuration options [pqR-2018-11-18]:
+
+  CC="gcc-8" \
+  CXX="g++-8" \
+  FC="gfortran-8" \
+  F77="gfortran-8" \
+  CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector -DNDEBUG" \
+  CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector -fpermissive -std=gnu++98" \
+  FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector" \
+  FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector"
 
 **macOS 10.12.1 (Sierra), Macbook 7,1 (Mid 2010) with one Intel Core 2 Duo processor (2.4 GHz, 64-bit, 2 cores, 2 threads total), 2 GBytes RAM.**
 
