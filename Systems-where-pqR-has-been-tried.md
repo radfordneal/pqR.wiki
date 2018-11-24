@@ -34,7 +34,7 @@ RStudio can be used with pqR provided that pqR is configured with the --enable-R
 
 Recent Intel and AMD processors have fused multiply-add instructions that can produce results that are rounded differently than the results of separate multiply and add instructions.  Although the results with fused multiply-add instructions will usually be more accurate, rather than less accurate, this introduces an element of non-reproducibility, since two ways of doing what appears to be the same computation may produce different results, and the results with builds on diffferent platforms or with different compilers or compiler options may differ.  Accordingly, use of such fused instruction is not recommended.  Whether they are used is controlled by the -ffp-contract=off (not used) or -ffp-contract=fast (used) options for gcc/gfortran and clang.  Therefore, on some processors, some tests may produce differing output, or even explicit errors, unless the -ffp-contract=off option is included in CFLAGS, FFLAGS, and FCFLAGS.
 
-**Ubuntu 16.04.3 LTS, Dell Precision T1600 system with Intel E3-1225 processor (3.1 GHz, 64-bit, 4 cores, 4 threads total), 12 GBytes RAM.**
+**Ubuntu 16.04.3 LTS, Dell Precision T1600 system with Intel "Sandybridge" E3-1225 processor (3.1 GHz, 64-bit, 4 cores, 4 threads total), 12 GBytes RAM.**
 
 Tests were done on a Lubuntu installation, after installing required software as follows:
 
@@ -44,12 +44,13 @@ Tests were done on a Lubuntu installation, after installing required software as
     sudo apt install xorg-dev
     sudo apt install texlive-full
 
-Other Ubuntu flavours may require a different set of installs, as what is already in the base system may differ. To use clang, the following were also installed:
+Other Ubuntu flavours may require a different set of installs, as what is already in the base system may differ. <!-- To use clang, the following were also installed:
 
     sudo apt install clang
-    sudo apt install libiomp-dev
+    sudo apt install libivmp-dev
 
-NOTE: In all these configurations, the time needed for computation of some mathematical functions, such as exp, can vary by a factor of about six in apparently arbitrary (but not random) fashion, as a result of a performance bug in the glibc math libraries that manifests on processors that have AVX instructions.  This may be [fixed](https://sourceware.org/bugzilla/show_bug.cgi?id=20508) in the development version of glibc. This is in addition to the well known glibc behaviour in which mathematical functions such as exp and sin may take thousands of times longer to computer for certain apparently normal arguments (which is due to glibc's insistence on absolutely correct rounding).
+-->
+<!-- NOTE: In all these configurations, the time needed for computation of some mathematical functions, such as exp, can vary by a factor of about six in apparently arbitrary (but not random) fashion, as a result of a performance bug in the glibc math libraries that manifests on processors that have AVX instructions.  This may be [fixed](https://sourceware.org/bugzilla/show_bug.cgi?id=20508) in the development version of glibc. This is in addition to the well known glibc behaviour in which mathematical functions such as exp and sin may take thousands of times longer to computer for certain apparently normal arguments (which is due to glibc's insistence on absolutely correct rounding). -->
 
 > Compiled with gcc 5.4.0 and gfortran 5.4.0 (which support OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads. Works with Studio 1.1.463.
 
