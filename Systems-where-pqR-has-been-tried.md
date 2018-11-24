@@ -2,7 +2,7 @@ This page contains reports on which systems pqR has been tested on, including co
 
 All the configurations below use the BLAS and LAPACK routines supplied with pqR. See [here](Using-an-external-BLAS-or-LAPACK-library-with-pqR) for information on configurations using external BLAS or LAPACK libraries.
 
-Failures of checks due to Latex or related software not being installed are ignored. (But pqR does pass these checks on systems with the appropriate software.) Similarly, some systems did not have Tcl/Tk installed, but failure due to this is not noted below.  (Tcl/Tk does work with pqR on system where it is installed.) Note that it is normal to get some test output that indicates differences from the saved output being compared against, as long as it is not marked with "ERROR" or "FAILURE".  This may be due, for example, to differing accuracy of mathematical functions such as exp or cos.
+Failures of checks due to Latex or related software not being installed are ignored. (But pqR does pass these checks on systems with the appropriate software.) Similarly, some systems did not have Tcl/Tk installed, but failure due to this is not noted below.  (Tcl/Tk does work with pqR on system where it is installed.) Note that it is normal to get some test output that indicates differences from the saved output being compared against, as long as it is not marked with "ERROR" or "FAILURE".  This may be due, for example, to differing accuracy of mathematical functions such as exp or cos, or to slight changes in wording of error messages.
 
 See the pqR installation instructions ([Linux/Unix/Mac](http://pqR-project.org/INSTALL.txt) or [Windows](http://pqR-project.org/INSTALL-win.txt)) and pqR's [R-admin manual](http://pqR-project.org/R-admin.html) for information on configuration of pqR. Note that many combinations of configuration options are possible, not all of which have been tested on every system, but any combinations that are known not to work are noted.
 
@@ -34,7 +34,7 @@ RStudio can be used with pqR provided that pqR is configured with the --enable-R
 
 Recent Intel and AMD processors have fused multiply-add instructions that can produce results that are rounded differently than the results of separate multiply and add instructions.  Although the results with fused multiply-add instructions will usually be more accurate, rather than less accurate, this introduces an element of non-reproducibility, since two ways of doing what appears to be the same computation may produce different results, and the results with builds on diffferent platforms or with different compilers or compiler options may differ.  Accordingly, use of such fused instruction is not recommended.  Whether they are used is controlled by the -ffp-contract=off (not used) or -ffp-contract=fast (used) options for gcc/gfortran and clang.  Therefore, on some processors, some tests may produce differing output, or even explicit errors, unless the -ffp-contract=off option is included in CFLAGS, FFLAGS, and FCFLAGS.
 
-**Ubuntu 16.04.1 LTS, Dell Precision T1600 system with Intel E3-1225 processor (3.1 GHz, 64-bit, 4 cores, 4 threads total), 12 GBytes RAM.**
+**Ubuntu 16.04.3 LTS, Dell Precision T1600 system with Intel E3-1225 processor (3.1 GHz, 64-bit, 4 cores, 4 threads total), 12 GBytes RAM.**
 
 Tests were done on a Lubuntu installation, after installing required software as follows:
 
@@ -51,17 +51,17 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
 
 NOTE: In all these configurations, the time needed for computation of some mathematical functions, such as exp, can vary by a factor of about six in apparently arbitrary (but not random) fashion, as a result of a performance bug in the glibc math libraries that manifests on processors that have AVX instructions.  This may be [fixed](https://sourceware.org/bugzilla/show_bug.cgi?id=20508) in the development version of glibc. This is in addition to the well known glibc behaviour in which mathematical functions such as exp and sin may take thousands of times longer to computer for certain apparently normal arguments (which is due to glibc's insistence on absolutely correct rounding).
 
-> Compiled with gcc 5.4.0 and gfortran 5.4.0 (which support OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads. Works with RStudio 1.0.44.
+> Compiled with gcc 5.4.0 and gfortran 5.4.0 (which support OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads. Works with Studio 1.1.463.
 
-> Configuration options [pqR-2016-10-24]:
+> Configuration options [pqR-2018-11-18]:
 
-    --disable-byte-compiled-packages \
     --enable-R-shlib \
     CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
+<!---
 > Compiled with clang 3.8.0 (which supports OpenMP 3.1) and gfortran 5.4.0 (which supports OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads.  Works with RStudio 1.0.44.  Unfortunately, with the clang OpenMP implementation, helper threads consume CPU time even when they have nothing to do.
 
 > Configuration options [pqR-2016-10-24]:
@@ -75,7 +75,7 @@ NOTE: In all these configurations, the time needed for computation of some mathe
     CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
-
+-->
 
 **Ubuntu 14.04.5 LTS, Dell Precision T3620 system with Intel E3-1270 v5 processor (3.6 GHz, 64-bit, 4 cores, 2 threads per core, 8 threads total), 32 GBytes RAM.**
 
