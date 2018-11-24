@@ -23,4 +23,4 @@ Some packages do not work with pqR for deep reasons.  Of these, data.table is th
 
 Rcpp does not work with pqR if compressed pointers are enabled. The version (rather old) in the pqR repository does work if uncompressed pointers are used (the default).
 
-For some packages with small, easily-fixable incompatibilities, the pqR repository has a new version with the necessary fixes, which do not alter functionality.  The version number is altered by appending -909 to recognize the changes. These modifications to these packages can be seen in [this repository](https://github.com/radfordneal/R-package-mods).
+For some packages with small, easily-fixable incompatibilities, the pqR repository has a new version with the necessary fixes, which do not alter functionality.  The version number is altered by appending -909 to recognize the changes. The modifications to these packages can be seen in [this repository](https://github.com/radfordneal/R-package-mods).
