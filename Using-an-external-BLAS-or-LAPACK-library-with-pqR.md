@@ -12,7 +12,7 @@ Another issue is whether the BLAS routines correctly propagate NA, NaN, and Inf 
 
 When an advanced BLAS is used, it would typically be faster (at least for large matrices) to use the BLAS routines rather than the C routines for %\*%. However, they might not correctly handle NA, NaN, and Inf.  The default when the `--with-blas` configuration option is used is to use the BLAS routines for %\*% only for large matrix-matrix multiplies (neither operand being a vector), and only if a preliminary check shows that the matrices do not contain NA or NaN values.  To change this to use always use the BLAS, the `mat_mult_with_BLAS=TRUE` option can be used with "configure".  See `help("%*%")` for more details on this option.
 
-## Ubuntu 16.04 Linux, 64-bit Intel/AMD
+## Ubuntu 14.04, 16.04, or 18.04 Linux, 64-bit Intel/AMD
 
 On an Ubuntu Linux 64-bit Intel/AMD system, one can easily install three BLAS libraries:
 
@@ -31,6 +31,10 @@ These libraries can be installed with the following commands:
 To select which one will be used, issue the following command and then make a selection:
 
     sudo update-alternatives --config libblas.so.3
+
+or possibly the following may be needed instead:
+
+    sudo update-alternatives --config libblas.so-x86_64-linux-gnu
 
 Below are the configuration options for using pqR with OpenBLAS or Atlas (or whatever other alternative BLAS has been selected) on an example of a 64-bit Ubuntu 16.04 system using gcc (clang can be used similarly).  See also the corresponding section in [systems where pqR has been tried](Systems-where-pqR-has-been-tried).
 
