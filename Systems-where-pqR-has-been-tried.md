@@ -356,14 +356,14 @@ This all assumes that you downloaded version 3.9.0 and want to put it in /opt --
 
 > Configuration options [pqR-2018-11-18]:
 
-  CC="gcc-8" \
-  CXX="g++-8" \
-  FC="gfortran-8" \
-  F77="gfortran-8" \
-  CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector -DNDEBUG" \
-  CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector -fpermissive -std=gnu++98" \
-  FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector" \
-  FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector"
+    CC="gcc-8" \
+    CXX="g++-8" \
+    FC="gfortran-8" \
+    F77="gfortran-8" \
+    CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector -DNDEBUG" \
+    CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector -fpermissive -std=gnu++98" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector"
 
 **macOS 10.12.1 (Sierra), Macbook 7,1 (Mid 2010) with one Intel Core 2 Duo processor (2.4 GHz, 64-bit, 2 cores, 2 threads total), 2 GBytes RAM.**
 
