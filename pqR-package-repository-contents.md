@@ -1,5 +1,7 @@
 By using ftp://price.utstat.utoronto.ca as your repository for install.packages, you will get packages tested as working (on Linux) with the current stable version of pqR.  Adding /YYYY-MM-DD to the URL will get you packages tested as working with version pqR-YYYY-MM-DD.  Note that the packages in this repository are in addition to the base and recommended packages that are distributed as part of the pqR release, which you do not need to install.
 
+As of pqR-2018-11-18, the default for install.packages is to use this repository, with CRAN being used for packages not available here.  If a package is available both here at CRAN, the version here will be used even if the CRAN version is newer.
+
 Note that in pqR-2016-09-14 and later versions, it may be desirable to set the environment variable R_PARSE_DOTDOT to FALSE when installing (and checking) old packages, which won't use the new .. operator, and might perhaps have .. in the middle of a name.
 
-The repository currently contains 6365 contributed packages, which are in addition to the 14 base packages and 16 recommended packages distributed with pqR.  The names and versions of the contributed packages are [listed here](http://pqR-project.org/pkg-list.txt).
+The repository currently contains 6324 contributed packages, which are in addition to the 14 base packages and 16 recommended packages distributed with pqR.  The names and versions of the contributed packages are [listed here](http://pqR-project.org/pkg-list.txt).
