@@ -56,7 +56,7 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
 <!-- NOTE: In all these configurations, the time needed for computation of some mathematical functions, such as exp, can vary by a factor of about six in apparently arbitrary (but not random) fashion, as a result of a performance bug in the glibc math libraries that manifests on processors that have AVX instructions.  This may be [fixed](https://sourceware.org/bugzilla/show_bug.cgi?id=20508) in the development version of glibc. This is in addition to the well known glibc behaviour in which mathematical functions such as exp and sin may take thousands of times longer to computer for certain apparently normal arguments (which is due to glibc's insistence on absolutely correct rounding). 
 -->
 
-> Compiled with gcc 5.4.0 and gfortran 5.4.0 (which support OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads. Works with Studio 1.1.463.
+> Compiled with gcc 5.4.0 and gfortran 5.4.0 (which support OpenMP 4.0).  Configured with uncompressed pointers, with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads. Works with Studio 1.1.463.
 
 > Configuration options [pqR-2018-11-18]:
 
@@ -228,7 +228,7 @@ On ARM Linux systems, gcc and fortran can be used.  Clang may also be available,
 
 **Debian/Trusty Linux, CuBox-i4Pro with ARMv7 Cortex-A9 i.MX6 processor (1 GHz, 32-bit, 4 cores), 2 GByte RAM.**
 
-> Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with helper threads enabled and without byte compiling of base and recommended packages.  Tested with "make check-all" with 3 helper threads.
+> Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with uncompressed pointers, with helper threads enabled, without byte compiling of base and recommended packages.  Tested with "make check-all" with 3 helper threads.
 
 > Configuration options [pqR-2018-11-18]:
 
@@ -352,7 +352,7 @@ This all assumes that you downloaded version 3.9.0 and want to put it in /opt --
 
 **macOS 10.14.1 (Mojave), MacBook Pro 9,2 (13-inch, Mid 2012) with one Intel "Ivy Bridge" Core i5-3210M processor (2.5 GHz, 64-bit, 2 cores, 4 threads total), 4 GBytes RAM**
 
-> Works with gcc 8.2.0 and fortran 8.2.0 from Homebrew, with helper threads enabled, without byte compiling of base and recommended packages. Tested with "R_HELPERS=1 make check-all".  Works with RStudio 1.1.463.
+> Works with gcc 8.2.0 and fortran 8.2.0 from Homebrew, with uncompressed pointers, with helper threads enabled, without byte compiling of base and recommended packages. Tested with "R_HELPERS=1 make check-all".  Works with RStudio 1.1.463.
 
 > Configuration options [pqR-2018-11-18]:
 
@@ -367,7 +367,7 @@ This all assumes that you downloaded version 3.9.0 and want to put it in /opt --
 
 **Mac OS X 10.11.6 (El Capitan), Mac mini 3,1 (Early 2009) with one Intel "Penryn" Core 2 Duo (P7350) processor (2.0 GHz, 64-bit, 2 cores, 2 threads), 4 GBytes RAM.**
 
-> Works with gcc 8.2.0 and fortran 8.2.0 from Homebrew, with helper threads enabled, without byte compiling of base and recommended packages. Tested with "R_HELPERS=1 make check-all".  Works with RStudio 1.1.463.
+> Works with gcc 8.2.0 and fortran 8.2.0 from Homebrew, with uncompressed pointers, with helper threads enabled, without byte compiling of base and recommended packages. Tested with "R_HELPERS=1 make check-all".  Works with RStudio 1.1.463.
 
 > Configuration options [pqR-2018-11-18]:
 
