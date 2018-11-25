@@ -715,17 +715,17 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 > Works with a 64-bit build using uncompressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Works with Studio 1.1.463.
 
 > Configuration [pqR-2018-11-18, Rtools33 from pqR-project.org/Rtools33.exe]:  
-- Use pqR-win-extras-64  
-- Copy MkRules.dist64 to MkRules.local  
+    - Use pqR-win-extras-64  
+    - Copy MkRules.dist64 to MkRules.local  
 
 <!---
 > Works with a 64-bit build using compressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Does not work with RStudio.
 
 > Configuration [pqR-2017-06-09, Rtools33 from pqR-project.org/Rtools33.exe]:  
-- Use pqR-win-extras-64  
-- Copy MkRules.dist64 to MkRules.local  
-- Edit fixed\h\config.h to add #define USE_COMPRESSED_POINTERS 1
-- Set R_NO_BASE_COMPILE to TRUE
+    - Use pqR-win-extras-64  
+    - Copy MkRules.dist64 to MkRules.local  
+    - Edit fixed\h\config.h to add #define USE_COMPRESSED_POINTERS 1
+    - Set R_NO_BASE_COMPILE to TRUE
 
 > Works with a 64-bit build using uncompressed pointers with attributes stored as auxiliary information, with helper threads enabled, and with byte compiling of included packages.  Tested with "make check-all" with 1 helper thread. Works with RStudio 0.99.902.
 
