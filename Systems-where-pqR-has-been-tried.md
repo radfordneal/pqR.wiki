@@ -365,6 +365,23 @@ This all assumes that you downloaded version 3.9.0 and want to put it in /opt --
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector" \
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector"
 
+**Mac OS X 10.11.6 (El Capitan), Mac mini 3,1 (Early 2009) with one Intel "Penryn" Core 2 Duo (P7350) processor (2.0 GHz, 64-bit, 2 cores, 2 threads), 4 GBytes RAM.**
+
+> Works with gcc 8.2.0 and fortran 8.2.0 from Homebrew, with helper threads enabled, without byte compiling of base and recommended packages. Tested with "R_HELPERS=1 make check-all".  Works with RStudio 1.1.463.
+
+> Configuration options [pqR-2018-11-18]:
+
+    CC="gcc-8" \
+    CXX="g++-8" \
+    FC="gfortran-8" \
+    F77="gfortran-8" \
+    CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector -DNDEBUG" \
+    CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector -fpermissive -std=gnu++98" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector" \
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector"
+
+<!--
+
 **macOS 10.12.1 (Sierra), Macbook 7,1 (Mid 2010) with one Intel Core 2 Duo processor (2.4 GHz, 64-bit, 2 cores, 2 threads total), 2 GBytes RAM.**
 
 Note: In the configurations below, the -ffp-contract=off option is used to disable use of fused multiply-add instructions, but this probably makes no difference with this processor.
@@ -608,6 +625,8 @@ Apple's Xcode 3.2.6 and XQuartz 2.3.6 were used (the old X11 that comes with Sno
     CXXFLAGS="-g -O2 -mtune=native -mfpmath=sse" \
     FFLAGS="-g -O3 -mtune=native -mfpmath=sse" \
     FCFLAGS="-g -O3 -mtune=native -mfpmath=sse"
+
+-->
 
 ### Solaris / SPARC
 
