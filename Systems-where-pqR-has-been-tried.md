@@ -88,6 +88,15 @@ For this build, gcc 8.2.0 was installed with
 
     sudo apt-get install gcc-8 gfortran-8
 
+Other software also needs to be installed, such as below:
+
+    sudo apt install build-essential
+    sudo apt install libreadline-dev
+    sudo apt install xorg-dev
+    sudo apt install texlive-full
+
+Exactly what needs to be installed may vary with the flavour of distribution.
+
 > Works using gcc-8 with uncompressed pointers, with helper threads enabled, and without byte compiling of packages. Use of the fused multiply-add instructions of this processor is disabled by -ffp-contract=off. This configuration does not built it as a shared library, so it cannot be used with studio, but is slightly faster than shared library builds. Tested with "make check-all" using 3 helper threads and using no helper threads.
 
 > Configuration options [pqR-2018-11-18]:
