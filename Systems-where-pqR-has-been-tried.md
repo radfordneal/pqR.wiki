@@ -696,9 +696,9 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
 
 ### Microsoft Windows / Intel
 
-pqR has been tested and works on Microsoft Windows XP, 7, 8, 8.1, and 10 (it probably works with Windows Vista too). All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt).  
+pqR has been tested and works on Microsoft Windows 7 and 10. All reports below are for builds using the compilers in the Rtools package as described in the [installation instructions](http://pqR-project.org/INSTALL-win.txt).  
 
-Note that installing Tex (step 1 in the instructions) is not essential to build pqR, though omitting this step will lead to the obvious failures to make some manuals. If you've downloaded the latest version of miktex, the r-devel post [here](https://stat.ethz.ch/pipermail/r-devel/2015-October/071915.html) may be helpful (but it hasn't been tested with pqR).
+Note that installing Tex (step 1 in the instructions) is not essential to build pqR, though omitting this step will lead to the obvious failures to make some manuals.
 
 At present, the only way to specify the number of helper threads to use is by setting the R_HELPERS
 environment variable in a console prompt window before starting R.
@@ -714,11 +714,11 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 
 > Works with a 64-bit build using uncompressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Works with RStudio 0.99.902.
 
-> Configuration [pqR-2017-06-09, Rtools33 from pqR-project.org/Rtools33.exe]:  
+> Configuration [pqR-2018-11-18, Rtools33 from pqR-project.org/Rtools33.exe]:  
 - Use pqR-win-extras-64  
 - Copy MkRules.dist64 to MkRules.local  
-- Set R_NO_BASE_COMPILE to TRUE
 
+<!---
 > Works with a 64-bit build using compressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Does not work with RStudio.
 
 > Configuration [pqR-2017-06-09, Rtools33 from pqR-project.org/Rtools33.exe]:  
@@ -734,6 +734,7 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 - Copy MkRules.dist64 to MkRules.local  
 - Edit fixed\h\config.h to add #define USE_AUX_FOR_ATTRIB 1
 - Do not set R_NO_BASE_COMPILE (or set it to FALSE)
+-->
 
 **Windows 10 (64-bit), Aspire V5-132-2852 laptop with Intel Celeron 1019Y processor (1.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
 
@@ -743,33 +744,6 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 - Use pqR-win-extras-64  
 - Copy MkRules.dist64 to MkRules.local  
 - Set R_NO_BASE_COMPILE to TRUE
-
-**Windows 8.1 (64-bit), Aspire V5-132-2852 laptop with Intel Celeron 1019Y processor (1.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
-
-For reliable operation, it is necessary to uninstall the McAfee anti-virus software that comes pre-installed on this machine. 
-
-> Works with a 64-bit build with helper threads enabled, with no byte compiling of base and recommended packages. Passes make check-all with 0 helper threads and with 1 helper thread.  Verified to work with RStudio 0.99.484.
-
-> Configuration [pqR-2015-09-14, Rtools33 from pqR-project.org/Rtools33.exe]:  
-- Use pqR-win-extras-64  
-- Copy MkRules.dist64 to MkRules.local  
-- Set R_NO_BASE_COMPILE to TRUE
-
-**Windows 8 (64-bit), Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
-
-> Works with a 64-bit build with helper threads enabled, and with no byte compiling of base and recommended packages.  Tested with "make check-all" with 0 helper threads and with 1 helper thread.  Works with RStudio 0.99.467.
-
-> Configuration [pqR-2015-09-14, Rtools215]:  
-- Use pqR-win-extras-64  
-- Copy MkRules.dist64 to MkRules.local  
-- Set R_NO_BASE_COMPILE to TRUE
-
-> Works with a 32-bit build (using SSE2 instructions) with helper threads enabled, and with byte compiling of base and recommended packages.  Tested with "make check-all" with 0 helper threads and with 1 helper thread.  Works with RStudio 0.99.467.
-
-> Configuration [pqR-2015-09-14, Rtools215]:  
-- Use pqR-win-extras-32  
-- Copy MkRules.dist32-sse2 to MkRules.local  
-- Do not set R_NO_BASE_COMPILE
 
 **Windows 7 Professional (32-bit), Dell Precision T1600 with an Intel Xeon E31225 processor (3.1 GHz, 64-bit (but used in 32-bit mode), 4 cores), 12 GBytes RAM (3.16 GBytes usable in 32-bit mode).**
 
