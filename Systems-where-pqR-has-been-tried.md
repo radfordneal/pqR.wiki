@@ -710,9 +710,9 @@ All builds were tested and work when running R in the console window, with the W
 
 NOTES: It may be necessary to disable or uninstall any anti-virus programs or similar malware that may be installed in order for building pqR to work reliably (such programs may, for example, open files created during the build, causing errors when the build process later attempts to modify these files, but is not allowed to do so because another process has them open). Performance on Windows systems may be subject to large randomly-timed degradations when Windows security and updating processes decide to run automatically, appropriating a substantial fraction of CPU and other resources. Errors from failure of internet accesses in "make check" may result if you have the Windows firewall enabled.
 
-**Windows 10 (64-bit), Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 8 GBytes RAM.**
+**Windows 10 (64-bit), Gateway SX2185 system with AMD E1-2500 "Jaguar" processor (1.4 GHz, 64-bit, 2 cores), 8 GBytes RAM.**
 
-> Works with a 64-bit build using uncompressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Works with RStudio 0.99.902.
+> Works with a 64-bit build using uncompressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Works with Studio 1.1.463.
 
 > Configuration [pqR-2018-11-18, Rtools33 from pqR-project.org/Rtools33.exe]:  
 - Use pqR-win-extras-64  
@@ -736,15 +736,7 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 - Do not set R_NO_BASE_COMPILE (or set it to FALSE)
 -->
 
-**Windows 10 (64-bit), Aspire V5-132-2852 laptop with Intel Celeron 1019Y processor (1.0 GHz, 64-bit, 2 cores), 2 GBytes RAM.**
-
-> Works with a 64-bit build with helper threads enabled, with no byte compiling of base and recommended packages, except that make check-all fails in the no-segfault test, for reasons that appear to have nothing to do with pqR or Windows 10, as described inf [pqR issue #29](https://github.com/radfordneal/pqR/issues/29). After applying the patch found there, it passes make check-all with 0 helper threads and with 1 helper thread.  Verified to work with RStudio 0.99.484.
-
-> Configuration [pqR-2015-09-14, Rtools33 from pqR-project.org/Rtools33.exe]:  
-- Use pqR-win-extras-64  
-- Copy MkRules.dist64 to MkRules.local  
-- Set R_NO_BASE_COMPILE to TRUE
-
+<--
 **Windows 7 Professional (32-bit), Dell Precision T1600 with an Intel Xeon E31225 processor (3.1 GHz, 64-bit (but used in 32-bit mode), 4 cores), 12 GBytes RAM (3.16 GBytes usable in 32-bit mode).**
 
 > Works with a 32-bit build (using SSE2 instructions) with helper threads enabled, and without byte compiling of base and recommended packages.  Tested with "make check-all" with 0 helper threads and with 3 helper threads.  Works with RStudio 0.99.473.
@@ -752,15 +744,5 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 > Configuration [pqR-2015-09-14, Rtools215]:  
 - Use pqR-win-extras-32  
 - Copy MkRules.dist32-sse2 to MkRules.local  
-- Set R_NO_BASE_COMPILE to TRUE
-
-<!-- **Windows XP Home Edition SP3 (32-bit), Dell Optiplex GX200 system with Pentium III processor (1 GHz, 32-bit, single core), 1 GByte RAM.**
-
-> Works with a 32-bit build (not using SSE2 instructions, which this processor lacks), with helper threads disabled (as this processor has only one core) but with deferred evaluation for task merging still enabled, and without byte compiling of base and recommended packages.  Passes "make check-all".  Verified to work with RStudio 0.98.1103 (the last version compatible with Windows XP).
-
-> Configuration [pqR-2015-09-14, Rtools33 from pqR-project.org/Rtools33.exe]:
-- Use pqR-win-extras32
-- Copy MkRules.dist32 to MkRules.local
-- Comment out the line "#define R_HELPER_THREADS" in src/gnuwin32/fixed/h/config.h.
 - Set R_NO_BASE_COMPILE to TRUE
 -->
