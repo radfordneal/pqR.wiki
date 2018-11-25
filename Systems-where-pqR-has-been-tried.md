@@ -232,10 +232,10 @@ On ARM Linux systems, gcc and fortran can be used.  Clang may also be available,
 
 > Configuration options [pqR-2018-11-18]:
 
-   CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-   CXXFLAGS="-g -std=gnu++98 -O3 -march=native -mtune=native -ffp-contract=off"\
-   FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-   FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
+    CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    CXXFLAGS="-g -std=gnu++98 -O3 -march=native -mtune=native -ffp-contract=off"\
+    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
+    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 
 <!--
 > Compiling with gcc 4.8.4 and gfortran 4.8.4, works with helper threads disabled and with byte compiling of base and recommended packages (tested with "make check-all").
