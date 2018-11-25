@@ -84,7 +84,11 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
 
 **Ubuntu 18.04 LTS, Dell Precision T3620 system with Intel "Skylake" E3-1270 v5 processor (3.6 GHz, 64-bit, 4 cores, 2 threads per core, 8 threads total), 32 GBytes RAM.**
 
-> Works with uncompressed pointers, with helper threads enabled, and without byte compiling of packages. Use of the fused multiply-add instructions of this processor is disabled by -ffp-contract=off. This configuration does not built it as a shared library, so it cannot be used with studio, but is slightly faster than when built as a shared library. Tested with "make check-all" using 3 helper threads and using no helper threads.
+For this build, gcc 8.2.0 was installed with 
+
+    sudo apt-get install gcc-8 gfortran-8
+
+> Works using gcc-8 with uncompressed pointers, with helper threads enabled, and without byte compiling of packages. Use of the fused multiply-add instructions of this processor is disabled by -ffp-contract=off. This configuration does not built it as a shared library, so it cannot be used with studio, but is slightly faster than shared library builds. Tested with "make check-all" using 3 helper threads and using no helper threads.
 
 > Configuration options [pqR-2018-11-18]:
 
