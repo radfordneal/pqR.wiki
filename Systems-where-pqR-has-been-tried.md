@@ -730,10 +730,10 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 > Works with a 64-bit build using uncompressed pointers with attributes stored as auxiliary information, with helper threads enabled, and with byte compiling of included packages.  Tested with "make check-all" with 1 helper thread. Works with RStudio 0.99.902.
 
 > Configuration [pqR-2017-06-09, Rtools33 from pqR-project.org/Rtools33.exe]:  
-- Use pqR-win-extras-64  
-- Copy MkRules.dist64 to MkRules.local  
-- Edit fixed\h\config.h to add #define USE_AUX_FOR_ATTRIB 1
-- Do not set R_NO_BASE_COMPILE (or set it to FALSE)
+    - Use pqR-win-extras-64  
+    - Copy MkRules.dist64 to MkRules.local  
+    - Edit fixed\h\config.h to add #define USE_AUX_FOR_ATTRIB 1
+    - Do not set R_NO_BASE_COMPILE (or set it to FALSE)
 -->
 
 <!--
