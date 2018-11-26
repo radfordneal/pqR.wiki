@@ -737,13 +737,11 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
     - Do not set R_NO_BASE_COMPILE (or set it to FALSE)
 -->
 
-<!--
-**Windows 7 Professional (32-bit), Dell Precision T1600 with an Intel Xeon E31225 processor (3.1 GHz, 64-bit (but used in 32-bit mode), 4 cores), 12 GBytes RAM (3.16 GBytes usable in 32-bit mode).**
+**Windows 10 Professional (32-bit), Dell Precision T1600 with an Intel Xeon E31225 "Sandy Bridge" processor (3.1 GHz, 64-bit (but used in 32-bit mode), 4 cores), 12 GBytes RAM (3.16 GBytes usable in 32-bit mode).**
 
-> Works with a 32-bit build (using SSE2 instructions) with helper threads enabled, and without byte compiling of base and recommended packages.  Tested with "make check-all" with 0 helper threads and with 3 helper threads.  Works with RStudio 0.99.473.
+> Works with a 32-bit build with uncompressed pointers, with helper threads enabled, and without byte compiling of base and recommended packages.  Tested with "make check" with 0 helper threads and "make check-all" with 3 helper threads.  Works with Studio 1.1.463.
 
-> Configuration [pqR-2015-09-14, Rtools215]:  
-- Use pqR-win-extras-32  
-- Copy MkRules.dist32-sse2 to MkRules.local  
-- Set R_NO_BASE_COMPILE to TRUE
--->
+> Configuration [pqR-2018-11-18, Rtools33 from pqR-project.org/Rtools33.exe]:
+  
+    - Use pqR-win-extras-32  
+    - Copy MkRules.dist32 to MkRules.local  
