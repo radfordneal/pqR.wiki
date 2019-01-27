@@ -15,7 +15,7 @@ This repository is used by default when installing packages, with CRAN being loo
 
 ### Packages that do not work with pqR
 
-A few packages are known to fail with pqR-2018-11-18 because of incompatibilties of pqR with R-2.15.1. A few more packages do dubious things that don't work in pqR, but that happen to work in R-2.15.1, though it is clear that such things are not intended to work even in R-2.15.1. 
+A few packages are known to fail with pqR-2019-01-25 because of incompatibilties of pqR with R-2.15.1. A few more packages do dubious things that don't work in pqR, but that happen to work in R-2.15.1, though it is clear that such things are not intended to work even in R-2.15.1. 
 
 A number of packages state that they depend on a version of R later than 2.15.1, which is the latest version that pqR aims to be compatible with, though pqR has many features of later R Core releases as well. Most of these have not been tested with pqR (though some might work, if their declared dependence is actually unnecessary).
 
