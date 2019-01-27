@@ -6,7 +6,7 @@ A collection of packages that are known to work (at least on a Linux system) wit
 
 These packages pass all checks (including running vignettes) on an Ubuntu 18.04 system with a 64-bit Intel processor, using uncompressed pointers, except that a small number of packages can't complete some checks because they need other packages that are not in this repository, and a small number of checks fail for apparently innocuous reasons.  Also, some packages fail unless run in a UTF-8 or Latin-1 locale (not C/POSIX), some packages require software that is not installed by default with Ubuntu 18.04, and some packages may fail if an external URL cannot be found. A few packages need to be installed with R_PARSE_DOTDOT set to FALSE (see help("..") for details).  Finally, gcc 4.8.5 is used as the C and C++ compiler.  Later versions of gcc work find for most packages (and for pqR itself), but a few of the packages in the repository fail with newer versions of gcc.
 
-The repository currently contains 6324 contributed packages, which are in addition to the 14 base packages and 16 recommended packages distributed with pqR.  The names and versions of the contributed packages are [listed here](http://pqR-project.org/pkg-list.txt).
+The repository currently contains 6319 contributed packages, which are in addition to the 14 base packages and 16 recommended packages distributed with pqR.  The names and versions of the contributed packages are [listed here](http://pqR-project.org/pkg-list.txt).
 
 This repository is used by default when installing packages, with CRAN being looked at only if the package is not in this repository.  One can install from only this repository using the argument repos="ftp://price.utstat.utoronto.ca" in the call of install.packages.  For example:
 
