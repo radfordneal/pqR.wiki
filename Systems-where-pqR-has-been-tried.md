@@ -169,7 +169,7 @@ Compiled with gcc 4.4.7 and fortran 4.4.7 (which support OpenMP 3.0).
     FFLAGS='-g -O3 -march=native -mtune=native' \
     FCFLAGS='-g -O3 -march=native -mtune=native'
 
-**Ubuntu 14.04.5 LTS, Dell Precision 530 system with two Xeon processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 1 GByte RAM.**
+**Ubuntu 14.04.5 LTS, Dell Precision 530 system with two Xeon (Foster) processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 1 GByte RAM.**
 
 Compiled with gcc 4.8.4 and gfortran 4.8.4, which support OpenMP 3.1. 
 
