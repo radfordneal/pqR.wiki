@@ -110,20 +110,16 @@ Exactly what needs to be installed may vary with the flavour of distribution.
     FFLAGS='-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector' \
     FCFLAGS='-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector'
 
-**Fedora 24, Zotac ZBOX C1520 nano, Intel "Haswell" i3-4020Y processor (1.5 GHz, 64-bit, 2 cores, each with 2 threads, 4 threads total), 8 GBytes RAM.**
+**Fedora 29, Zotac ZBOX C1520 nano, Intel "Haswell" i3-4020Y processor (1.5 GHz, 64-bit, 2 cores, each with 2 threads, 4 threads total), 8 GBytes RAM.**
 
 This is a "Haswell" processor, that has fused multiply-add instructions, so the setting of the -ffp-contract option makes a difference.
 
-NOTE: In all these configurations, the time needed for computation of some mathematical functions, such as exp, can vary by a factor of about six in apparently arbitrary (but not random) fashion, as a result of a performance bug in the glibc math libraries that manifests on processors that have AVX instructions.  This may be [fixed](https://sourceware.org/bugzilla/show_bug.cgi?id=20508) in the development version of glibc. This is in addition to the well known glibc behaviour in which mathematical functions such as exp and sin may take thousands of times longer to computer for certain apparently normal arguments (which is due to glibc's insistence on absolutely correct rounding).
+Compiled with gcc 8.2.1 (supports OpenMP 4.0) and gfortran 8.2.1.
 
-Compiled with gcc 6.2.1 (supports OpenMP 4.0) and gfortran 6.2.1.
+> Works with helper threads enabled, with use of fused multiply-add disabled.  Tested with "make check-all" using 3 helper threads.   
 
-> Works with helper threads enabled and no byte compiling of packages, with use of fused multiply-add disabled, building as a shared library (so it can be used with rstudio). Confirmed as working with RStudio 0.99.902.  Tested with "make check-all" using 3 helper threads.   
+> Configuration options [pqR-2019-01-25]:
 
-> Configuration options [pqR-2016-10-24]:
-
-    --disable-byte-compiled-packages \
-    --enable-R-shlib \
     CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
