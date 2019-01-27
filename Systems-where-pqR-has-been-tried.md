@@ -169,31 +169,25 @@ Compiled with gcc 4.4.7 and fortran 4.4.7 (which support OpenMP 3.0).
     FFLAGS='-g -O3 -march=native -mtune=native' \
     FCFLAGS='-g -O3 -march=native -mtune=native'
 
-**Ubuntu 12.04.5 LTS, Dell Precision 530 system with two Xeon processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 2 GBytes RAM.**
+**Ubuntu 14.04.5 LTS, Dell Precision 530 system with two Xeon processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 1 GByte RAM.**
 
-Compiled with gcc 4.6.4 and gfortran 4.6.4, which support OpenMP 3.0. 
+Compiled with gcc 4.8.4 and gfortran 4.8.4, which support OpenMP 3.1. 
 
-Since this processor supports the SSE2 instructions, the compiler option to use them for floating point operations was specified, since this probably gives better performance, as well as more reproducible results.
+This processor supports use of the SSE2 instructions, which is now required for pqR for Intel/AMD processors (the 387 FPU does not produce correct IEEE rounding), but which is not the default - hence the -mfpmath=sse compiler option is needed.
 
-> Works with helper threads and without byte compiling of base and recommended packages. Tested by running "make check-all" with 1 helper thread.
+> Works with helper threads, building as a shared library. Tested by running "make check-all" with 1 helper thread.
 
-> Configuration options [pqR-2016-10-24]:
+> Configuration options [pqR-2019-01-25]:
 
-    --disable-byte-compiled-packages \
-    CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
-    CXXFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
-    FFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
-    FCFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse"
-
-> Works compiled as a shared library (for use with RStudio) with helper threads and with byte compiling of base and recommended packages. Tested by running "make check-all" with no helper threads and with 1 helper thread. Verified to work with RStudio 0.98.1056.
-
-> Configuration options [pqR-2016-10-24]:
-
-    --enable-R-shlib \
-    CFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
-    CXXFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
-    FFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse" \
-    FCFLAGS="-g -O2 -march=native -mtune=native -mfpmath=sse"
+   --enable-R-shlib \
+   CC=gcc \
+   CXX=g++ \
+   FC=gfortran \
+   F77=gfortran \
+   CFLAGS='-g -O2 -march=native -mtune=native -ffp-contract=off -mfpmath=sse' \
+   CXXFLAGS='-g -O2 -march=native -mtune=native -ffp-contract=off -mfpmath=sse' \
+   FFLAGS='-g -O2 -march=native -mtune=native -ffp-contract=off -mfpmath=sse' \
+   FCFLAGS='-g -O2 -march=native -mtune=native -ffp-contract=off -mfpmath=sse'
 
 
 ### Linux / ARM
