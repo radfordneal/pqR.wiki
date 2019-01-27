@@ -154,21 +154,6 @@ Compiled with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4.
     FFLAGS="-g -O3 -march=native -mtune=native" \
     FCFLAGS="-g -O3 -march=native -mtune=native"
 
-**CentOS release 6.8, Dell PowerEdge R920 system with 4 E7-8891 v2 processors (3.2 GHz, 64-bit, 10 cores per processor, 2 threads per core, 80 threads total), 256 GBytes RAM.**
-
-Compiled with gcc 4.4.7 and fortran 4.4.7 (which support OpenMP 3.0).
-
-> Works with helper threads enabled, without byte compiling of base and recommended packages, built as a shared library.  Tested using 'make check-all' with no helper threads and with 9 helper threads.
-
-> Configuration options [pqR-2016-10-24]:
-
-    --disable-byte-compiled-packages \
-    --enable-R-shlib \
-    CFLAGS='-g -O3 -march=native -mtune=native' \
-    CXXFLAGS='-g -O3 -march=native -mtune=native' \
-    FFLAGS='-g -O3 -march=native -mtune=native' \
-    FCFLAGS='-g -O3 -march=native -mtune=native'
-
 **Ubuntu 14.04.5 LTS, Dell Precision 530 system with two Xeon (Foster) processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 1 GByte RAM.**
 
 Compiled with gcc 4.8.4 and gfortran 4.8.4, which support OpenMP 3.1. 
