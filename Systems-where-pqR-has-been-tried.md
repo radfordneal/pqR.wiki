@@ -110,7 +110,7 @@ Exactly what needs to be installed may vary with the flavour of distribution.
     FFLAGS='-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector' \
     FCFLAGS='-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector'
 
-**Fedora 24, Zotac ZBOX C1520 nano, Intel i3-4020Y processor (1.5 GHz, 64-bit, 2 cores, each with 2 threads, 4 threads total), 8 GBytes RAM.**
+**Fedora 24, Zotac ZBOX C1520 nano, Intel "Haswell" i3-4020Y processor (1.5 GHz, 64-bit, 2 cores, each with 2 threads, 4 threads total), 8 GBytes RAM.**
 
 This is a "Haswell" processor, that has fused multiply-add instructions, so the setting of the -ffp-contract option makes a difference.
 
@@ -129,7 +129,7 @@ Compiled with gcc 6.2.1 (supports OpenMP 4.0) and gfortran 6.2.1.
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" 
 
-**Ubuntu 14.04.2, Gateway SX2185 system with AMD E1-2500 processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
+**Ubuntu 14.04.2, Gateway SX2185 system with AMD E1-2500 "Jaguar" processor (1.4 GHz, 64-bit, 2 cores), 4 GBytes RAM.**
 
 Compiled with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4.
 
@@ -154,7 +154,7 @@ Compiled with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4.
     FFLAGS="-g -O3 -march=native -mtune=native" \
     FCFLAGS="-g -O3 -march=native -mtune=native"
 
-**Ubuntu 14.04.5 LTS, Dell Precision 530 system with two Xeon (Foster) processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 1 GByte RAM.**
+**Ubuntu 14.04.5 LTS, Dell Precision 530 system with two Xeon "Foster" processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 1 GByte RAM.**
 
 Compiled with gcc 4.8.4 and gfortran 4.8.4, which support OpenMP 3.1. 
 
