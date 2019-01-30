@@ -676,12 +676,14 @@ pqR has been tested and works on Microsoft Windows 7 and 10. All reports below a
 Note that installing Tex (step 1 in the instructions) is not essential to build pqR, though omitting this step will lead to the obvious failures to make some manuals.
 
 At present, the only way to specify the number of helper threads to use is by setting the R_HELPERS
-environment variable in a console prompt window before starting R.
+environment variable, for example in a console prompt window before starting R from that window.
 
 All builds were tested and work when running R in the console window, with the Windows R Gui, and with RStudio (except RStudio will not work if pqR is configured with --enable-compressed-pointers on a 64-bit platform, it crashes when you try to debug a function).  To set RStudio to use a pqR installation, you will need to hold down the control key when starting RStudio (it seems that you may have to press control between the two clicks of a double click...), or select Global Options... under the Tools menu once RStudio is running.  To use helper threads with RStudio, you will need to set R_HELPERS in a command prompt window, and then start RStudio the hard way, with something like
 
     set R_HELPERS=1
     "c:\Program Files\RStudio\bin\rstudio"
+
+Or you might use the Windows facility for globally specifying environment variables (found under "Settings").
 
 NOTES: It may be necessary to disable or uninstall any anti-virus programs or similar malware that may be installed in order for building pqR to work reliably (such programs may, for example, open files created during the build, causing errors when the build process later attempts to modify these files, but is not allowed to do so because another process has them open). Performance on Windows systems may be subject to large randomly-timed degradations when Windows security and updating processes decide to run automatically, appropriating a substantial fraction of CPU and other resources. Errors from failure of internet accesses in "make check" may result if you have the Windows firewall enabled.
 
@@ -717,6 +719,15 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 > Works with a 32-bit build with uncompressed pointers, with helper threads enabled, and without byte compiling of base and recommended packages.  Tested with "make check" with 0 helper threads and "make check-all" with 3 helper threads.  Works with Studio 1.1.463.
 
 > Configuration [pqR-2018-11-18, Rtools33 from pqR-project.org/Rtools33.exe]:
+  
+    - Use pqR-win-extras-32  
+    - Copy MkRules.dist32 to MkRules.local  
+
+**Windows 7 (32-bit), Aspire one laptop with Intel Atom N270 processor (1.6 GHz, one core, two threads), 2 GBytes RAM.
+
+>Works with a 32-bit build with uncompressed pointers, with helper threads enabled.  Tested with "make check-all" with 1 helper thread.  Works with Studio 1.1.463.
+
+> Configuration [pqR-2019-01-25, Rtools33 from pqR-project.org/Rtools33.exe]:
   
     - Use pqR-win-extras-32  
     - Copy MkRules.dist32 to MkRules.local  
