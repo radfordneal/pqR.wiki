@@ -723,7 +723,7 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
     - Use pqR-win-extras-32  
     - Copy MkRules.dist32 to MkRules.local  
 
-**Windows 7 (32-bit), Aspire one laptop with Intel Atom N270 processor (1.6 GHz, one core, two threads), 2 GBytes RAM.
+**Windows 7 (32-bit), Aspire one laptop with Intel Atom N270 processor (1.6 GHz, one core, two threads), 2 GBytes RAM.**
 
 >Works with a 32-bit build with uncompressed pointers, with helper threads enabled.  Tested with "make check-all" with 1 helper thread.  Works with Studio 1.1.463.
 
