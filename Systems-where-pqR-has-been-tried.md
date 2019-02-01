@@ -689,12 +689,22 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 
 **Windows 10 (64-bit), Gateway SX2185 system with AMD E1-2500 "Jaguar" processor (1.4 GHz, 64-bit, 2 cores), 8 GBytes RAM.**
 
-> Works with a 64-bit build using uncompressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Works with Studio 1.1.463.
+> Works with a 64-bit build using uncompressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Works with RStudio 1.1.463.
 
-> Configuration [pqR-2018-11-18, Rtools33 from pqR-project.org/Rtools33.exe]:  
+> Configuration [pqR-2019-01-25, Rtools33 from pqR-project.org/Rtools33.exe]:  
 
     - Use pqR-win-extras-64  
     - Copy MkRules.dist64 to MkRules.local  
+
+> Works with a 64-bit build using compressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Does not work with Studio (crashes when debugging).
+
+> Configuration [pqR-2019-01-25, Rtools33 from pqR-project.org/Rtools33.exe]:  
+
+    - Use pqR-win-extras-64  
+    - Copy MkRules.dist64 to MkRules.local  
+    - Edit src\gnuwin32\fixed\h\config.h to add line
+
+        #define USE_COMPRESSED_POINTERS 1
 
 <!---
 > Works with a 64-bit build using compressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Does not work with RStudio.
