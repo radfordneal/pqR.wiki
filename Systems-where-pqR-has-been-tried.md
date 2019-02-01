@@ -173,13 +173,13 @@ This processor supports use of the SSE2 instructions, which is now required for 
 
 ### Linux / ARM
 
-On ARM Linux systems, gcc and fortran can be used.  Clang may also be available, but problems compiling Rcpp were observed when it was tried on the CuBox system below.  RStudio is not available (unless perhaps it can be installed from source, as at https://github.com/dashaub/ARM-RStudio).
+On ARM Linux systems, gcc and gfortran can be used.  Clang may also be available.  RStudio is not available (unless perhaps it can be installed from source, as at https://github.com/dashaub/ARM-RStudio).
 
 **Debian/Trusty Linux, CuBox-i4Pro with ARMv7 Cortex-A9 i.MX6 processor (1 GHz, 32-bit, 4 cores), 2 GByte RAM.**
 
 > Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with uncompressed pointers, with helper threads enabled, without byte compiling of base and recommended packages.  Tested with "make check-all" with 3 helper threads.
 
-> Configuration options [pqR-2018-11-18]:
+> Configuration options [pqR-2019-01-25]:
 
     CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     CXXFLAGS="-g -std=gnu++98 -O3 -march=native -mtune=native -ffp-contract=off"\
