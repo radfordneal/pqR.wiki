@@ -10,6 +10,8 @@ Tests with "make check-all" can be run with helper threads (if they are enabled)
 
 Note that pqR is not compatible with packages installed with other versions of R (unless perhaps they have only R code, and code called with .C or .Fortran, not with .Call or .External).  Packages used should be re-installed from source for pqR.  It may be best (at least initially) to run pqR from its build directory (just run \<build-dir\>/bin/R), with packages installed within that build directory, in order to avoid conflicts with previous installations.
 
+RStudio versions up to 1.1.463 work with pqR (on system where RStudio runs), if built with --enable-R-shlib (which is always the case on Windows). Later versions of RStudio won't start unless the R version number is 3.0.1 or greater, whereas pqR declares compatibility up to R 2.15.1.
+
 These reports are categorized below by operating system and processor type:
 
 * [[Linux / Intel or AMD|systems where pqr has been tried#linux--intel-or-amd]]
