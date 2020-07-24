@@ -177,14 +177,14 @@ On ARM Linux systems, gcc and gfortran can be used.  Clang may also be available
 
 **Debian/Trusty Linux, CuBox-i4Pro with ARMv7 Cortex-A9 i.MX6 processor (1 GHz, 32-bit, 4 cores), 2 GByte RAM.**
 
-> Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with uncompressed pointers, with helper threads enabled, without byte compiling of base and recommended packages.  Tested with "make check-all" with 3 helper threads.
+> Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with uncompressed pointers, with helper threads enabled.  Tested with "make check-all" with 3 helper threads.
 
-> Configuration options [pqR-2019-01-25]:
+> Configuration options [pqR-2020-07-23]:
 
-    CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-    CXXFLAGS="-g -std=gnu++98 -O3 -march=native -mtune=native -ffp-contract=off"\
-    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
+    CFLAGS="-g -O3 -march=native -mtune=native" \
+    CXXFLAGS="-std=gnu++98 -g -O3 -march=native -mtune=native"\
+    FFLAGS="-g -O3 -march=native -mtune=native" \
+    FCFLAGS="-g -O3 -march=native -mtune=native"
 
 <!--
 > Compiling with gcc 4.8.4 and gfortran 4.8.4, works with helper threads disabled and with byte compiling of base and recommended packages (tested with "make check-all").
