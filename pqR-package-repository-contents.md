@@ -1,4 +1,4 @@
-By using ftp://price.utstat.utoronto.ca as your repository for install.packages, you will get packages tested as working (on Linux) with the current stable version of pqR.  Adding /YYYY-MM-DD to the URL will get you packages tested as working with version pqR-YYYY-MM-DD.  Note that the packages in this repository are in addition to the base and recommended packages that are distributed as part of the pqR release, which you do not need to install.
+By using repos.pqR-project.org as your repository for install.packages, you will get packages tested as working (on Linux) with the current stable version of pqR.  Adding /YYYY-MM-DD to the URL will get you packages tested as working with version pqR-YYYY-MM-DD.  Note that the packages in this repository are in addition to the base and recommended packages that are distributed as part of the pqR release, which you do not need to install.
 
 As of pqR-2018-11-18, the default for install.packages is to use this repository, with CRAN being used for packages not available here.  If a package is available both here at CRAN, the version here will be used even if the CRAN version is newer.
 
