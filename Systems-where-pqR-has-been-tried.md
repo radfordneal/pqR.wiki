@@ -10,7 +10,7 @@ Tests with "make check-all" can be run with helper threads (if they are enabled)
 
 Note that pqR is not compatible with packages installed with other versions of R (unless perhaps they have only R code, and code called with .C or .Fortran, not with .Call or .External).  Packages used should be re-installed from source for pqR.  It may be best (at least initially) to run pqR from its build directory (just run \<build-dir\>/bin/R), with packages installed within that build directory, in order to avoid conflicts with previous installations.
 
-RStudio versions up to 1.1.463 work with pqR (on system where RStudio runs), if built with --enable-R-shlib (which is always the case on Windows). Later versions of RStudio won't start unless the R version number is 3.0.1 or greater, whereas pqR declares compatibility up to R 2.15.1.
+RStudio versions up to 1.1.463 work with pqR (on system where RStudio runs), if built with --enable-R-shlib (which is always the case on Windows and macOS). Later versions of RStudio claim to require R 3.0.1 or later, whereas pqR declares compatibility up to R 2.15.1, but it seems that they don't check in all circumstances, and seem to work OK when they run.
 
 These reports are categorized below by operating system and processor type:
 
@@ -280,26 +280,14 @@ After installing [XQuartz](http://xquartz.org), open a terminal in XQuartz and i
 
     xcode-select --install
 
-A Fortran compiler is necessary to build pqR.  An old version of gfortran-4.2.3 is mentioned for some tests below, but it is probably better to use a newer version installed using [Homebrew](http://brew.sh) or [macports](https://www.macports.org).  
-
-The recent tests below were done using Homebrew, so this is recommended.  
-Follow the instructions for installing Homebrew at http://brew.sh, and then do the following to install the gfortran and gcc compilers:
+A Fortran compiler is necessary to build pqR; one can be installed using [Homebrew](http://brew.sh) or [macports](https://www.macports.org). Follow the instructions for installing Homebrew at http://brew.sh, and then do the following to install the gfortran and gcc compilers:
 
     brew update
     brew install gcc
 
-After installing these things, you will be able to build pqR without support for helper threads using Apple's version of clang and gfortran, or to build pqR with helper threads using gcc and gfortran.  To build pqR with helper threads using clang, you will need to install a non-Apple version of clang that supports OpenMP, which can be done by downloading clang for Mac OS from http://llvm.org/releases/download.html and then installing it as follows:
+Note that the gcc that is installed must be referred to by gcc-10 (or whatever version was installed), since plain gcc is an alias for Apple's clang compiler (for compatibility, and in fact pqR uses it with this name to compile a few Apple-specific modules).
 
-    cd /opt
-    sudo mkdir clang+llvm-3.9.0-x86_64-apple-darwin
-    sudo chown <your-acct> clang+llvm-3.9.0-x86_64-apple-darwin
-    tar xf ~/Downloads/clang+llvm-3.9.0-x86_64-apple-darwin.tar.xz
-
-You should then put /opt/clang+llvm-3.9.0-x86_64-apple-darwin/bin in your PATH shell variable, for instance, by putting the following in your .bashrc file (and then closing your terminal and re-opening a new one):
-
-    PATH=$PATH:/opt/clang+llvm-3.9.0-x86_64-apple-darwin/bin
-
-This all assumes that you downloaded version 3.9.0 and want to put it in /opt -- obvious modifications are needed if you get a different version or want to put it elsewhere (but the configuration options below assume you put it in /opt).
+After installing these things, you will be able to build pqR without support for helper threads using Apple's version of clang (called gcc) and gfortran, or to build pqR with helper threads using a real gcc and gfortran.
 
 **macOS 10.14.1 (Mojave), MacBook Pro 9,2 (13-inch, Mid 2012) with one Intel "Ivy Bridge" Core i5-3210M processor (2.5 GHz, 64-bit, 2 cores, 4 threads total), 4 GBytes RAM**
 
