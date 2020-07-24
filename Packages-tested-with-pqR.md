@@ -8,9 +8,9 @@ These packages pass all checks (including running vignettes) on an Ubuntu 18.04 
 
 The repository currently contains 6319 contributed packages, which are in addition to the 14 base packages and 16 recommended packages distributed with pqR.  The names and versions of the contributed packages are [listed here](http://pqR-project.org/pkg-list.txt).
 
-This repository is used by default when installing packages, with CRAN being looked at only if the package is not in this repository.  One can install from only this repository using the argument repos="ftp://price.utstat.utoronto.ca" in the call of install.packages.  For example:
+This repository is used by default when installing packages, with CRAN being looked at only if the package is not in this repository.  One can install from only this repository using the argument repos="repos.pqR-project.org" in the call of install.packages.  For example:
 
-    install.packages ("ggplot2", repos="ftp://price.utstat.utoronto.ca")
+    install.packages ("ggplot2", repos="repos.pqR-project.org")
 
 
 ### Packages that do not work with pqR
