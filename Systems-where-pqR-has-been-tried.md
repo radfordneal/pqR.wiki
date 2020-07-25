@@ -34,7 +34,7 @@ On Intel/AMD Linux systems, pqR would usually be compiled with gcc and gfortran,
 
 RStudio can be used with pqR provided that pqR is configured with the --enable-R-shlib option, and it is not configured with --enable-compressed-pointers on a 64-bit platform.  If pqR is not installed as the system R, the environment variable RSTUDIO_WHICH_R must be set to the path to the "R" program for pqR when running "rstudio" (eg, a command such as RSTUDIO_WHICH_R=\<build-dir\>/bin/R rstudio). The environment variable R_HELPERS may be set to the number of helper threads to use.
 
-**Ubuntu 16.04.3 LTS, Dell Precision T1600 system with Intel "Sandy Bridge" E3-1225 processor (3.1 GHz, 64-bit, 4 cores, 4 threads total), 12 GBytes RAM.**
+**Ubuntu 20.04 LTS, Dell Precision T1600 system with Intel "Sandy Bridge" E3-1225 processor (3.1 GHz, 64-bit, 4 cores, 4 threads total), 12 GBytes RAM.**
 
 Tests were done on a Lubuntu installation, after installing required software as follows:
 
@@ -43,6 +43,8 @@ Tests were done on a Lubuntu installation, after installing required software as
     sudo apt install libreadline-dev
     sudo apt install xorg-dev
     sudo apt install texlive-full
+    sudo apt install tcl-dev
+    sudo apt install tk-dev
 
 Other Ubuntu flavours may require a different set of installs, as what is already in the base system may differ. 
 
@@ -56,15 +58,38 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
 <!-- NOTE: In all these configurations, the time needed for computation of some mathematical functions, such as exp, can vary by a factor of about six in apparently arbitrary (but not random) fashion, as a result of a performance bug in the glibc math libraries that manifests on processors that have AVX instructions.  This may be [fixed](https://sourceware.org/bugzilla/show_bug.cgi?id=20508) in the development version of glibc. This is in addition to the well known glibc behaviour in which mathematical functions such as exp and sin may take thousands of times longer to computer for certain apparently normal arguments (which is due to glibc's insistence on absolutely correct rounding). 
 -->
 
-> Compiled with gcc 5.4.0 and gfortran 5.4.0 (which support OpenMP 4.0).  Configured with uncompressed pointers, with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads. Works with Studio 1.1.463.
+> Compiled with gcc 9.3.0 and gfortran 9.3.0 (which support OpenMP).  Configured with uncompressed pointers, with helper threads, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads. Works with Studio 1.3.1056.
 
-> Configuration options [pqR-2018-11-18]:
+> Configuration options [pqR-2020-07-23]:
 
-    --enable-R-shlib \
-    CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-    CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
-    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
+   --enable-R-shlib \
+   CC=gcc-9 \
+   CXX=g++-9 \
+   FC=gfortran-9 \
+   F77=gfortran-9 \
+   CFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector -falign-functions=32' \
+   CXXFLAGS='-std=gnu++98 -g -O3 -march=native -mtune=native -fno-stack-protector -fpermissive' \
+   FFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector' \
+   FCFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector
+
+> Setting CC, CXX, FC, and F77 isn't really necessary, since gcc-9, etc. are the defaults for this system. The CFLAGS, etc. settings are aimed at getting the maximum performance for this system. Setting -std=gnu++98 and -fpermissive in CXXFLAGS isn't necessary for building pqR (which doesn't use C++), but may affect installation of packages that use C++, since these options are used for package compilation as well.
+
+One can use gcc-10, g++-10, and gfortran-10 by installing them with "apt install gcc-10", etc. Here is one build using them:
+
+> Compiled with gcc-10 and gfortran-10 (which support OpenMP). Configured with compressed pointers and helper threads. Works when tested with 
+"make check-all" with two helper threads.
+
+> Configuration options [pqR-2020-07-23]:
+
+   --enable-compressed-pointers \
+   CC=gcc-10 \
+   CXX=g++-10 \
+   FC=gfortran-10 \
+   F77=gfortran-10 \
+   CFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector -falign-functions=32' \
+   CXXFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector -fpermissive -std=gnu++98' \
+   FFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector' \
+   FCFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector'
 
 <!---
 > Compiled with clang 3.8.0 (which supports OpenMP 3.1) and gfortran 5.4.0 (which supports OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads.  Works with RStudio 1.0.44.  Unfortunately, with the clang OpenMP implementation, helper threads consume CPU time even when they have nothing to do.
