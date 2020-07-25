@@ -58,7 +58,7 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
 <!-- NOTE: In all these configurations, the time needed for computation of some mathematical functions, such as exp, can vary by a factor of about six in apparently arbitrary (but not random) fashion, as a result of a performance bug in the glibc math libraries that manifests on processors that have AVX instructions.  This may be [fixed](https://sourceware.org/bugzilla/show_bug.cgi?id=20508) in the development version of glibc. This is in addition to the well known glibc behaviour in which mathematical functions such as exp and sin may take thousands of times longer to computer for certain apparently normal arguments (which is due to glibc's insistence on absolutely correct rounding). 
 -->
 
-> Compiled with gcc 9.3.0 and gfortran 9.3.0 (which support OpenMP).  Configured with uncompressed pointers, with helper threads, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads. Works with Studio 1.3.1056.
+> Compiled with gcc 9.3.0 and gfortran 9.3.0 (which support OpenMP).  Configured with uncompressed pointers, with helper threads, as a shared library (so RStudio can be used).  Works when tested by running "R_HELPERS=3 make check-all". Works with Studio 1.3.1056.
 
 > Configuration options [pqR-2020-07-23]:
 
@@ -76,8 +76,8 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
 
 One can use gcc-10, g++-10, and gfortran-10 by installing them with "apt install gcc-10", etc. Here is one build using them:
 
-> Compiled with gcc-10 and gfortran-10 (which support OpenMP). Configured with compressed pointers and helper threads. Works when tested with 
-"make check-all" with two helper threads.
+> Compiled with gcc 10.0.1 and gfortran 10.0.1 (which support OpenMP). Configured with compressed pointers and helper threads.
+Works when tested with  "R_HELPERS=2 make check-all".
 
 > Configuration options [pqR-2020-07-23]:
 
@@ -106,7 +106,7 @@ One can use gcc-10, g++-10, and gfortran-10 by installing them with "apt install
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off"
 -->
-
+<!--
 **Ubuntu 18.04 LTS, Dell Precision T3620 system with Intel "Skylake" E3-1270 v5 processor (3.6 GHz, 64-bit, 4 cores, 2 threads per core, 8 threads total), 32 GBytes RAM.**
 
 For this build, gcc 8.2.0 was installed with 
@@ -174,7 +174,7 @@ Compiled with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4.
     CXXFLAGS="-g -O2 -march=native -mtune=native" \
     FFLAGS="-g -O3 -march=native -mtune=native" \
     FCFLAGS="-g -O3 -march=native -mtune=native"
-
+-->
 **Ubuntu 14.04.5 LTS, Dell Precision 530 system with two Xeon "Foster" processors (1.7 GHz, 32-bit, 1 core each, 2 cores total), 1 GByte RAM.**
 
 Compiled with gcc 4.8.4 and gfortran 4.8.4, which support OpenMP 3.1. 
