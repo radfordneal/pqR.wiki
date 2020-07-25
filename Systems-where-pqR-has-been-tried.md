@@ -677,15 +677,16 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 
 **Windows 10 (64-bit), Gateway SX2185 system with AMD E1-2500 "Jaguar" processor (1.4 GHz, 64-bit, 2 cores), 8 GBytes RAM.**
 
-> Works with a 64-bit build using uncompressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Works with RStudio 1.1.463.
+> Works with a 64-bit build using uncompressed pointers, with helper threads enabled.  Tested with "make check-all" with 1 helper thread.  Works with RStudio 1.1.463.
 
-> Configuration [pqR-2019-01-25, Rtools33 from pqR-project.org/Rtools33.exe]:  
+> Configuration [pqR-2020-07-23, Rtools33 from pqR-project.org/Rtools33.exe]:  
 
     - Use pqR-win-extras-64  
     - Copy MkRules.dist64 to MkRules.local  
 
 > Works with a 64-bit build using compressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Does not work with RStudio (crashes when debugging).
 
+<!---
 > Configuration [pqR-2019-01-25, Rtools33 from pqR-project.org/Rtools33.exe]:  
 
     - Use pqR-win-extras-64  
@@ -694,7 +695,6 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 
         #define USE_COMPRESSED_POINTERS 1
 
-<!---
 > Works with a 64-bit build using compressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Does not work with RStudio.
 
 > Configuration [pqR-2017-06-09, Rtools33 from pqR-project.org/Rtools33.exe]:  
@@ -710,7 +710,6 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
     - Copy MkRules.dist64 to MkRules.local  
     - Edit fixed\h\config.h to add #define USE_AUX_FOR_ATTRIB 1
     - Do not set R_NO_BASE_COMPILE (or set it to FALSE)
--->
 
 **Windows 10 Professional (32-bit), Dell Precision T1600 with an Intel Xeon E31225 "Sandy Bridge" processor (3.1 GHz, 64-bit (but used in 32-bit mode), 4 cores), 12 GBytes RAM (3.16 GBytes usable in 32-bit mode).**
 
@@ -729,3 +728,4 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
   
     - Use pqR-win-extras-32  
     - Copy MkRules.dist32 to MkRules.local  
+-->
