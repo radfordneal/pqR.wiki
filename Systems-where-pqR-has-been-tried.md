@@ -185,16 +185,10 @@ This processor supports use of the SSE2 instructions, which is now required for 
 
 > Configuration options [pqR-2020-07-23]:
 
-    --enable-R-shlib \
-    CC=gcc \
-    CXX=g++ \
-    FC=gfortran \
-    F77=gfortran \
-    CFLAGS='-g -O2 -march=native -mtune=native -ffp-contract=off -mfpmath=sse' \
-    CXXFLAGS='-g -O2 -march=native -mtune=native -ffp-contract=off -mfpmath=sse' \
-    FFLAGS='-g -O2 -march=native -mtune=native -ffp-contract=off -mfpmath=sse' \
-    FCFLAGS='-g -O2 -march=native -mtune=native -ffp-contract=off -mfpmath=sse'
-
+    CFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
+    CXXFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
+    FFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse' \
+    FCFLAGS='-g -O2 -march=native -mtune=native -mfpmath=sse'
 
 ### Linux / ARM
 
