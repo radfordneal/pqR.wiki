@@ -12,21 +12,21 @@ Note that pqR is not compatible with packages installed with other versions of R
 
 RStudio versions up to 1.1.463 work with pqR (on system where RStudio runs), if built with --enable-R-shlib (which is always the case on Windows and macOS). Later versions of RStudio claim to require R 3.0.1 or later, whereas pqR declares compatibility up to R 2.15.1, but it seems that they don't check in all circumstances, and seem to work OK when they run.
 
-These reports are categorized below by operating system and processor type:
+These installation reports are categorized below by operating system and processor type:
 
 * [[Linux / Intel or AMD|systems where pqr has been tried#linux--intel-or-amd]]
 
 * [[Linux / ARM|systems where pqr has been tried#linux--arm]]
-
+<!--
 * [[Linux / PowerPC|systems where pqr has been tried#linux--powerpc]]
-
+-->
 * [[Mac OS X / Intel|systems where pqr has been tried#mac-os-x--intel]]
 <!--
 * [[Solaris / SPARC|systems where pqr has been tried#solaris--sparc]]
 -->
 * [[Microsoft Windows / Intel|systems where pqr has been tried#microsoft-windows--intel]]
 
-The version of pqR used is noted for each report.  The reports are updated to refer to the current stable release as soon as possible, but some reports for previous releases may remain if they cannot be updated. 
+The version of pqR used is noted for each report.  The reports are updated to refer to the current stable release as soon as possible, but some reports for previous releases may remain if they cannot be updated.  Currently, a lot of older reports for versions earlier than pqR-2020-07-23 have been pruned, but more reports, for more processors and operating systems, may be added soon.
 
 ### Linux / Intel or AMD
 
@@ -218,7 +218,7 @@ When running "make check-all", there may be errors (non-fatal, in the pqR versio
     FFLAGS="-g -O2" \
     FCFLAGS="-g -O2"
 -->
-
+<!--
 ### Linux / PowerPC
 
 PowerPC Linux systems will generally have gcc and gfortran available (clang is also available, but has not yet been tried).  RStudio is not available (unless perhaps it can be installed from source).
@@ -261,6 +261,7 @@ This system has only one processor core, so one would expect no benefit from usi
     CXXFLAGS="-g -O2" \
     FFLAGS="-g -O2" \
     FCFLAGS="-g -O2"
+-->
 
 ### Mac OS X / Intel
 
