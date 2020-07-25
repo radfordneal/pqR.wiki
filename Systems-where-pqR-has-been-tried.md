@@ -684,9 +684,9 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
     - Use pqR-win-extras-64  
     - Copy MkRules.dist64 to MkRules.local  
 
+<!---
 > Works with a 64-bit build using compressed pointers, with helper threads enabled, and without byte compiling of included packages.  Tested with "make check-all" with 1 helper thread.  Does not work with RStudio (crashes when debugging).
 
-<!---
 > Configuration [pqR-2019-01-25, Rtools33 from pqR-project.org/Rtools33.exe]:  
 
     - Use pqR-win-extras-64  
