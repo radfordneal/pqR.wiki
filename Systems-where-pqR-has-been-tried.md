@@ -179,11 +179,11 @@ Compiled with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4.
 
 Compiled with gcc 4.8.4 and gfortran 4.8.4, which support OpenMP 3.1. 
 
-This processor supports use of the SSE2 instructions, which is now required for pqR for Intel/AMD processors (the 387 FPU does not produce correct IEEE rounding), but which is not the default - hence the -mfpmath=sse compiler option is needed.
+This processor supports use of the SSE2 instructions, which is now required for pqR for Intel/AMD processors (the 387 FPU does not produce correct IEEE rounding), but which is not the default - hence the -mfpmath=sse compiler option is needed. Setting the architecture to one that supports SSE2 is also necessary (here, -march=native sets it to the architecture on which the compiler is running).
 
-> Works with helper threads, building as a shared library. Tested by running "make check-all" with 1 helper thread.
+> Works with helper threads. Tested by running "R_HELPERS=1 make check-all".
 
-> Configuration options [pqR-2019-01-25]:
+> Configuration options [pqR-2020-07-23]:
 
     --enable-R-shlib \
     CC=gcc \
