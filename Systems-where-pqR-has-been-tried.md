@@ -62,15 +62,15 @@ Other Ubuntu flavours may require a different set of installs, as what is alread
 
 > Configuration options [pqR-2020-07-23]:
 
-   --enable-R-shlib \
-   CC=gcc-9 \
-   CXX=g++-9 \
-   FC=gfortran-9 \
-   F77=gfortran-9 \
-   CFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector -falign-functions=32' \
-   CXXFLAGS='-std=gnu++98 -g -O3 -march=native -mtune=native -fno-stack-protector -fpermissive' \
-   FFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector' \
-   FCFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector
+    --enable-R-shlib \
+    CC=gcc-9 \
+    CXX=g++-9 \
+    FC=gfortran-9 \
+    F77=gfortran-9 \
+    CFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector -falign-functions=32' \
+    CXXFLAGS='-std=gnu++98 -g -O3 -march=native -mtune=native -fno-stack-protector -fpermissive' \
+    FFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector' \
+    FCFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector
 
 > Setting CC, CXX, FC, and F77 isn't really necessary, since gcc-9, etc. are the defaults for this system. The CFLAGS, etc. settings are aimed at getting the maximum performance for this system. Setting -std=gnu++98 and -fpermissive in CXXFLAGS isn't necessary for building pqR (which doesn't use C++), but may affect installation of packages that use C++, since these options are used for package compilation as well.
 
@@ -81,15 +81,15 @@ One can use gcc-10, g++-10, and gfortran-10 by installing them with "apt install
 
 > Configuration options [pqR-2020-07-23]:
 
-   --enable-compressed-pointers \
-   CC=gcc-10 \
-   CXX=g++-10 \
-   FC=gfortran-10 \
-   F77=gfortran-10 \
-   CFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector -falign-functions=32' \
-   CXXFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector -fpermissive -std=gnu++98' \
-   FFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector' \
-   FCFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector'
+    --enable-compressed-pointers \
+    CC=gcc-10 \
+    CXX=g++-10 \
+    FC=gfortran-10 \
+    F77=gfortran-10 \
+    CFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector -falign-functions=32' \
+    CXXFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector -fpermissive -std=gnu++98' \
+    FFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector' \
+    FCFLAGS='-g -O3 -march=native -mtune=native -fno-stack-protector'
 
 <!---
 > Compiled with clang 3.8.0 (which supports OpenMP 3.1) and gfortran 5.4.0 (which supports OpenMP 4.0).  Configured with helper threads, without fused multiply-add, without byte compiling of base and recommended packages, as a shared library (so RStudio can be used).  Works when tested by running "make check-all" with 3 helper threads.  Works with RStudio 1.0.44.  Unfortunately, with the clang OpenMP implementation, helper threads consume CPU time even when they have nothing to do.
