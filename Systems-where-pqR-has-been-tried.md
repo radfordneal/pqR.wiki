@@ -278,7 +278,7 @@ After installing [XQuartz](http://xquartz.org), open a terminal in XQuartz and i
 
     xcode-select --install
 
-A Fortran compiler is necessary to build pqR; one can be installed using [Homebrew](http://brew.sh) or [macports](https://www.macports.org). Follow the instructions for installing Homebrew at http://brew.sh, and then do the following to install the gfortran and gcc compilers:
+A Fortran compiler is necessary to build pqR; one can be installed using [Homebrew](http://brew.sh) (installing using [macports](https://www.macports.org) may also work). Follow the instructions for installing Homebrew at http://brew.sh, and then do the following to install the gfortran and gcc compilers:
 
     brew update
     brew install gcc
@@ -287,21 +287,18 @@ Note that the gcc that is installed must be referred to by gcc-10 (or whatever v
 
 After installing these things, you will be able to build pqR without support for helper threads using Apple's version of clang (called gcc) and gfortran, or to build pqR with helper threads using a real gcc and gfortran.
 
-**macOS 10.14.1 (Mojave), MacBook Pro 9,2 (13-inch, Mid 2012) with one Intel "Ivy Bridge" Core i5-3210M processor (2.5 GHz, 64-bit, 2 cores, 4 threads total), 4 GBytes RAM**
+**macOS 10.13.6 (High Sierra), MacBook Pro 9,2 (13-inch, Mid 2012) with one Intel "Ivy Bridge" Core i5-3210M processor (2.5 GHz, 64-bit, 2 cores, 4 threads total), 8 GBytes RAM**
 
-> Works with gcc 8.2.0 and fortran 8.2.0 from Homebrew, with uncompressed pointers, with helper threads enabled, without byte compiling of base and recommended packages. Tested with "R_HELPERS=1 make check-all".  Works with RStudio 1.1.463.
+> Works with gcc 10.1.0 and gfortran 10.1.0 from Homebrew, with uncompressed pointers and with helper threads enabled. Tested with "R_HELPERS=1 make check-all".  Works with RStudio 1.1.463 and with RStudio 1.3.1056.
 
-> Configuration options [pqR-2018-11-18]:
+> Configuration options [pqR-2020-07-23]:
 
-    CC="gcc-8" \
-    CXX="g++-8" \
-    FC="gfortran-8" \
-    F77="gfortran-8" \
-    CFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector -DNDEBUG" \
-    CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector -fpermissive -std=gnu++98" \
-    FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector" \
-    FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector"
+    CC="gcc-10" \
+    CXX="g++-10" \
+    FC="gfortran-10" \
+    F77="gfortran-10"
 
+<!--
 **Mac OS X 10.11.6 (El Capitan), Mac mini 3,1 (Early 2009) with one Intel "Penryn" Core 2 Duo (P7350) processor (2.0 GHz, 64-bit, 2 cores, 2 threads), 4 GBytes RAM.**
 
 > Works with gcc 8.2.0 and fortran 8.2.0 from Homebrew, with uncompressed pointers, with helper threads enabled, without byte compiling of base and recommended packages. Tested with "R_HELPERS=1 make check-all".  Works with RStudio 1.1.463.
@@ -316,8 +313,6 @@ After installing these things, you will be able to build pqR without support for
     CXXFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector -fpermissive -std=gnu++98" \
     FCFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector" \
     FFLAGS="-g -O3 -march=native -mtune=native -ffp-contract=off -fno-stack-protector"
-
-<!--
 
 **macOS 10.12.1 (Sierra), Macbook 7,1 (Mid 2010) with one Intel Core 2 Duo processor (2.4 GHz, 64-bit, 2 cores, 2 threads total), 2 GBytes RAM.**
 
@@ -565,6 +560,8 @@ Apple's Xcode 3.2.6 and XQuartz 2.3.6 were used (the old X11 that comes with Sno
 
 -->
 
+<--
+
 ### Solaris / SPARC
 
 The Oracle Solaris Studio compilers can be used to build pqR, in conjunction with some software (eg, the readline library) from www.opencsw.org.  One can also install gcc and gfortran from www.opencsw.org, and use them to compile pqR.
@@ -656,6 +653,8 @@ Recent versions of gcc also support OpenMP, and can be used to build pqR with he
     FFLAGS='-g -O3 -xtarget=native' \
     FCLIBS="-lfai -lfai2 -lfsu" \
     LDFLAGS="-L/opt/csw/lib -L/opt/solarisstudio12.3/lib"
+
+-->
 
 ### Microsoft Windows / Intel
 
