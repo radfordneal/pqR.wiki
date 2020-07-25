@@ -696,7 +696,7 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 
 **Windows 10 (64-bit), Gateway SX2185 system with AMD E1-2500 "Jaguar" processor (1.4 GHz, 64-bit, 2 cores), 8 GBytes RAM.**
 
-> Works with a 64-bit build using uncompressed pointers, with helper threads enabled.  Tested with "make check-all" with 1 helper thread.  Works with RStudio 1.1.463.
+> Works with a 64-bit build using uncompressed pointers, with helper threads enabled.  Tested with "make check-all" with 1 helper thread.  Works with RStudio 1.1.463, but not with RStudio 1.3.1056 (which refuses to start using pqR).
 
 > Configuration [pqR-2020-07-23, Rtools33 from pqR-project.org/Rtools33.exe]:  
 
@@ -732,7 +732,7 @@ NOTES: It may be necessary to disable or uninstall any anti-virus programs or si
 
 **Windows 10 Professional (32-bit), Dell Precision T1600 with an Intel Xeon E31225 "Sandy Bridge" processor (3.1 GHz, 64-bit (but used in 32-bit mode), 4 cores), 12 GBytes RAM (3.16 GBytes usable in 32-bit mode).**
 
-> Works with a 32-bit build with uncompressed pointers, with helper threads enabled, and without byte compiling of base and recommended packages.  Tested with "make check" with 0 helper threads and "make check-all" with 3 helper threads.  Works with Studio 1.1.463.
+> Works with a 32-bit build with uncompressed pointers, with helper threads enabled, and without byte compiling of base and recommended packages.  Tested with "make check" with 0 helper threads and "make check-all" with 3 helper threads.  Works with RStudio 1.1.463.
 
 > Configuration [pqR-2018-11-18, Rtools33 from pqR-project.org/Rtools33.exe]:
   
