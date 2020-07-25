@@ -196,7 +196,7 @@ On ARM Linux systems, gcc and gfortran can be used.  Clang may also be available
 
 **Debian/Trusty Linux, CuBox-i4Pro with ARMv7 Cortex-A9 i.MX6 processor (1 GHz, 32-bit, 4 cores), 2 GByte RAM.**
 
-> Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with uncompressed pointers, with helper threads enabled.  Tested with "make check-all" with 3 helper threads.
+> Compiling with gcc 4.8.4 (supports OpenMP 3.1) and gfortran 4.8.4, works with uncompressed pointers, with helper threads enabled.  Tested with "R_HELPERS=3 make check-all".
 
 > Configuration options [pqR-2020-07-23]:
 
