@@ -21,9 +21,9 @@ These reports are categorized below by operating system and processor type:
 * [[Linux / PowerPC|systems where pqr has been tried#linux--powerpc]]
 
 * [[Mac OS X / Intel|systems where pqr has been tried#mac-os-x--intel]]
-
+<!--
 * [[Solaris / SPARC|systems where pqr has been tried#solaris--sparc]]
-
+-->
 * [[Microsoft Windows / Intel|systems where pqr has been tried#microsoft-windows--intel]]
 
 The version of pqR used is noted for each report.  The reports are updated to refer to the current stable release as soon as possible, but some reports for previous releases may remain if they cannot be updated. 
@@ -560,7 +560,7 @@ Apple's Xcode 3.2.6 and XQuartz 2.3.6 were used (the old X11 that comes with Sno
 
 -->
 
-<--
+<!--
 
 ### Solaris / SPARC
 
